@@ -1,0 +1,24 @@
+{
+  "_comment": "예시 데이터입니다. 진짜 뉴스가 아니라 JSON 모양을 보여 주기 위한 샘플입니다.",
+  "updated": "2026-10-26T00:00:00Z",
+  "items": [
+    {
+      "id": "sample-001",
+      "title": "예시 기사 제목",
+      "summary": "한 줄 요약이 들어갈 자리입니다.",
+      "topic": "경제",
+      "source": "예시 매체",
+      "url": "https://example.com/article-1",
+      "publishedAt": "2026-10-26T09:00:00Z"
+    },
+    {
+      "id": "sample-002",
+      "title": "또 하나의 예시 기사",
+      "summary": "요약은 나중에 AI가 채웁니다.",
+      "topic": "AI",
+      "source": "예시 매체",
+      "url": "https://example.com/article-2",
+      "publishedAt": "2026-10-26T10:30:00Z"
+    }
+  ]
+}
