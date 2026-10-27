@@ -1,0 +1,5 @@
+[
+  { "id": "beginner", "label": "입문", "desc": "용어부터 쉽게 알려 주세요", "order": 1 },
+  { "id": "intermediate", "label": "보통", "desc": "기본은 알아요", "order": 2 },
+  { "id": "expert", "label": "전문", "desc": "핵심만 빠르게 보여 주세요", "order": 3 }
+]

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 분야별 이해도</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: var(--space-6);
+      /* 하단 고정 버튼에 마지막 분야가 가려지지 않도록 버튼 영역만큼 여유 */
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
+    }
+
+    /* 이전 단계로 돌아가는 링크. 손가락이 닿기 쉽게 높이를 48px 확보 */
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+
+    .step {
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+    }
+
+    h1 {
+      font-size: var(--fs-title);
+      line-height: var(--lh-tight);
+      margin-top: var(--space-2);
+    }
+
+    .desc {
+      color: var(--color-muted);
+      margin-top: var(--space-2);
+    }
+
+    .group { margin-top: var(--space-6); }
+
+    .group h2 {
+      font-size: var(--fs-card-title);
+      line-height: var(--lh-tight);
+    }
+
+    /* 3칸을 같은 너비로 나눠, 좁은 화면에서도 줄바꿈 없이 한 줄에 놓는다 */
+    .seg {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .seg button {
+      flex: 1;
+      min-height: 48px;
+      padding: 0 var(--space-2);
+      font: inherit;
+      color: var(--color-ink);
+      background: var(--color-surface);
+      /* 선택돼도 크기가 변하지 않도록 평소에도 투명 테두리를 둠 */
+      border: 2px solid transparent;
+      border-radius: var(--radius-row);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent-strong);
+      font-weight: 700;
+    }
+
+    .level-desc {
+      margin-top: var(--space-2);
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+    }
+
+    .bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      padding: var(--space-4) var(--space-6);
+      padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+      background: var(--tabbar-bg);
+      -webkit-backdrop-filter: var(--tabbar-blur);
+      backdrop-filter: var(--tabbar-blur);
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 432px;
+    }
+
+    .notice {
+      text-align: center;
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+      min-height: var(--space-5);
+    }
+
+    .next {
+      width: 100%;
+      height: 56px;
+      font: inherit;
+      font-size: var(--fs-card-title);
+      font-weight: 700;
+      border: 0;
+      border-radius: var(--radius-button);
+      color: var(--color-surface);
+      background: var(--color-accent);
+      cursor: pointer;
+    }
+
+    .error {
+      color: var(--color-muted);
+      margin-top: var(--space-6);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <a class="back" href="onboarding-topics.html">‹ 이전</a>
+    <p class="step">3 / 4</p>
+    <h1>분야별로 얼마나<br>아세요?</h1>
+    <p class="desc">솔직하게 골라 주세요. 나중에 바꿀 수 있어요.</p>
+    <div id="groups"></div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <div class="bottom">
+    <div class="bottom-inner">
+      <p class="notice" id="notice" role="status"></p>
+      <button class="next" id="next" type="button">다음</button>
+    </div>
+  </div>
+
+  <script>
+    const DRAFT_KEY = 'briefit_onboarding_draft';
+    const PREV_PAGE = 'onboarding.html';
+
+    // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
+    // (1·2단계 화면에도 같은 함수가 있다. 세 파일의 저장 모양을 같이 바꿔야 한다.)
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+        return draft && typeof draft === 'object' ? draft : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    const groupsEl = document.getElementById('groups');
+    const nextEl = document.getElementById('next');
+    const noticeEl = document.getElementById('notice');
+    const errorEl = document.getElementById('error');
+
+    let chosenFields = [];   // 1단계에서 고른 분야 ({id, label}) — fields.json의 order 순서
+    let levels = [];         // levels.json (order 순)
+    const current = {};      // 분야 id -> 선택한 이해도 id
+
+    // 내 몫(levels)만 바꿔 저장한다. fields, topics를 통째로 새로 쓰면 앞 단계 값이 지워질 수 있다.
+    function save() {
+      const next = { ...loadDraft(), levels: { ...current } };
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      } catch (e) {
+        // 저장 실패해도 화면은 계속 쓸 수 있게 둔다.
+      }
+    }
+
+    function levelDesc(id) {
+      const level = levels.find(l => l.id === id);
+      return level ? level.desc : '';
+    }
+
+    function render() {
+      groupsEl.innerHTML = '';
+      chosenFields.forEach(field => {
+        const group = document.createElement('section');
+        group.className = 'group';
+        const title = document.createElement('h2');
+        title.textContent = field.label;
+
+        const seg = document.createElement('div');
+        seg.className = 'seg';
+        const descEl = document.createElement('p');
+        descEl.className = 'level-desc';
+        descEl.textContent = levelDesc(current[field.id]);
+
+        const buttons = levels.map(level => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = level.label;
+          btn.setAttribute('aria-pressed', current[field.id] === level.id);
+          btn.addEventListener('click', () => {
+            current[field.id] = level.id;
+            // 분야 안에서는 하나만 켜지는 단일 선택이라, 같은 줄의 다른 칸을 모두 끈다.
+            buttons.forEach((b, i) => b.setAttribute('aria-pressed', levels[i].id === level.id));
+            descEl.textContent = level.desc;
+            save();
+          });
+          seg.appendChild(btn);
+          return btn;
+        });
+
+        group.append(title, seg, descEl);
+        groupsEl.appendChild(group);
+      });
+    }
+
+    nextEl.addEventListener('click', () => {
+      save();
+      // 4단계 화면이 아직 없어서 이동 대신 안내만 한다. 없는 페이지로 보내면 빈 화면이 뜬다.
+      noticeEl.textContent = '4단계는 다음 작업에서 만들어요';
+    });
+
+    // 분야·이해도 이름은 코드가 아니라 data/*.json에 둔다.
+    Promise.all([
+      fetch('data/fields.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('data/levels.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    ])
+      .then(([fieldsData, levelsData]) => {
+        levels = levelsData.slice().sort((a, b) => a.order - b.order);
+        const draft = loadDraft();
+        const savedFields = Array.isArray(draft.fields) ? draft.fields : [];
+        const savedLevels = draft.levels && typeof draft.levels === 'object' ? draft.levels : {};
+
+        // 1단계에서 고른 분야만 남긴다.
+        chosenFields = fieldsData
+          .slice().sort((a, b) => a.order - b.order)
+          .filter(f => savedFields.includes(f.id));
+
+        // 분야를 고르지 않고 이 주소로 바로 들어온 경우엔 1단계로 돌려보낸다.
+        if (chosenFields.length === 0) {
+          location.replace(PREV_PAGE);
+          return;
+        }
+
+        // 저장값이 없거나 목록에 없는 이해도 id면 첫 단계(입문)로 채운다.
+        // 화면에만 입문이 보이고 저장이 안 되면, 아무것도 안 누르고 "다음"을 눌렀을 때 levels가 비기 때문에 바로 저장한다.
+        chosenFields.forEach(f => {
+          current[f.id] = levels.some(l => l.id === savedLevels[f.id]) ? savedLevels[f.id] : levels[0].id;
+        });
+        save();
+        render();
+      })
+      .catch(() => {
+        // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+        errorEl.hidden = false;
+        errorEl.textContent = '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.';
+      });
+  </script>
+</body>
+</html>

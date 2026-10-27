@@ -157,17 +157,21 @@
       }
     }
 
-    // 분야를 바꿔 돌아온 경우를 위해, 선택에서 빠진 분야의 토픽은 같이 지운다.
+    // 분야를 바꿔 돌아온 경우를 위해, 선택에서 빠진 분야의 토픽·이해도는 같이 지운다.
     // 남겨 두면 다음 단계들이 더 이상 고르지 않은 분야의 데이터를 받게 된다.
+    // 반대로 남아 있는 분야의 값은 지우면 안 되므로, 통째로 새로 쓰지 않고 읽은 값에서 걸러 낸다.
     function saveFields(fieldIds) {
       const draft = loadDraft();
-      const oldTopics = draft.topics && typeof draft.topics === 'object' ? draft.topics : {};
-      const topics = {};
-      fieldIds.forEach(id => {
-        if (Array.isArray(oldTopics[id])) topics[id] = oldTopics[id];
-      });
+      const keep = (obj) => {
+        const src = obj && typeof obj === 'object' ? obj : {};
+        const out = {};
+        fieldIds.forEach(id => { if (id in src) out[id] = src[id]; });
+        return out;
+      };
+      const next = { ...draft, fields: fieldIds, topics: keep(draft.topics) };
+      if (draft.levels) next.levels = keep(draft.levels);
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ fields: fieldIds, topics }));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
       } catch (e) {
         // 저장 실패(사생활 보호 모드 등)해도 선택 화면은 계속 쓸 수 있게 둔다.
       }

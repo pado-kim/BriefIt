@@ -108,13 +108,6 @@
       max-width: 432px;
     }
 
-    .notice {
-      text-align: center;
-      font-size: var(--fs-meta);
-      color: var(--color-muted);
-      min-height: var(--space-5);
-    }
-
     .next {
       width: 100%;
       height: 56px;
@@ -151,7 +144,6 @@
 
   <div class="bottom">
     <div class="bottom-inner">
-      <p class="notice" id="notice" role="status"></p>
       <button class="next skip" id="next" type="button">건너뛰기</button>
     </div>
   </div>
@@ -159,6 +151,7 @@
   <script>
     const DRAFT_KEY = 'briefit_onboarding_draft';
     const PREV_PAGE = 'onboarding.html';
+    const NEXT_PAGE = 'onboarding-level.html';
 
     // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
     // (1단계 화면에도 같은 함수가 있다. 두 파일의 저장 모양을 같이 바꿔야 한다.)
@@ -173,7 +166,6 @@
 
     const groupsEl = document.getElementById('groups');
     const nextEl = document.getElementById('next');
-    const noticeEl = document.getElementById('notice');
     const errorEl = document.getElementById('error');
 
     let chosenFields = [];   // 1단계에서 고른 분야 ({id, label}) — fields.json의 order 순서
@@ -187,8 +179,10 @@
       chosenFields.forEach(f => {
         topics[f.id] = topicsByField[f.id].filter(t => selected[f.id].has(t.id)).map(t => t.id);
       });
+      // 3단계가 저장한 levels 같은 다른 키를 지우지 않도록, 읽은 값에서 내 몫(fields, topics)만 바꾼다.
+      const next = { ...loadDraft(), fields: chosenFields.map(f => f.id), topics };
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ fields: chosenFields.map(f => f.id), topics }));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
       } catch (e) {
         // 저장 실패해도 화면은 계속 쓸 수 있게 둔다.
       }
@@ -242,9 +236,9 @@
     }
 
     nextEl.addEventListener('click', () => {
+      // "건너뛰기"와 "다음" 모두 같은 곳으로 간다. 건너뛴 분야는 빈 배열로 저장돼 "분야 전체"가 된다.
       save();
-      // 3단계 화면이 아직 없어서 이동 대신 안내만 한다. 없는 페이지로 보내면 빈 화면이 뜬다.
-      noticeEl.textContent = '3단계는 다음 작업에서 만들어요';
+      location.href = NEXT_PAGE;
     });
 
     // 분야·토픽 이름은 코드가 아니라 data/*.json에 둔다.
