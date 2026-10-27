@@ -4,11 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brief It</title>
+  <!-- A1-4 임시: 프로필 안내 줄에서 디자인 토큰을 쓰기 위해 불러온다 (변수 이름이 겹치지 않아 기존 피드 모양은 그대로) -->
+  <link rel="stylesheet" href="styles/tokens.css">
   <style>
     body { font-family: sans-serif; margin: 2rem; color: #17202a; }
   </style>
 </head>
 <body>
+  <!-- A1-4 임시: 온보딩 결과 확인용 한 줄. A2에서 피드로 바꾸면서 이 블록(style, p, script)을 지운다 -->
+  <style>
+    .profile-status {
+      margin: 0;
+      padding: var(--space-3) var(--space-6);
+      font-size: var(--fs-meta);
+      color: var(--color-accent-strong);
+      background: var(--color-accent-tint);
+    }
+  </style>
+  <p class="profile-status" id="profile-status" hidden></p>
+  <script>
+    // 프로필이 없거나 모양이 다르면(예전 시험 데이터 등) 줄을 숨기고 아무것도 하지 않는다.
+    try {
+      const profile = JSON.parse(localStorage.getItem('briefit.profile'));
+      if (profile && Array.isArray(profile.interests)) {
+        const el = document.getElementById('profile-status');
+        el.textContent = '프로필 저장됨: 분야 ' + profile.interests.length + '개';
+        el.hidden = false;
+      }
+    } catch (e) {}
+  </script>
   <h1>Brief It</h1>
   <p>첫 화면입니다. 여기에 뉴스 카드 피드를 만들어 갈 예정입니다.</p>
   <script>

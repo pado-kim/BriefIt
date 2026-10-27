@@ -1,0 +1,7 @@
+[
+  { "id": "invest", "label": "투자·자산 판단", "order": 1 },
+  { "id": "work", "label": "업무·직무", "order": 2 },
+  { "id": "study", "label": "공부·교양", "order": 3 },
+  { "id": "current", "label": "시사 흐름 파악", "order": 4 },
+  { "id": "interest", "label": "그냥 흥미", "order": 5 }
+]
