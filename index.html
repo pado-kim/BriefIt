@@ -6,6 +6,9 @@
   <title>Brief It</title>
   <!-- A1-4 임시: 프로필 안내 줄에서 디자인 토큰을 쓰기 위해 불러온다 (변수 이름이 겹치지 않아 기존 피드 모양은 그대로) -->
   <link rel="stylesheet" href="styles/tokens.css">
+  <!-- A1-5: 프로필이 없으면 온보딩으로 보내는 입구 검사. 본문이 그려지기 전에 실행해야 하므로 head에서 불러온다 -->
+  <script src="js/profile.js"></script>
+  <script>BriefItProfile.guard('app');</script>
   <style>
     body { font-family: sans-serif; margin: 2rem; color: #17202a; }
   </style>

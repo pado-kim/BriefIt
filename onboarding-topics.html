@@ -131,6 +131,9 @@
       margin-top: var(--space-6);
     }
   </style>
+  <!-- 입구 검사: 본문이 그려지기 전에 실행해야 하므로 head에서 일반 script로 불러온다 -->
+  <script src="js/profile.js"></script>
+  <script>BriefItProfile.guard('step');</script>
 </head>
 <body>
   <main class="screen">
