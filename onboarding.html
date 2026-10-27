@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 관심 분야 선택</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      /* 데스크톱에서 열어도 폰 너비로 보이게 가운데 정렬 */
+      display: flex;
+      justify-content: center;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: var(--space-6);
+      /* 하단 고정 버튼에 목록이 가려지지 않도록 버튼 영역만큼 여유 */
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
+    }
+
+    .step {
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+      margin-top: var(--space-4);
+    }
+
+    h1 {
+      font-size: var(--fs-title);
+      line-height: var(--lh-tight);
+      margin-top: var(--space-2);
+    }
+
+    .desc {
+      color: var(--color-muted);
+      margin-top: var(--space-2);
+    }
+
+    .fields {
+      list-style: none;
+      padding: 0;
+      margin-top: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* 분야 한 줄: 손가락으로 누르기 쉽게 높이 64px(터치 영역 48px 이상) */
+    .field {
+      width: 100%;
+      min-height: 64px;
+      padding: 0 var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: inherit;
+      font-size: var(--fs-card-title);
+      color: var(--color-ink);
+      background: var(--color-surface);
+      /* 선택돼도 줄 높이가 변하지 않도록 평소에도 투명 테두리를 둠 */
+      border: 2px solid transparent;
+      border-radius: var(--radius-row);
+      cursor: pointer;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .field[aria-pressed="true"] {
+      background: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent-strong);
+    }
+
+    .check {
+      visibility: hidden;
+      font-weight: 700;
+    }
+    .field[aria-pressed="true"] .check { visibility: visible; }
+
+    /* 하단 고정 영역: 엄지가 닿는 위치에 큰 버튼 하나 */
+    .bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      padding: var(--space-4) var(--space-6);
+      padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+      background: var(--tabbar-bg);
+      -webkit-backdrop-filter: var(--tabbar-blur);
+      backdrop-filter: var(--tabbar-blur);
+    }
+
+    .next {
+      width: 100%;
+      max-width: 432px;
+      height: 56px;
+      font: inherit;
+      font-size: var(--fs-card-title);
+      font-weight: 700;
+      border: 0;
+      border-radius: var(--radius-button);
+      color: var(--color-surface);
+      background: var(--color-accent);
+      cursor: pointer;
+    }
+    .next:disabled {
+      background: var(--color-disabled-bg);
+      color: var(--color-disabled-ink);
+      cursor: not-allowed;
+    }
+
+    .notice {
+      text-align: center;
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+      min-height: var(--space-5);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <p class="step">1 / 4</p>
+    <h1>관심 있는 분야를<br>골라 주세요</h1>
+    <p class="desc">3개 이상 고르면 다음으로 넘어갈 수 있어요.</p>
+    <ul class="fields" id="fields"></ul>
+  </main>
+
+  <div class="bottom">
+    <div style="width:100%;max-width:432px">
+      <p class="notice" id="notice" role="status"></p>
+      <button class="next" id="next" type="button" disabled>3개 더 골라 주세요</button>
+    </div>
+  </div>
+
+  <script>
+    // 분야 목록. 이후 단계(세부 토픽 등)에서도 같은 이름을 쓰게 되므로 문자열을 바꾸지 않는다.
+    const FIELDS = ['국제금융', '한국부동산', '로봇·AI', '산업·기업', '과학·환경', '인문교양'];
+    const MIN_FIELDS = 3;
+    const STORAGE_KEY = 'briefit.profile';
+
+    // 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 프로필로 대체한다.
+    function loadProfile() {
+      try {
+        const profile = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return profile && typeof profile === 'object' ? profile : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // 다른 단계에서 저장한 값(토픽·이해도 등)을 지우지 않도록, 프로필 전체를 읽은 뒤 fields만 바꿔 저장한다.
+    function saveFields(fields) {
+      const profile = loadProfile();
+      profile.fields = fields;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      } catch (e) {
+        // 저장 실패(사생활 보호 모드 등)해도 선택 화면은 계속 쓸 수 있게 둔다.
+      }
+    }
+
+    // 저장된 선택 복원. 목록에 없는 이름은 걸러서 옛 데이터가 섞여도 개수 계산이 틀어지지 않게 한다.
+    const saved = loadProfile().fields;
+    const selected = new Set(Array.isArray(saved) ? saved.filter(f => FIELDS.includes(f)) : []);
+
+    const listEl = document.getElementById('fields');
+    const nextEl = document.getElementById('next');
+    const noticeEl = document.getElementById('notice');
+
+    function render() {
+      listEl.innerHTML = '';
+      FIELDS.forEach(name => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'field';
+        // 선택 상태를 aria-pressed로 두면 스타일과 스크린리더 안내가 한 값으로 맞춰진다.
+        btn.setAttribute('aria-pressed', selected.has(name));
+        btn.innerHTML = '<span></span><span class="check" aria-hidden="true">✓</span>';
+        btn.firstChild.textContent = name;
+        btn.addEventListener('click', () => toggle(name));
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+
+      const remain = MIN_FIELDS - selected.size;
+      nextEl.disabled = remain > 0;
+      nextEl.textContent = remain > 0 ? remain + '개 더 골라 주세요' : '다음';
+      noticeEl.textContent = '';
+    }
+
+    function toggle(name) {
+      if (selected.has(name)) selected.delete(name);
+      else selected.add(name);
+      // 목록 순서대로 저장해 선택 순서와 관계없이 같은 결과가 나오게 한다.
+      saveFields(FIELDS.filter(f => selected.has(f)));
+      render();
+    }
+
+    nextEl.addEventListener('click', () => {
+      if (selected.size < MIN_FIELDS) return;
+      // 2단계 화면이 아직 없어서 이동 대신 안내만 한다. 없는 페이지로 보내면 빈 화면이 뜬다.
+      noticeEl.textContent = '2단계는 다음 작업에서 만들어요';
+    });
+
+    render();
+  </script>
+</body>
+</html>
