@@ -1,0 +1,8 @@
+[
+  { "id": "finance", "label": "경제·금융", "order": 1 },
+  { "id": "realestate", "label": "부동산", "order": 2 },
+  { "id": "robot-ai", "label": "AI·로봇", "order": 3 },
+  { "id": "industry", "label": "산업·기업", "order": 4 },
+  { "id": "science-env", "label": "과학·환경", "order": 5 },
+  { "id": "humanities", "label": "인문·교양", "order": 6 }
+]

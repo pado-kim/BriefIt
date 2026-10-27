@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 세부 토픽 선택</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: var(--space-6);
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
+    }
+
+    /* 이전 단계로 돌아가는 링크. 손가락이 닿기 쉽게 높이를 48px 확보 */
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+
+    .step {
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+    }
+
+    h1 {
+      font-size: var(--fs-title);
+      line-height: var(--lh-tight);
+      margin-top: var(--space-2);
+    }
+
+    .desc {
+      color: var(--color-muted);
+      margin-top: var(--space-2);
+    }
+
+    .group { margin-top: var(--space-6); }
+
+    .group h2 {
+      font-size: var(--fs-card-title);
+      line-height: var(--lh-tight);
+    }
+
+    /* 칩은 줄바꿈으로 흘러가게 해서 개수가 많아도 가로 스크롤이 생기지 않는다 */
+    .chips {
+      list-style: none;
+      padding: 0;
+      margin-top: var(--space-3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      font: inherit;
+      color: var(--color-ink);
+      background: var(--color-surface);
+      /* 선택돼도 크기가 변하지 않도록 평소에도 투명 테두리를 둠 */
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent-strong);
+      font-weight: 700;
+    }
+
+    .bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      padding: var(--space-4) var(--space-6);
+      padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+      background: var(--tabbar-bg);
+      -webkit-backdrop-filter: var(--tabbar-blur);
+      backdrop-filter: var(--tabbar-blur);
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 432px;
+    }
+
+    .notice {
+      text-align: center;
+      font-size: var(--fs-meta);
+      color: var(--color-muted);
+      min-height: var(--space-5);
+    }
+
+    .next {
+      width: 100%;
+      height: 56px;
+      font: inherit;
+      font-size: var(--fs-card-title);
+      font-weight: 700;
+      border: 0;
+      border-radius: var(--radius-button);
+      color: var(--color-surface);
+      background: var(--color-accent);
+      cursor: pointer;
+    }
+    /* 토픽을 하나도 안 골랐을 때의 "건너뛰기": 같은 크기의 보조 스타일 */
+    .next.skip {
+      color: var(--color-ink);
+      background: var(--color-line);
+    }
+
+    .error {
+      color: var(--color-muted);
+      margin-top: var(--space-6);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <a class="back" href="onboarding.html">‹ 이전</a>
+    <p class="step">2 / 4</p>
+    <h1>더 궁금한 주제를<br>골라 주세요</h1>
+    <p class="desc">고르지 않으면 그 분야 전체를 보여 드려요.</p>
+    <div id="groups"></div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <div class="bottom">
+    <div class="bottom-inner">
+      <p class="notice" id="notice" role="status"></p>
+      <button class="next skip" id="next" type="button">건너뛰기</button>
+    </div>
+  </div>
+
+  <script>
+    const DRAFT_KEY = 'briefit_onboarding_draft';
+    const PREV_PAGE = 'onboarding.html';
+
+    // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
+    // (1단계 화면에도 같은 함수가 있다. 두 파일의 저장 모양을 같이 바꿔야 한다.)
+    function loadDraft() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+        return draft && typeof draft === 'object' ? draft : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    const groupsEl = document.getElementById('groups');
+    const nextEl = document.getElementById('next');
+    const noticeEl = document.getElementById('notice');
+    const errorEl = document.getElementById('error');
+
+    let chosenFields = [];   // 1단계에서 고른 분야 ({id, label}) — fields.json의 order 순서
+    let topicsByField = {};  // topics.json 전체
+    const selected = {};     // 분야 id -> 선택한 토픽 id의 Set
+
+    // 모든 분야를 키로 저장한다. 빈 배열 []은 "그 분야 전체"로 해석하기 때문에,
+    // 건너뛴 분야도 키는 남겨서 "골라 보지 않음"과 "전체 선택"이 같은 뜻으로 저장되게 한다.
+    function save() {
+      const topics = {};
+      chosenFields.forEach(f => {
+        topics[f.id] = topicsByField[f.id].filter(t => selected[f.id].has(t.id)).map(t => t.id);
+      });
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ fields: chosenFields.map(f => f.id), topics }));
+      } catch (e) {
+        // 저장 실패해도 화면은 계속 쓸 수 있게 둔다.
+      }
+    }
+
+    function totalSelected() {
+      return chosenFields.reduce((sum, f) => sum + selected[f.id].size, 0);
+    }
+
+    function updateButton() {
+      const any = totalSelected() > 0;
+      nextEl.textContent = any ? '다음' : '건너뛰기';
+      nextEl.classList.toggle('skip', !any);
+    }
+
+    function toggle(fieldId, topicId, chipEl) {
+      const set = selected[fieldId];
+      if (set.has(topicId)) set.delete(topicId);
+      else set.add(topicId);
+      chipEl.setAttribute('aria-pressed', set.has(topicId));
+      save();
+      updateButton();
+    }
+
+    function render() {
+      groupsEl.innerHTML = '';
+      chosenFields.forEach(field => {
+        const group = document.createElement('section');
+        group.className = 'group';
+        const title = document.createElement('h2');
+        title.textContent = field.label;
+        const chips = document.createElement('ul');
+        chips.className = 'chips';
+
+        topicsByField[field.id].forEach(topic => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = topic.label;
+          btn.setAttribute('aria-pressed', selected[field.id].has(topic.id));
+          btn.addEventListener('click', () => toggle(field.id, topic.id, btn));
+          li.appendChild(btn);
+          chips.appendChild(li);
+        });
+
+        group.append(title, chips);
+        groupsEl.appendChild(group);
+      });
+      updateButton();
+    }
+
+    nextEl.addEventListener('click', () => {
+      save();
+      // 3단계 화면이 아직 없어서 이동 대신 안내만 한다. 없는 페이지로 보내면 빈 화면이 뜬다.
+      noticeEl.textContent = '3단계는 다음 작업에서 만들어요';
+    });
+
+    // 분야·토픽 이름은 코드가 아니라 data/*.json에 둔다.
+    Promise.all([
+      fetch('data/fields.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('data/topics.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    ])
+      .then(([fieldsData, topicsData]) => {
+        topicsByField = topicsData;
+        const draft = loadDraft();
+        const savedFields = Array.isArray(draft.fields) ? draft.fields : [];
+        const savedTopics = draft.topics && typeof draft.topics === 'object' ? draft.topics : {};
+
+        // 1단계에서 고른 분야만 남긴다. 토픽이 없는 분야 id가 섞여 있어도 화면이 깨지지 않게 걸러 낸다.
+        chosenFields = fieldsData
+          .slice().sort((a, b) => a.order - b.order)
+          .filter(f => savedFields.includes(f.id) && Array.isArray(topicsByField[f.id]));
+
+        // 분야를 고르지 않고 이 주소로 바로 들어온 경우엔 1단계로 돌려보낸다.
+        if (chosenFields.length === 0) {
+          location.replace(PREV_PAGE);
+          return;
+        }
+
+        // 저장된 토픽 복원. 목록에 없는 id는 걸러 낸다.
+        chosenFields.forEach(f => {
+          const saved = Array.isArray(savedTopics[f.id]) ? savedTopics[f.id] : [];
+          selected[f.id] = new Set(saved.filter(id => topicsByField[f.id].some(t => t.id === id)));
+        });
+        render();
+      })
+      .catch(() => {
+        // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+        errorEl.hidden = false;
+        errorEl.textContent = '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.';
+      });
+  </script>
+</body>
+</html>

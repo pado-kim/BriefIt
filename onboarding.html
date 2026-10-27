@@ -121,11 +121,9 @@
       cursor: not-allowed;
     }
 
-    .notice {
-      text-align: center;
-      font-size: var(--fs-meta);
+    .error {
       color: var(--color-muted);
-      min-height: var(--space-5);
+      margin-top: var(--space-6);
     }
   </style>
 </head>
@@ -135,62 +133,70 @@
     <h1>관심 있는 분야를<br>골라 주세요</h1>
     <p class="desc">3개 이상 고르면 다음으로 넘어갈 수 있어요.</p>
     <ul class="fields" id="fields"></ul>
+    <p class="error" id="error" role="alert" hidden></p>
   </main>
 
   <div class="bottom">
-    <div style="width:100%;max-width:432px">
-      <p class="notice" id="notice" role="status"></p>
-      <button class="next" id="next" type="button" disabled>3개 더 골라 주세요</button>
-    </div>
+    <button class="next" id="next" type="button" disabled>3개 더 골라 주세요</button>
   </div>
 
   <script>
-    // 분야 목록. 이후 단계(세부 토픽 등)에서도 같은 이름을 쓰게 되므로 문자열을 바꾸지 않는다.
-    const FIELDS = ['국제금융', '한국부동산', '로봇·AI', '산업·기업', '과학·환경', '인문교양'];
     const MIN_FIELDS = 3;
-    const STORAGE_KEY = 'briefit.profile';
+    // 온보딩 중에만 쓰는 임시 저장 키. 최종 프로필(briefit.profile)은 4단계가 끝날 때 만든다.
+    const DRAFT_KEY = 'briefit_onboarding_draft';
+    const NEXT_PAGE = 'onboarding-topics.html';
 
-    // 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 프로필로 대체한다.
-    function loadProfile() {
+    // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
+    // (2단계 화면에도 같은 함수가 있다. 두 파일의 저장 모양을 같이 바꿔야 한다.)
+    function loadDraft() {
       try {
-        const profile = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return profile && typeof profile === 'object' ? profile : {};
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+        return draft && typeof draft === 'object' ? draft : {};
       } catch (e) {
         return {};
       }
     }
 
-    // 다른 단계에서 저장한 값(토픽·이해도 등)을 지우지 않도록, 프로필 전체를 읽은 뒤 fields만 바꿔 저장한다.
-    function saveFields(fields) {
-      const profile = loadProfile();
-      profile.fields = fields;
+    // 분야를 바꿔 돌아온 경우를 위해, 선택에서 빠진 분야의 토픽은 같이 지운다.
+    // 남겨 두면 다음 단계들이 더 이상 고르지 않은 분야의 데이터를 받게 된다.
+    function saveFields(fieldIds) {
+      const draft = loadDraft();
+      const oldTopics = draft.topics && typeof draft.topics === 'object' ? draft.topics : {};
+      const topics = {};
+      fieldIds.forEach(id => {
+        if (Array.isArray(oldTopics[id])) topics[id] = oldTopics[id];
+      });
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ fields: fieldIds, topics }));
       } catch (e) {
         // 저장 실패(사생활 보호 모드 등)해도 선택 화면은 계속 쓸 수 있게 둔다.
       }
     }
 
-    // 저장된 선택 복원. 목록에 없는 이름은 걸러서 옛 데이터가 섞여도 개수 계산이 틀어지지 않게 한다.
-    const saved = loadProfile().fields;
-    const selected = new Set(Array.isArray(saved) ? saved.filter(f => FIELDS.includes(f)) : []);
-
     const listEl = document.getElementById('fields');
     const nextEl = document.getElementById('next');
-    const noticeEl = document.getElementById('notice');
+    const errorEl = document.getElementById('error');
+
+    let fields = [];          // fields.json에서 읽은 분야 목록 (order 순)
+    const selected = new Set();
 
     function render() {
       listEl.innerHTML = '';
-      FIELDS.forEach(name => {
+      fields.forEach(field => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'field';
         // 선택 상태를 aria-pressed로 두면 스타일과 스크린리더 안내가 한 값으로 맞춰진다.
-        btn.setAttribute('aria-pressed', selected.has(name));
-        btn.innerHTML = '<span></span><span class="check" aria-hidden="true">✓</span>';
-        btn.firstChild.textContent = name;
-        btn.addEventListener('click', () => toggle(name));
+        btn.setAttribute('aria-pressed', selected.has(field.id));
+        const label = document.createElement('span');
+        label.textContent = field.label;
+        const check = document.createElement('span');
+        check.className = 'check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        btn.append(label, check);
+        btn.addEventListener('click', () => toggle(field.id));
         li.appendChild(btn);
         listEl.appendChild(li);
       });
@@ -198,24 +204,46 @@
       const remain = MIN_FIELDS - selected.size;
       nextEl.disabled = remain > 0;
       nextEl.textContent = remain > 0 ? remain + '개 더 골라 주세요' : '다음';
-      noticeEl.textContent = '';
     }
 
-    function toggle(name) {
-      if (selected.has(name)) selected.delete(name);
-      else selected.add(name);
+    function selectedIds() {
       // 목록 순서대로 저장해 선택 순서와 관계없이 같은 결과가 나오게 한다.
-      saveFields(FIELDS.filter(f => selected.has(f)));
+      return fields.filter(f => selected.has(f.id)).map(f => f.id);
+    }
+
+    function toggle(id) {
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      saveFields(selectedIds());
       render();
     }
 
     nextEl.addEventListener('click', () => {
       if (selected.size < MIN_FIELDS) return;
-      // 2단계 화면이 아직 없어서 이동 대신 안내만 한다. 없는 페이지로 보내면 빈 화면이 뜬다.
-      noticeEl.textContent = '2단계는 다음 작업에서 만들어요';
+      saveFields(selectedIds());
+      location.href = NEXT_PAGE;
     });
 
-    render();
+    // 분야 목록은 코드가 아니라 data/fields.json에 둔다. 분야를 늘리거나 이름을 바꿔도 이 파일은 고치지 않는다.
+    fetch('data/fields.json')
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        fields = data.slice().sort((a, b) => a.order - b.order);
+        // 저장된 선택 복원. 목록에 없는 id는 걸러서 옛 데이터가 섞여도 개수 계산이 틀어지지 않게 한다.
+        const saved = loadDraft().fields;
+        if (Array.isArray(saved)) {
+          saved.forEach(id => { if (fields.some(f => f.id === id)) selected.add(id); });
+        }
+        render();
+      })
+      .catch(() => {
+        // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+        errorEl.hidden = false;
+        errorEl.textContent = '분야 목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.';
+      });
   </script>
 </body>
 </html>

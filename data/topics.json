@@ -1,0 +1,50 @@
+{
+  "finance": [
+    { "id": "finance-us-rate", "label": "미국 금리" },
+    { "id": "finance-kr-rate", "label": "한국 금리" },
+    { "id": "finance-usdkrw", "label": "원/달러 환율" },
+    { "id": "finance-global-stocks", "label": "국제 증시" },
+    { "id": "finance-gold-commodities", "label": "금·원자재" },
+    { "id": "finance-global-trade", "label": "글로벌 무역" }
+  ],
+  "realestate": [
+    { "id": "realestate-seoul-apt", "label": "서울 아파트" },
+    { "id": "realestate-metro-newtown", "label": "수도권·신도시" },
+    { "id": "realestate-lease-rent", "label": "전세·월세" },
+    { "id": "realestate-subscription", "label": "청약·분양" },
+    { "id": "realestate-loan-rate", "label": "대출·금리" },
+    { "id": "realestate-policy-tax", "label": "부동산 정책·세금" }
+  ],
+  "robot-ai": [
+    { "id": "robot-ai-humanoid", "label": "휴머노이드" },
+    { "id": "robot-ai-genai", "label": "생성형 AI" },
+    { "id": "robot-ai-services", "label": "AI 서비스·활용" },
+    { "id": "robot-ai-self-driving", "label": "자율주행" },
+    { "id": "robot-ai-industrial-robot", "label": "산업용 로봇" },
+    { "id": "robot-ai-regulation-ethics", "label": "AI 규제·윤리" }
+  ],
+  "industry": [
+    { "id": "industry-semiconductor", "label": "반도체" },
+    { "id": "industry-battery-ev", "label": "배터리·전기차" },
+    { "id": "industry-big-tech", "label": "빅테크" },
+    { "id": "industry-bio-pharma", "label": "바이오·제약" },
+    { "id": "industry-startup-vc", "label": "스타트업·투자" },
+    { "id": "industry-energy", "label": "에너지" }
+  ],
+  "science-env": [
+    { "id": "science-env-climate", "label": "기후변화" },
+    { "id": "science-env-space", "label": "우주" },
+    { "id": "science-env-energy-transition", "label": "에너지 전환" },
+    { "id": "science-env-life-science", "label": "생명과학" },
+    { "id": "science-env-new-materials", "label": "신소재" },
+    { "id": "science-env-medical-research", "label": "의학 연구" }
+  ],
+  "humanities": [
+    { "id": "humanities-philosophy", "label": "철학" },
+    { "id": "humanities-econ-concepts", "label": "경제 개념" },
+    { "id": "humanities-history", "label": "역사" },
+    { "id": "humanities-psychology", "label": "심리" },
+    { "id": "humanities-sociology", "label": "사회학" },
+    { "id": "humanities-literature-books", "label": "문학·책" }
+  ]
+}
