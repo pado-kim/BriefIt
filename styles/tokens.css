@@ -31,8 +31,11 @@
   --fs-body: 14px;
   --fs-meta: 12px;
   --fs-tab: 11px;
+  --fs-issue-title: 22px;   /* 이슈 상세 제목 (28px은 긴 제목이 너무 많이 접힌다) */
+  --fs-reading: 16px;       /* 이슈 상세의 요약 본문 */
   --lh-tight: 1.35;
   --lh-body: 1.5;
+  --lh-reading: 1.7;        /* 오래 읽는 글은 줄 간격을 넉넉하게 */
 
   /* 모서리: 카드는 B처럼 넉넉하게 */
   --radius-card: 20px;

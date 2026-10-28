@@ -215,8 +215,7 @@
     /* ───── 1. 설정 ───── */
     const PROFILE_KEY = 'briefit.profile';   // 온보딩을 끝내면 만들어지는 프로필 (js/profile.js와 같은 키)
 
-    // 이슈 상세 화면 주소는 여기 한 곳에서만 만든다. 상세 화면(issue.html)을 만들면 DETAIL_READY만 true로 바꾼다.
-    const DETAIL_READY = false;
+    // 이슈 상세 화면 주소는 여기 한 곳에서만 만든다 (issue.html은 주소를 읽기만 한다)
     function issueUrl(id) { return 'issue.html?id=' + encodeURIComponent(id); }
 
     // 분야 아이콘. 우리가 직접 쓴 고정 SVG 조각이라 innerHTML을 써도 안전하다 (데이터가 섞이지 않는다).
@@ -327,13 +326,6 @@
       const a = el('a', className);
       a.href = issueUrl(item.id);
       a.dataset.field = item.field;
-      // 상세 화면이 생기기 전에는 이동하지 않고 안내만 띄운다
-      a.addEventListener('click', event => {
-        if (!DETAIL_READY) {
-          event.preventDefault();
-          showNotice('상세 화면은 다음 작업에서 만들어요');
-        }
-      });
       return a;
     }
 
