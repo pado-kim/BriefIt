@@ -5,6 +5,11 @@
   <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Brief It</title>
+  <!-- 앱 이름·아이콘 정보(manifest)와 탭 아이콘. theme-color는 HTML 속성이라 토큰 변수를 쓸 수 없어 값을 직접 적는다 -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="stylesheet" href="styles/tokens.css">
   <!-- 프로필이 없으면 온보딩으로 보내는 입구 검사. 본문이 그려지기 전에 실행해야 깜빡임이 없어 head에서 불러온다 -->
   <script src="js/profile.js"></script>
@@ -50,6 +55,10 @@
     [data-field="industry"]    { --field-color: var(--field-industry); }
     [data-field="science-env"] { --field-color: var(--field-science-env); }
     [data-field="humanities"]  { --field-color: var(--field-humanities); }
+
+    /* ───── 로고: 높이 28px, 눌리는 영역은 44px 이상 ───── */
+    .logo { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+    .logo img { display: block; height: 28px; width: auto; }
 
     /* ───── 인사말 + 제목 ───── */
     .greeting { color: var(--color-muted); font-size: var(--fs-meta); }
@@ -187,6 +196,7 @@
 <body>
   <div class="screen">
     <header>
+      <a class="logo" href="index.html"><img src="assets/logo/brief-it-logo-black.svg" alt="Brief It"></a>
       <p class="greeting" id="greeting"></p>
       <h1>내 피드</h1>
     </header>
