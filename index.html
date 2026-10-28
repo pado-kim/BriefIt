@@ -33,14 +33,17 @@
       max-width: 480px;
       min-height: 100dvh;
       padding: var(--space-6);
+      /* 폰에서 오른쪽이 밀려 나가 잘려 보이는 일을 막는다. 가로로 미는 건 칩 줄만 */
+      overflow-x: clip;
       /* 마지막 행이 하단 탭바에 가려지지 않도록 탭바 높이만큼 여유 */
       padding-bottom: calc(var(--tabbar-height) + var(--space-6));
     }
 
     a { color: inherit; text-decoration: none; }
+    /* 카드에 overflow:hidden을 쓰지 않아 테두리가 잘리지 않는다 (예전엔 그룹 카드 안에서 잘려 파란 선처럼 보였다) */
     a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
-    /* 분야 id마다 --field-color 하나만 정해 두면, 라벨·타일·대표 카드가 같은 변수를 읽는다 */
+    /* 분야 id마다 --field-color 하나만 정해 두면, 라벨·타일이 같은 변수를 읽는다 */
     [data-field="finance"]     { --field-color: var(--field-finance); }
     [data-field="realestate"]  { --field-color: var(--field-realestate); }
     [data-field="robot-ai"]    { --field-color: var(--field-robot-ai); }
@@ -88,56 +91,34 @@
       border: 1px solid currentColor;
       border-radius: var(--radius-pill);
     }
-    .hl { font-weight: 700; color: var(--color-accent); }
+    /* 제목 속 강조는 굵기만 바꾼다. 색은 주변과 같다 (파랑이면 링크처럼 보이므로) */
+    .hl { font-weight: 800; color: inherit; }
 
-    /* ───── 대표 카드 ───── */
-    .hero {
-      display: block;
-      padding: var(--space-5);
-      border-radius: var(--radius-card);
-      background: var(--field-color);
-      color: var(--color-surface);
-    }
-    .hero .label { font-size: var(--fs-meta); font-weight: 700; }
-    .hero h2 {
-      font-size: var(--fs-title);
-      line-height: var(--lh-tight);
-      margin-top: var(--space-2);
-      /* 제목은 최대 3줄. 넘치면 말줄임 */
-      display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    /* 진한 배경 위에서는 포인트 색이 안 보이므로 굵기만으로 강조한다 */
-    .hero .hl { color: inherit; font-weight: 800; }
-    .hero .summary {
-      margin-top: var(--space-3);
-      display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .hero .meta { margin-top: var(--space-4); }
-
-    /* ───── 작은 행 목록: 둥근 흰 카드 하나 안에 행들 ───── */
-    .list {
-      margin-top: var(--space-3);
-      background: var(--color-surface);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-    }
-    .row {
+    /* ───── 이슈 카드: 이슈마다 따로 떨어진 흰 카드 ───── */
+    .list { display: flex; flex-direction: column; gap: var(--space-3); }
+    .card {
       display: flex;
       align-items: center;
       gap: var(--space-4);
       min-height: var(--tap-min);
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-4);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      /* 새 색 값 없이 글자색을 옅게 풀어 약한 그림자를 만든다 */
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
     }
-    .row + .row { border-top: 1px solid var(--color-line); }
-    .row .text { flex: 1; min-width: 0; }
-    .row .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); }
-    .row h3 {
+    .card .text { flex: 1; min-width: 0; }
+    .card .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); }
+    .card h3 {
       font-size: var(--fs-body);
+      font-weight: 600;
       line-height: var(--lh-tight);
       margin: var(--space-1) 0;
+      /* 제목이 한 줄이어도 두 줄 높이를 확보해 모든 카드가 같은 크기로 보이게 한다 */
+      min-height: calc(2 * 1em * var(--lh-tight));
       display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .row .meta { color: var(--color-muted); }
+    .card .meta { color: var(--color-muted); }
     .tile {
       flex: none;
       width: var(--tile-size);
@@ -346,17 +327,8 @@
       return a;
     }
 
-    function buildHero(item, ctx) {
-      const a = issueLink('hero', item);
-      a.append(el('div', 'label', buildLabel(item, ctx)));
-      const h2 = el('h2');
-      buildTitle(h2, item.title, item.highlights);
-      a.append(h2, el('p', 'summary', item.summary), buildMeta(item));
-      return a;
-    }
-
-    function buildRow(item, ctx) {
-      const a = issueLink('row', item);
+    function buildCard(item, ctx) {
+      const a = issueLink('card', item);
       const text = el('div', 'text');
       const h3 = el('h3');
       buildTitle(h3, item.title, item.highlights);
@@ -410,13 +382,10 @@
       const visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
       if (visible.length === 0) { feed.append(buildEmpty()); return; }
 
-      const [first, ...rest] = visible;
-      feed.append(buildHero(first, ctx));
-      if (rest.length > 0) {
-        const list = el('div', 'list');
-        rest.forEach(item => list.append(buildRow(item, ctx)));
-        feed.append(list);
-      }
+      // 모든 이슈를 같은 크기의 카드로 최신순(ctx.mine이 이미 정렬됨) 그대로 넣는다
+      const list = el('div', 'list');
+      visible.forEach(item => list.append(buildCard(item, ctx)));
+      feed.append(list);
       feed.append(buildEnd());
     }
 
