@@ -10,7 +10,121 @@
   <script src="js/profile.js"></script>
   <script>BriefItProfile.guard('app');</script>
   <style>
-    body { font-family: sans-serif; margin: 2rem; color: #17202a; }
+    /* ───── 1. 색과 기본 설정 (CSS 변수: 색을 한 곳에서 관리) ───── */
+    :root {
+      --ink: #17202a;
+      --muted: #5b6b7a;
+      --paper: #ffffff;
+      --tint: #f3f4f6;
+      --accent: #e4572e;
+      --finance: #1f6f8b;
+      --realestate: #c98a0a;
+      --tech: #e4572e;
+      --humanities: #8a6fb0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    /* ───── 2. 상단 영역 ───── */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .today { color: var(--muted); font-size: 14px; }
+    .notice {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ───── 3. 주제 필터 칩 ───── */
+    .toolbar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 20px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      border: 0;
+      background: var(--tint);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; }
+    .spacer { flex: 1; }
+
+    /* ───── 4. 카드 그리드 (화면 너비에 맞춰 자동으로 열 수가 바뀜) ───── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 20px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--tint);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 130px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      color: #fff;
+    }
+    .thumb.국제금융 { background: linear-gradient(135deg, #1f6f8b, #2b3a4a); }
+    .thumb.한국부동산 { background: linear-gradient(135deg, #c98a0a, #7a5a1a); }
+    .thumb.로봇·AI { background: linear-gradient(135deg, #e4572e, #8c2f1a); }
+    .thumb.인문교양 { background: linear-gradient(135deg, #8a6fb0, #4a3a6a); }
+    .tag {
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .body h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+    .body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: auto; }
+    .actions { display: flex; gap: 8px; padding-top: 4px; }
+    .btn {
+      border: 1px solid #d5d9de;
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .empty { grid-column: 1 / -1; color: var(--muted); padding: 40px 0; text-align: center; }
   </style>
 </head>
 <body>
@@ -36,11 +150,201 @@
       }
     } catch (e) {}
   </script>
-  <h1>Brief It</h1>
-  <p>첫 화면입니다. 여기에 뉴스 카드 피드를 만들어 갈 예정입니다.</p>
+  <header>
+    <div class="logo">Brief <span>It</span></div>
+    <div class="today" id="today"></div>
+  </header>
+  <div class="notice">지금 보이는 기사는 화면 확인용 <b>예시 데이터</b>입니다. 실제 뉴스는 다음 단계에서 연결합니다.</div>
+
+  <div class="toolbar" id="toolbar"></div>
+  <main id="feed"></main>
+
   <script>
-    // 동작 확인용: 브라우저 개발자도구(F12) 콘솔에 이 문장이 보이면 JS가 정상 동작하는 것입니다.
-    console.log("Brief It 시작!");
+    /* ───── 5. 데이터: data/feed.json 과 같은 내용 (JSON 모양 그대로) ─────
+       화면이 파일을 직접 읽으려면 로컬 서버가 필요해서, 지금은 복사본을 넣어 두었다.
+       다음 단계에서 이 부분을 feed.json 읽기로 바꾼다. */
+    const FEED = {
+  "_comment": "예시 데이터입니다. 실제 뉴스가 아니라 화면과 JSON 모양을 확인하기 위한 샘플이며, 나중에 scripts가 진짜 기사로 채웁니다.",
+  "updated": "2026-10-26T00:00:00Z",
+  "items": [
+    {
+      "id": "sample-001",
+      "kind": "news",
+      "topic": "국제금융",
+      "title": "미국 금리 경로와 원/달러 환율, 어디로 향하나",
+      "summary": "연준의 금리 인하 속도에 따라 원화 가치와 한국 금리 결정의 선택지가 달라질 수 있다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-26T09:00:00Z"
+    },
+    {
+      "id": "sample-002",
+      "kind": "news",
+      "topic": "국제금융",
+      "title": "미 국채 금리 상승이 한국 채권시장에 주는 신호",
+      "summary": "장기 금리가 오르면 해외 자금 흐름과 국내 대출 금리에도 영향을 줄 수 있다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-25T21:30:00Z"
+    },
+    {
+      "id": "sample-003",
+      "kind": "news",
+      "topic": "한국부동산",
+      "title": "서울 아파트 거래량과 대출 규제, 무엇이 달라졌나",
+      "summary": "거래량 변화와 대출 규제의 방향을 함께 보면 시장 분위기를 읽는 데 도움이 된다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-26T07:40:00Z"
+    },
+    {
+      "id": "sample-004",
+      "kind": "news",
+      "topic": "한국부동산",
+      "title": "전세와 월세 비중 변화가 의미하는 것",
+      "summary": "임대차 시장에서 월세 비중이 늘면 주거비 부담과 수요 구조가 함께 바뀐다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-25T18:10:00Z"
+    },
+    {
+      "id": "sample-005",
+      "kind": "news",
+      "topic": "로봇·AI",
+      "title": "휴머노이드 로봇, 공장 현장 투입이 늘어난다",
+      "summary": "시범 도입이 확대되며 안전성과 작업 범위가 상용화의 핵심 과제로 떠오르고 있다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-26T08:15:00Z"
+    },
+    {
+      "id": "sample-006",
+      "kind": "news",
+      "topic": "로봇·AI",
+      "title": "작은 언어모델과 온디바이스 AI 경쟁",
+      "summary": "클라우드 없이 기기 안에서 도는 AI가 속도와 개인정보 면에서 주목받는다.",
+      "source": "예시 매체",
+      "url": "#",
+      "publishedAt": "2026-10-25T23:00:00Z"
+    },
+    {
+      "id": "sample-007",
+      "kind": "knowledge",
+      "topic": "인문교양",
+      "title": "오늘의 지식: 기회비용이란 무엇인가",
+      "summary": "무언가를 선택하면서 포기한 가장 좋은 대안의 가치. 모든 선택에는 보이지 않는 비용이 따른다.",
+      "source": "추천 (예시)",
+      "url": "#",
+      "publishedAt": "2026-10-26T06:00:00Z"
+    },
+    {
+      "id": "sample-008",
+      "kind": "knowledge",
+      "topic": "인문교양",
+      "title": "오늘의 지식: 스토아 철학의 ‘통제 가능한 것’",
+      "summary": "내가 바꿀 수 있는 것과 없는 것을 구분하고, 바꿀 수 있는 것에만 힘을 쓰라는 생각.",
+      "source": "추천 (예시)",
+      "url": "#",
+      "publishedAt": "2026-10-25T06:00:00Z"
+    }
+  ]
+};
+    const ITEMS = FEED.items;
+
+    /* ───── 6. 상태: 지금 어떤 주제/보기인지, 저장·숨김 목록 ───── */
+    const TOPICS = ["전체", "국제금융", "한국부동산", "로봇·AI", "인문교양"];
+    let currentTopic = "전체";
+    let showSavedOnly = false;
+
+    // localStorage: 브라우저에 작은 데이터를 저장하는 곳 (새로고침해도 남는다)
+    function load(key) {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+      catch (e) { return new Set(); }
+    }
+    function save(key, set) {
+      try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
+    }
+    const saved = load("briefit.saved");
+    const hidden = load("briefit.hidden");
+
+    /* ───── 7. 화면 그리기 ───── */
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    }
+
+    function renderToolbar() {
+      const bar = document.getElementById("toolbar");
+      bar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (t === currentTopic && !showSavedOnly ? " active" : "");
+        b.textContent = t;
+        b.onclick = () => { currentTopic = t; showSavedOnly = false; render(); };
+        bar.appendChild(b);
+      });
+      const sp = document.createElement("div");
+      sp.className = "spacer";
+      bar.appendChild(sp);
+      const sv = document.createElement("button");
+      sv.className = "chip" + (showSavedOnly ? " active" : "");
+      sv.textContent = "저장함 " + saved.size;
+      sv.onclick = () => { showSavedOnly = !showSavedOnly; render(); };
+      bar.appendChild(sv);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("feed");
+      feed.innerHTML = "";
+      const list = ITEMS.filter((it) => {
+        if (hidden.has(it.id)) return false;                       // 관심 없음으로 숨긴 것 제외
+        if (showSavedOnly) return saved.has(it.id);                // 저장함 보기
+        return currentTopic === "전체" || it.topic === currentTopic; // 주제 필터
+      });
+      if (list.length === 0) {
+        feed.innerHTML = '<div class="empty">보여 줄 카드가 없습니다.</div>';
+        return;
+      }
+      list.forEach((it) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<div class="thumb ' + it.topic + '"><span class="tag">' + it.topic + '</span></div>' +
+          '<div class="body">' +
+            '<h3></h3><p></p>' +
+            '<div class="meta"></div>' +
+            '<div class="actions"></div>' +
+          '</div>';
+        // 글자는 textContent로 넣는다 (기사 제목에 이상한 코드가 섞여 있어도 안전하게 글자로만 표시)
+        card.querySelector("h3").textContent = it.title;
+        card.querySelector("p").textContent = it.summary;
+        card.querySelector(".meta").textContent = it.source + " · " + formatDate(it.publishedAt);
+
+        const actions = card.querySelector(".actions");
+        const saveBtn = document.createElement("button");
+        saveBtn.className = "btn" + (saved.has(it.id) ? " on" : "");
+        saveBtn.textContent = saved.has(it.id) ? "저장됨" : "저장";
+        saveBtn.onclick = () => {
+          saved.has(it.id) ? saved.delete(it.id) : saved.add(it.id);
+          save("briefit.saved", saved);
+          render();
+        };
+        const hideBtn = document.createElement("button");
+        hideBtn.className = "btn";
+        hideBtn.textContent = "관심 없음";
+        hideBtn.onclick = () => { hidden.add(it.id); save("briefit.hidden", hidden); render(); };
+        actions.appendChild(saveBtn);
+        actions.appendChild(hideBtn);
+
+        feed.appendChild(card);
+      });
+    }
+
+    function render() { renderToolbar(); renderFeed(); }
+
+    document.getElementById("today").textContent =
+      new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
+    render();
   </script>
 </body>
 </html>
