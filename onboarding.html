@@ -129,6 +129,9 @@
   <!-- 입구 검사: 본문이 그려지기 전에 실행해야 하므로 head에서 일반 script로 불러온다 -->
   <script src="js/profile.js"></script>
   <script>BriefItProfile.guard('start');</script>
+  <!-- 앱을 새로 연 세션에서 한 번만 보이는 스플래시. 입구 검사 뒤에 불러온다 -->
+  <link rel="stylesheet" href="styles/splash.css">
+  <script src="js/splash.js"></script>
 </head>
 <body>
   <main class="screen">

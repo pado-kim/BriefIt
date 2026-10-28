@@ -39,6 +39,8 @@
   // 자동 이동은 replace로 한다. href로 가면 뒤로가기를 눌렀을 때 방금 튕겨 나온 화면으로 돌아와
   // 다시 튕겨 나가는 함정에 빠지기 때문이다.
   function go(page) {
+    // splash.js가 "떠나는 화면"에서 스플래시를 시작하지 않도록 알린다.
+    window.BriefItRedirecting = true;
     location.replace(page);
   }
 

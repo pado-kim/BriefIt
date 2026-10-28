@@ -1,0 +1,62 @@
+/* 스플래시 스타일. 동작은 js/splash.js, 크기는 tokens.css의 --splash-* 변수(나중에 숫자만 바꾸면 된다). */
+
+/* 서비스명 글꼴. block은 글꼴이 오기 전엔 글자를 숨겨서 기본 글꼴이 잠깐 보였다 바뀌는 것을 막는다 */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 700;
+  font-display: block;
+  src: url('../assets/fonts/space-grotesk-700.woff2') format('woff2');
+}
+
+/* 레이어가 만들어지기 전(첫 화면이 그려질 때)의 흰 덮개 */
+html.splash-on { overflow: hidden; }
+html.splash-on::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--color-surface);
+}
+html.splash-ready::before { display: none; }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--splash-gap);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.splash-symbol { width: var(--splash-logo-size); height: var(--splash-logo-size); }
+.splash-name {
+  font-family: var(--font-brand);
+  font-size: var(--splash-name-size);
+  font-weight: 700;
+  letter-spacing: -0.033em;
+  line-height: 1;
+}
+
+/* 시간표: 점 0~0.9s → 선 0.9~1.3s → 진한 점 1.3~1.6s → 이름 1.4~1.8s → 유지 0.3s → 사라짐 0.3s.
+   아래는 애니메이션 전(숨김) 모습이고, 시작하면 .go가 붙어 움직인다 */
+.splash .d, .splash .k { fill: currentColor; transform-box: fill-box; transform-origin: center; transform: scale(0.2); opacity: 0; }
+.splash-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.splash-name { opacity: 0; transform: translateY(12px); }
+.splash.go { animation: splash-out 0.3s ease-in 2.1s forwards; }
+.splash.go .d { animation: dot-in 0.3s ease-out forwards; animation-delay: calc(var(--ring) * 0.14s); }
+.splash.go .splash-line { animation: line-draw 0.4s ease-in-out 0.9s forwards; }
+.splash.go .k { animation: dot-in 0.2s ease-out forwards; animation-delay: calc(1.3s + var(--k) * 0.1s); }
+.splash.go .splash-name { animation: name-up 0.4s ease-out 1.4s forwards; }
+@keyframes dot-in { to { transform: scale(1); opacity: 1; } }
+@keyframes line-draw { to { stroke-dashoffset: 0; } }
+@keyframes name-up { to { opacity: 1; transform: none; } }
+@keyframes splash-out { to { opacity: 0; } }
+
+/* 움직임을 줄이는 설정이면 완성된 로고만 보여 준다 (스크립트가 0.4초 뒤에 치운다) */
+@media (prefers-reduced-motion: reduce) {
+  .splash .d, .splash .k, .splash-name { transform: none; opacity: 1; }
+  .splash-line { stroke-dashoffset: 0; }
+}
