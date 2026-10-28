@@ -3,16 +3,25 @@
    화면의 색·크기·간격은 여기 값만 쓴다. 값을 바꾸면 앱 전체가 함께 바뀐다. */
 :root {
   /* 색 */
-  --color-bg: #F7F8FA;          /* 화면 배경 (카드가 떠 보이도록 아주 옅은 회색) */
+  --color-bg: #F4F6F9;          /* 화면 배경 (카드가 떠 보이도록 아주 옅은 회색) */
   --color-surface: #FFFFFF;     /* 카드·시트 */
-  --color-ink: #191F28;         /* 본문·제목 */
-  --color-muted: #6B7684;       /* 보조 설명·메타 */
-  --color-line: #F2F4F6;        /* 구분선·칩 배경 */
-  --color-accent: #2F6BFF;      /* 포인트 색은 이 하나만 */
-  --color-accent-strong: #1B55E0; /* 작은 글자용 (대비 확보) */
-  --color-accent-tint: #EEF3FF; /* 선택된 항목 배경 */
-  --color-disabled-bg: #E5E8EB;
-  --color-disabled-ink: #6B7684;
+  --color-ink: #151B26;         /* 본문·제목 */
+  --color-muted: #5B6577;       /* 보조 설명·메타 */
+  --color-line: #E8ECF2;        /* 구분선·칩 배경 */
+  --color-accent: #2459E0;      /* 포인트 색은 이 하나만 */
+  --color-accent-strong: #1B49C0; /* 작은 글자용 (대비 확보) */
+  --color-accent-tint: #E9EEFC; /* 선택된 항목 배경 */
+  --color-disabled-bg: #E1E5EB;
+  --color-disabled-ink: #5B6577;
+
+  /* 분야 색: 분야 라벨·아이콘 타일·대표 카드에만 쓴다 (버튼·선택 상태에는 쓰지 않음).
+     변수 이름의 분야 id는 data/fields.json의 id와 같다. 대비 확인은 DESIGN.md 참고. */
+  --field-finance: #0B7A5B;
+  --field-realestate: #A85400;  /* 처음 제안 #B35A00은 화면 배경 위에서 4.43:1이라 어둡게 조정 */
+  --field-robot-ai: #5B3FD0;
+  --field-industry: #0A6C8F;
+  --field-science-env: #4D7C0F;
+  --field-humanities: #B42352;
 
   /* 글자 */
   --font-sans: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif;
