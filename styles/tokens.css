@@ -24,7 +24,7 @@
   --field-humanities: #B42352;
 
   /* 글자 */
-  --font-sans: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --font-sans: 'Noto Sans KR Variable', -apple-system, 'Apple SD Gothic Neo', sans-serif;
   --font-brand: 'Space Grotesk', var(--font-sans);   /* 서비스명(스플래시)용. 글꼴 파일은 index.html에서 불러온다 */
   --fs-title: 28px;   /* 화면 큰 제목 */
   --fs-card-title: 18px;
