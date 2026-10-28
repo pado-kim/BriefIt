@@ -11,6 +11,10 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="stylesheet" href="styles/tokens.css">
+  <!-- 한글 글꼴을 실제로 불러온다. 안 불러오면 시스템 글꼴(400/700만 있음)로 대체돼 굵기 차이가 안 보인다 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
   <!-- 프로필이 없으면 온보딩으로 보내는 입구 검사. 본문이 그려지기 전에 실행해야 깜빡임이 없어 head에서 불러온다 -->
   <script src="js/profile.js"></script>
   <script>BriefItProfile.guard('app');</script>
@@ -119,7 +123,7 @@
     .card .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); }
     .card h3 {
       font-size: var(--fs-body);
-      font-weight: 600;
+      font-weight: 500;
       line-height: var(--lh-tight);
       margin: var(--space-1) 0;
       /* 제목이 한 줄이어도 두 줄 높이를 확보해 모든 카드가 같은 크기로 보이게 한다 */
