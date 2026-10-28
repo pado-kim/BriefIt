@@ -1,8 +1,9 @@
-"""data/feed.json이 약속한 모양을 지키는지 검사한다.
+"""data/feed.json(이슈 단위)이 약속한 모양을 지키는지 검사한다.
 
 실행: 프로젝트 폴더에서  python scripts/check_feed.py
 샘플 데이터뿐 아니라 나중에 RSS로 채운 진짜 기사에도 계속 쓰기 때문에,
 "분야당 5개" 같은 샘플 전용 조건은 오류로 보지 않고 요약 표에서 개수만 보여 준다.
+한 이슈는 서로 다른 매체 3곳 이상의 기사를 바탕으로 한다(sources).
 """
 import json
 import sys
@@ -22,13 +23,21 @@ REQUIRED = {
     "id": str,
     "title": str,
     "summary": str,
-    "source": str,
-    "url": str,
+    "points": list,
+    "easy": str,
+    "sources": list,
     "publishedAt": str,
     "field": str,
     "topics": list,
     "kind": str,
+    "highlights": list,
 }
+
+# 한 이슈가 바탕으로 삼아야 하는 서로 다른 매체의 최소 개수, 핵심 요약 문장 수 범위, 제목 강조 단어 수 상한.
+MIN_SOURCES = 3
+POINTS_MIN, POINTS_MAX = 3, 4
+HIGHLIGHTS_MAX = 2
+SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 
 # 요약 길이 권장 범위(글자 수). 벗어나도 오류가 아니라 경고만 한다.
 SUMMARY_MIN, SUMMARY_MAX = 50, 110
@@ -51,6 +60,69 @@ def is_iso_time(text):
         return False
 
 
+def check_points(item, name, errors):
+    points = item.get("points")
+    if not isinstance(points, list):
+        return
+    if not POINTS_MIN <= len(points) <= POINTS_MAX:
+        errors.append(f"{name}: points가 {len(points)}개예요 ({POINTS_MIN}~{POINTS_MAX}개여야 해요)")
+    if any(not isinstance(p, str) or not p.strip() for p in points):
+        errors.append(f"{name}: points에 비어 있거나 글자가 아닌 항목이 있어요")
+
+
+def check_highlights(item, name, errors):
+    highlights = item.get("highlights")
+    if not isinstance(highlights, list):
+        return
+    if len(highlights) > HIGHLIGHTS_MAX:
+        errors.append(f"{name}: highlights가 {len(highlights)}개예요 (최대 {HIGHLIGHTS_MAX}개)")
+    title = item.get("title") if isinstance(item.get("title"), str) else ""
+    for word in highlights:
+        # 화면에서 제목 속 글자를 찾아 강조하므로, 제목에 없는 단어는 강조할 수 없다.
+        if not isinstance(word, str) or not word or word not in title:
+            errors.append(f"{name}: highlights '{word}'가 제목 안에 없어요")
+
+
+def check_sources(item, name, errors):
+    sources = item.get("sources")
+    if not isinstance(sources, list):
+        return
+    if len(sources) < MIN_SOURCES:
+        errors.append(f"{name}: 출처(sources)가 {len(sources)}개예요 (서로 다른 매체 {MIN_SOURCES}곳 이상이어야 해요)")
+
+    names, latest = [], None
+    for number, source in enumerate(sources, start=1):
+        label = f"{name}의 출처 {number}번"
+        if not isinstance(source, dict):
+            errors.append(f"{label}: {{ }} 모양이 아니에요")
+            continue
+        for key in SOURCE_KEYS:
+            if not isinstance(source.get(key), str) or not source[key].strip():
+                errors.append(f"{label}: '{key}'가 없거나 비어 있어요")
+        if isinstance(source.get("name"), str):
+            names.append(source["name"].strip())
+        if isinstance(source.get("url"), str) and not source["url"].startswith("https://"):
+            errors.append(f"{label}: url은 https://로 시작해야 해요")
+        published = source.get("publishedAt")
+        if isinstance(published, str):
+            if is_iso_time(published):
+                moment = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                latest = moment if latest is None or moment > latest else latest
+            else:
+                errors.append(f"{label}: publishedAt '{published}'는 올바른 날짜·시간이 아니에요")
+
+    # 같은 매체 기사 여러 개를 "여러 출처"로 세면 요약의 신뢰 근거가 부풀려지므로 이름 중복은 오류다.
+    for dup, count in Counter(names).items():
+        if count > 1:
+            errors.append(f"{name}: 매체 '{dup}'가 출처에 {count}번 들어 있어요 (매체 이름은 서로 달라야 해요)")
+
+    # 카드에 보이는 시각은 근거 기사 중 가장 최근 시각과 같아야 한다.
+    top = item.get("publishedAt")
+    if latest is not None and isinstance(top, str) and is_iso_time(top):
+        if datetime.fromisoformat(top.replace("Z", "+00:00")) != latest:
+            errors.append(f"{name}: publishedAt이 출처 중 가장 최근 시각({latest.strftime('%Y-%m-%dT%H:%M:%SZ')})과 달라요")
+
+
 def main():
     fields = load_json(DATA / "fields.json")
     topics_by_field = load_json(DATA / "topics.json")
@@ -67,9 +139,9 @@ def main():
 
     for index, item in enumerate(items, start=1):
         # 오류 메시지에서 어떤 기사인지 알 수 있도록 id가 있으면 id, 없으면 순서를 쓴다.
-        name = item.get("id") if isinstance(item, dict) and isinstance(item.get("id"), str) else f"{index}번째 기사"
+        name = item.get("id") if isinstance(item, dict) and isinstance(item.get("id"), str) else f"{index}번째 이슈"
         if not isinstance(item, dict):
-            errors.append(f"{name}: 기사 하나가 {{ }} 모양이 아니에요")
+            errors.append(f"{name}: 이슈 하나가 {{ }} 모양이 아니에요")
             continue
 
         for key, kind_type in REQUIRED.items():
@@ -85,7 +157,7 @@ def main():
 
         if isinstance(item.get("id"), str) and seen_ids[item["id"]] > 1 and item["id"] not in reported_duplicates:
             reported_duplicates.add(item["id"])
-            errors.append(f"{name}: id가 {seen_ids[item['id']]}개 기사에서 겹쳐요")
+            errors.append(f"{name}: id가 {seen_ids[item['id']]}개 이슈에서 겹쳐요")
 
         field = item.get("field")
         if isinstance(field, str) and field not in field_ids:
@@ -109,15 +181,16 @@ def main():
         if isinstance(item.get("publishedAt"), str) and not is_iso_time(item["publishedAt"]):
             errors.append(f"{name}: publishedAt '{item['publishedAt']}'는 올바른 날짜·시간이 아니에요 (예: 2026-10-28T08:30:00Z)")
 
-        if isinstance(item.get("url"), str) and not item["url"].startswith("https://"):
-            errors.append(f"{name}: url은 https://로 시작해야 해요")
+        check_points(item, name, errors)
+        check_highlights(item, name, errors)
+        check_sources(item, name, errors)
 
         summary = item.get("summary")
         if isinstance(summary, str) and summary.strip() and not SUMMARY_MIN <= len(summary) <= SUMMARY_MAX:
             warnings.append(f"{name}: 요약이 {len(summary)}자예요 (권장 {SUMMARY_MIN}~{SUMMARY_MAX}자)")
 
     # 결과 출력
-    print(f"기사 {len(items)}개를 검사했어요.\n")
+    print(f"이슈 {len(items)}개를 검사했어요.\n")
     for message in errors:
         print(f"[오류] {message}")
     for message in warnings:
@@ -125,14 +198,18 @@ def main():
     if errors or warnings:
         print()
 
-    print("분야별 기사 수 (토픽이 빈 배열인 기사 수):")
+    print("분야별 이슈 수 (토픽이 빈 배열인 이슈 수):")
     for fid, label in field_ids.items():
         mine = [i for i in items if isinstance(i, dict) and i.get("field") == fid]
         empty = sum(1 for i in mine if i.get("topics") == [])
         print(f"  {label}: {len(mine)}개 ({empty}개)")
-    print("kind별 기사 수:")
+    print("kind별 이슈 수:")
     for kind in KINDS:
         print(f"  {kind}: {sum(1 for i in items if isinstance(i, dict) and i.get('kind') == kind)}개")
+    print("출처 개수별 이슈 수:")
+    counts = Counter(len(i["sources"]) for i in items if isinstance(i, dict) and isinstance(i.get("sources"), list))
+    for count, total in sorted(counts.items()):
+        print(f"  {count}곳: {total}개")
     print()
 
     print(f"결과: 오류 {len(errors)}개 / 경고 {len(warnings)}개")
