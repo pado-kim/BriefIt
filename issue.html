@@ -481,7 +481,8 @@
       const points = el('ul');
       (Array.isArray(item.points) ? item.points : []).forEach(p => points.append(el('li', '', p)));
       const easy = el('div');
-      String(item.easy || '').split(/\n+/).filter(Boolean).forEach(p => easy.append(el('p', '', p)));
+      // 문단은 빈 줄(\n\n)로 나눈다. 한 문단 안의 줄바꿈은 그냥 공백처럼 보이고, 빈 줄이 없으면 한 문단이다
+      String(item.easy || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(p => easy.append(el('p', '', p)));
       const contents = { points, easy, context: TABS.some(t => t.id === 'context') ? buildContext(item, level) : null };
 
       function select(id, moveFocus) {

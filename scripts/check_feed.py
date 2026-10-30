@@ -48,6 +48,9 @@ LEVELS = ["beginner", "intermediate", "expert"]
 REASONS = ["invest", "work", "study", "current", "interest"]
 FOR_YOU_POINTS_MIN, FOR_YOU_POINTS_MAX = 1, 2
 
+# "쉽게 풀어서"(easy)는 빈 줄로 나눈 문단 2~4개, 공백 포함 450자 이하를 권장한다. 빈 줄이 없는 예전 이슈는 검사하지 않는다.
+EASY_PARAGRAPHS_MIN, EASY_PARAGRAPHS_MAX, EASY_MAX_CHARS = 2, 4, 450
+
 # 요약 길이 권장 범위(글자 수). 벗어나도 오류가 아니라 경고만 한다.
 SUMMARY_MIN, SUMMARY_MAX = 50, 110
 
@@ -322,6 +325,14 @@ def main():
         check_sources(item, name, errors)
         check_context(item, name, all_ids, errors)
         check_for_you(item, name, errors)
+
+        easy = item.get("easy")
+        if isinstance(easy, str) and re.search(r"\n\s*\n", easy):
+            paragraphs = [p for p in re.split(r"\n\s*\n", easy) if p.strip()]
+            if not EASY_PARAGRAPHS_MIN <= len(paragraphs) <= EASY_PARAGRAPHS_MAX:
+                warnings.append(f"{name}: easy가 {len(paragraphs)}문단이에요 (권장 {EASY_PARAGRAPHS_MIN}~{EASY_PARAGRAPHS_MAX}문단)")
+            if len(easy) > EASY_MAX_CHARS:
+                warnings.append(f"{name}: easy가 {len(easy)}자예요 (권장 {EASY_MAX_CHARS}자 이하)")
 
         summary = item.get("summary")
         if isinstance(summary, str) and summary.strip() and not SUMMARY_MIN <= len(summary) <= SUMMARY_MAX:
