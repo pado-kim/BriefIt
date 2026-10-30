@@ -6,6 +6,7 @@
 한 이슈는 서로 다른 매체 3곳 이상의 기사를 바탕으로 한다(sources).
 """
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -35,7 +36,7 @@ REQUIRED = {
 
 # 한 이슈가 바탕으로 삼아야 하는 서로 다른 매체의 최소 개수, 핵심 요약 문장 수 범위, 제목 강조 단어 수 상한.
 MIN_SOURCES = 3
-POINTS_MIN, POINTS_MAX = 3, 4
+POINTS_MIN, POINTS_MAX = 3, 6
 HIGHLIGHTS_MAX = 2
 SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 
@@ -66,6 +67,13 @@ def is_iso_time(text):
         return True
     except ValueError:
         return False
+
+
+def is_iso_date(text):
+    """타임라인 date용. 일까지 아는 사건은 2026-10-28, 월 단위로만 말하는 사건은 2026-10 형식을 허용한다."""
+    if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", text):
+        return True
+    return is_iso_time(text)
 
 
 def check_points(item, name, errors):
@@ -169,8 +177,8 @@ def check_context(item, name, all_ids, errors):
                         errors.append(f"{label}: '{key}'가 없거나 비어 있어요")
                 if entry.get("importance") not in (1, 2, 3) or isinstance(entry.get("importance"), bool):
                     errors.append(f"{label}: importance는 1, 2, 3 중 하나여야 해요")
-                if isinstance(entry.get("date"), str) and not is_iso_time(entry["date"]):
-                    errors.append(f"{label}: date '{entry['date']}'는 올바른 날짜가 아니에요 (예: 2026-10-28)")
+                if isinstance(entry.get("date"), str) and not is_iso_date(entry["date"]):
+                    errors.append(f"{label}: date '{entry['date']}'는 올바른 날짜가 아니에요 (예: 2026-10-28 또는 월 단위 2026-10)")
             check_list_ids(timeline, name, "timeline", errors)
 
     if "concepts" in item:
