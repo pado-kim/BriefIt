@@ -39,6 +39,10 @@ POINTS_MIN, POINTS_MAX = 3, 4
 HIGHLIGHTS_MAX = 2
 SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 
+# 이슈 상세의 이해도별 맥락 필드. 모두 "없으면 건너뜀"이라 샘플 일부 이슈에만 있어도 된다.
+# 이해도 키는 levels.json의 id와 같아야 화면이 분야별 이해도로 문구를 고를 수 있다.
+LEVELS = ["beginner", "intermediate", "expert"]
+
 # 요약 길이 권장 범위(글자 수). 벗어나도 오류가 아니라 경고만 한다.
 SUMMARY_MIN, SUMMARY_MAX = 50, 110
 
@@ -123,6 +127,84 @@ def check_sources(item, name, errors):
             errors.append(f"{name}: publishedAt이 출처 중 가장 최근 시각({latest.strftime('%Y-%m-%dT%H:%M:%SZ')})과 달라요")
 
 
+def check_levels(value, label, errors):
+    """{beginner, intermediate, expert} 세 문구가 모두 있고 비어 있지 않은지 본다."""
+    if not isinstance(value, dict):
+        errors.append(f"{label}: {{ beginner, intermediate, expert }} 모양이 아니에요")
+        return
+    for level in LEVELS:
+        if not isinstance(value.get(level), str) or not value[level].strip():
+            errors.append(f"{label}: '{level}' 문구가 없거나 비어 있어요")
+
+
+def check_list_ids(entries, name, label, errors):
+    """timeline·concepts 항목의 id가 있고 겹치지 않는지 본다. id는 나중에 행동 기록에 쓰므로 유일해야 한다."""
+    ids = [e.get("id") for e in entries if isinstance(e, dict)]
+    for dup, count in Counter(ids).items():
+        if count > 1:
+            errors.append(f"{name}: {label} id '{dup}'가 {count}번 들어 있어요")
+
+
+def check_context(item, name, all_ids, errors):
+    for key in ("whyItMatters", "background"):
+        if key in item:
+            check_levels(item[key], f"{name}의 {key}", errors)
+
+    if "timeline" in item:
+        timeline = item["timeline"]
+        if not isinstance(timeline, list):
+            errors.append(f"{name}: timeline은 목록이어야 해요")
+        else:
+            for number, entry in enumerate(timeline, start=1):
+                label = f"{name}의 timeline {number}번"
+                if not isinstance(entry, dict):
+                    errors.append(f"{label}: {{ }} 모양이 아니에요")
+                    continue
+                for key in ("id", "date", "text"):
+                    if not isinstance(entry.get(key), str) or not entry[key].strip():
+                        errors.append(f"{label}: '{key}'가 없거나 비어 있어요")
+                if entry.get("importance") not in (1, 2, 3) or isinstance(entry.get("importance"), bool):
+                    errors.append(f"{label}: importance는 1, 2, 3 중 하나여야 해요")
+                if isinstance(entry.get("date"), str) and not is_iso_time(entry["date"]):
+                    errors.append(f"{label}: date '{entry['date']}'는 올바른 날짜가 아니에요 (예: 2026-10-28)")
+            check_list_ids(timeline, name, "timeline", errors)
+
+    if "concepts" in item:
+        concepts = item["concepts"]
+        if not isinstance(concepts, list):
+            errors.append(f"{name}: concepts는 목록이어야 해요")
+        else:
+            for number, entry in enumerate(concepts, start=1):
+                label = f"{name}의 concepts {number}번"
+                if not isinstance(entry, dict):
+                    errors.append(f"{label}: {{ }} 모양이 아니에요")
+                    continue
+                for key in ("id", "name"):
+                    if not isinstance(entry.get(key), str) or not entry[key].strip():
+                        errors.append(f"{label}: '{key}'가 없거나 비어 있어요")
+                check_levels({k: entry.get(k) for k in LEVELS}, label, errors)
+            check_list_ids(concepts, name, "concepts", errors)
+
+    if "related" in item:
+        related = item["related"]
+        if not isinstance(related, list):
+            errors.append(f"{name}: related는 목록이어야 해요")
+        else:
+            for number, entry in enumerate(related, start=1):
+                label = f"{name}의 related {number}번"
+                if not isinstance(entry, dict):
+                    errors.append(f"{label}: {{ }} 모양이 아니에요")
+                    continue
+                target = entry.get("issueId")
+                # 없는 id를 가리키면 화면에서 "이어서 볼 이슈"가 빈 링크가 되므로 실제 id와 맞는지 확인한다.
+                if target not in all_ids:
+                    errors.append(f"{label}: issueId '{target}'는 feed.json에 없는 이슈예요")
+                elif target == item.get("id"):
+                    errors.append(f"{label}: 자기 자신을 가리키고 있어요")
+                if not isinstance(entry.get("reason"), str) or not entry["reason"].strip():
+                    errors.append(f"{label}: 'reason'이 없거나 비어 있어요")
+
+
 def main():
     fields = load_json(DATA / "fields.json")
     topics_by_field = load_json(DATA / "topics.json")
@@ -135,6 +217,7 @@ def main():
 
     errors, warnings = [], []
     seen_ids = Counter(i.get("id") for i in items if isinstance(i, dict))
+    all_ids = {i.get("id") for i in items if isinstance(i, dict)}
     reported_duplicates = set()  # 같은 id가 겹친 기사마다 똑같은 오류가 반복되지 않도록 한 번만 알린다
 
     for index, item in enumerate(items, start=1):
@@ -184,6 +267,7 @@ def main():
         check_points(item, name, errors)
         check_highlights(item, name, errors)
         check_sources(item, name, errors)
+        check_context(item, name, all_ids, errors)
 
         summary = item.get("summary")
         if isinstance(summary, str) and summary.strip() and not SUMMARY_MIN <= len(summary) <= SUMMARY_MAX:
