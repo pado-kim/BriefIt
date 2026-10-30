@@ -43,6 +43,10 @@ SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 # 이해도 키는 levels.json의 id와 같아야 화면이 분야별 이해도로 문구를 고를 수 있다.
 LEVELS = ["beginner", "intermediate", "expert"]
 
+# 온보딩 "알고 싶은 이유"의 id. reasons.json과 같아야 화면이 사용자의 이유와 이슈의 forYou를 겹쳐 고를 수 있다.
+REASONS = ["invest", "work", "study", "current", "interest"]
+FOR_YOU_POINTS_MIN, FOR_YOU_POINTS_MAX = 1, 2
+
 # 요약 길이 권장 범위(글자 수). 벗어나도 오류가 아니라 경고만 한다.
 SUMMARY_MIN, SUMMARY_MAX = 50, 110
 
@@ -205,6 +209,47 @@ def check_context(item, name, all_ids, errors):
                     errors.append(f"{label}: 'reason'이 없거나 비어 있어요")
 
 
+def check_for_you(item, name, errors):
+    """이유별 맞춤 포인트: fitOrder(잘 맞는 이유 순서)와 points(이유별 1~2줄)가 서로 맞는지 본다."""
+    if "forYou" not in item:
+        return
+    for_you = item["forYou"]
+    label = f"{name}의 forYou"
+    if not isinstance(for_you, dict):
+        errors.append(f"{label}: {{ fitOrder, points }} 모양이 아니에요")
+        return
+
+    order = for_you.get("fitOrder")
+    points = for_you.get("points")
+    if not isinstance(order, list) or not order:
+        errors.append(f"{label}: fitOrder가 비어 있거나 목록이 아니에요")
+        order = []
+    if not isinstance(points, dict):
+        errors.append(f"{label}: points가 {{ }} 모양이 아니에요")
+        points = {}
+
+    for reason in order:
+        if reason not in REASONS:
+            errors.append(f"{label}: fitOrder의 '{reason}'는 허용된 이유가 아니에요 ({', '.join(REASONS)})")
+    for dup, count in Counter(r for r in order if isinstance(r, str)).items():
+        if count > 1:
+            errors.append(f"{label}: fitOrder에 '{dup}'가 {count}번 들어 있어요")
+
+    # 맞지 않는 이유는 억지로 쓰지 않는 규칙이므로, points 키는 fitOrder와 정확히 같아야 한다.
+    for reason in points:
+        if reason not in order:
+            errors.append(f"{label}: points의 '{reason}'가 fitOrder에 없어요")
+    for reason in order:
+        if reason not in points:
+            errors.append(f"{label}: fitOrder의 '{reason}'에 해당하는 points가 없어요")
+            continue
+        lines = points[reason]
+        if not isinstance(lines, list) or not FOR_YOU_POINTS_MIN <= len(lines) <= FOR_YOU_POINTS_MAX:
+            errors.append(f"{label}: points['{reason}']는 {FOR_YOU_POINTS_MIN}~{FOR_YOU_POINTS_MAX}줄 목록이어야 해요")
+        elif any(not isinstance(line, str) or not line.strip() for line in lines):
+            errors.append(f"{label}: points['{reason}']에 비어 있거나 글자가 아닌 줄이 있어요")
+
+
 def main():
     fields = load_json(DATA / "fields.json")
     topics_by_field = load_json(DATA / "topics.json")
@@ -268,6 +313,7 @@ def main():
         check_highlights(item, name, errors)
         check_sources(item, name, errors)
         check_context(item, name, all_ids, errors)
+        check_for_you(item, name, errors)
 
         summary = item.get("summary")
         if isinstance(summary, str) and summary.strip() and not SUMMARY_MIN <= len(summary) <= SUMMARY_MAX:
