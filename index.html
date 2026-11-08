@@ -214,6 +214,8 @@
   <script>
     /* ───── 1. 설정 ───── */
     const PROFILE_KEY = 'briefit.profile';   // 온보딩을 끝내면 만들어지는 프로필 (js/profile.js와 같은 키)
+    const FOLLOWS_KEY = 'briefit.follows';   // 이슈 상세에서 팔로우한 이슈 목록 (issue.html과 같은 키). 여기서는 읽기만 한다
+    const FOLLOW_CHIP = 'follow';            // 분야 id와 겹치지 않는 "팔로우" 칩 id
 
     // 이슈 상세 화면 주소는 여기 한 곳에서만 만든다 (issue.html은 주소를 읽기만 한다)
     function issueUrl(id) { return 'issue.html?id=' + encodeURIComponent(id); }
@@ -240,6 +242,14 @@
       } catch (e) { return null; }
     }
 
+    // 팔로우한 이슈 id 모음. 저장소를 못 쓰거나 값이 망가졌으면 빈 모음으로 본다
+    function readFollowIds() {
+      try {
+        const list = JSON.parse(localStorage.getItem(FOLLOWS_KEY));
+        return new Set(Array.isArray(list) ? list.filter(f => f && typeof f.id === 'string').map(f => f.id) : []);
+      } catch (e) { return new Set(); }
+    }
+
     /* ───── 3. 거르기: 프로필에 맞는 이슈만 최신순으로 ───── */
     function filterByProfile(items, profile, topicsByField) {
       // 분야별로 "고른 토픽"을 모은다. 같은 분야가 두 번 있으면 합친다.
@@ -260,8 +270,10 @@
           if (set.size === 0) return true;         // 토픽을 안 골랐으면 분야 전체
           return Array.isArray(item.topics) && item.topics.some(id => set.has(id));
         })
-        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));   // 최신순 하나만
+        .sort(byLatest);
     }
+
+    function byLatest(a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); }   // 최신순 하나만
 
     /* ───── 4. 화면 조각 만들기 (데이터는 항상 textContent로 넣는다) ───── */
     function el(tag, className, text) {
@@ -351,6 +363,12 @@
       return box;
     }
 
+    function buildFollowEmpty() {
+      const box = el('div', 'empty');
+      box.append(el('p', '', '아직 팔로우한 이슈가 없어요. 이슈 상세에서 팔로우를 눌러 보세요.'));
+      return box;
+    }
+
     /* ───── 5. 안내 문구 ───── */
     let noticeTimer;
     function showNotice(text) {
@@ -368,7 +386,8 @@
     function renderChips() {
       const bar = document.getElementById('chips');
       bar.replaceChildren();
-      const choices = [{ id: 'all', label: '전체' }, ...ctx.myFields];
+      // 팔로우 칩은 "전체" 바로 다음. 칩 줄은 가로로 밀어 보므로 맨 끝에 두면 화면 밖에 숨을 수 있다
+      const choices = [{ id: 'all', label: '전체' }, { id: FOLLOW_CHIP, label: '팔로우' }, ...ctx.myFields];
       for (const choice of choices) {
         const chip = el('button', 'chip', choice.label);
         chip.type = 'button';
@@ -381,8 +400,17 @@
     function renderFeed() {
       const feed = document.getElementById('feed');
       feed.replaceChildren();
-      const visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
-      if (visible.length === 0) { feed.append(buildEmpty()); return; }
+      let visible;
+      if (state.field === FOLLOW_CHIP) {
+        // 팔로우는 프로필(분야·토픽)과 상관없이 피드 전체에서 찾는다. 피드에 없는 id는 자연히 빠진다.
+        // 누를 때마다 다시 읽어서 상세에서 바꾼 팔로우가 바로 반영된다
+        const ids = readFollowIds();
+        visible = ctx.all.filter(item => ids.has(item.id));
+        if (visible.length === 0) { feed.append(buildFollowEmpty()); return; }
+      } else {
+        visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
+        if (visible.length === 0) { feed.append(buildEmpty()); return; }
+      }
 
       // 모든 이슈를 같은 크기의 카드로 최신순(ctx.mine이 이미 정렬됨) 그대로 넣는다
       const list = el('div', 'list');
@@ -417,12 +445,14 @@
           const topicLabels = {};
           Object.values(topicsByField).forEach(list => list.forEach(t => { topicLabels[t.id] = t.label; }));
           const mineIds = new Set(profile.interests.map(i => i && i.field));
+          const items = Array.isArray(feed.items) ? feed.items : [];
           ctx = {
+            all: items.slice().sort(byLatest),   // 팔로우 칩용: 프로필로 거르지 않은 전체(순서는 피드와 같은 최신순)
             fieldLabels,
             topicLabels,
             // 칩은 fields.json 순서대로, 내가 고른 분야만
             myFields: fields.filter(f => mineIds.has(f.id)).sort((a, b) => a.order - b.order),
-            mine: filterByProfile(Array.isArray(feed.items) ? feed.items : [], profile, topicsByField)
+            mine: filterByProfile(items, profile, topicsByField)
           };
           render();
         })

@@ -44,5 +44,9 @@
 
 기능 로드맵 전체는 사용자의 Claude 프로젝트("AI Learning Crew")의 `BriefIt-기능-로드맵.md`에 있습니다.
 
+## 배포 전 할 일
+- A3 배포 전에 issue.html의 개발용 ?lv=&why= 코드(applyDevOverrides 함수와 호출 한 줄)를 지운다.
+- "쉽게 풀어서" 탭은 SHOW_EASY_TAB = false로 숨겨 둔 상태다. 되살리려면 스위치를 켠다(데이터 easy는 남아 있음).
+
 ## 세션을 마칠 때
 - 오늘 한 일, 쓴 프롬프트, 결과, 배운 점을 3줄로 정리해서 보여 주세요. 사용자가 프로젝트 대화에서 `/playbook`으로 AI 플레이북에 기록합니다.

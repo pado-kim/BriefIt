@@ -69,12 +69,34 @@
 
     /* ───── 제목 영역 ───── */
     .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); margin-top: var(--space-2); }
+    /* 제목 줄: 제목이 길어도 칩이 밀려나지 않게 제목만 줄어든다(min-width: 0) */
+    .title-row { display: flex; align-items: flex-start; gap: var(--space-3); margin-top: var(--space-2); }
     h1 {
+      flex: 1;
+      min-width: 0;
       font-size: var(--fs-issue-title);
       font-weight: 500;
       line-height: var(--lh-tight);
-      margin-top: var(--space-2);
       overflow-wrap: anywhere;
+    }
+    /* 팔로우 칩: 평소엔 흰 칩, 팔로우 중이면 DESIGN.md 6번 선택 규칙(옅은 포인트 배경 + 포인트 테두리) */
+    .follow {
+      flex: none;
+      min-height: var(--tap-min);
+      padding: 0 var(--space-4);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-pill);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font: inherit;
+      font-size: var(--fs-meta);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .follow[aria-pressed="true"] {
+      background: var(--color-accent-tint);
+      border-color: var(--color-accent);
+      color: var(--color-accent-strong);
     }
     /* 제목 속 강조는 굵기만 바꾼다. 색은 주변과 같다 */
     .hl { font-weight: 800; color: inherit; }
@@ -181,6 +203,21 @@
     .timeline li.key::after { top: calc(0.6em + var(--space-3) - var(--space-1) / 2); }
     .timeline li.key .text { font-weight: 700; }
 
+    /* 이어서 볼 이슈: 피드 카드보다 작은 행 목록. 색 강조 없이 굵기와 보조색만 쓴다 */
+    .related { list-style: none; padding: 0; display: flex; flex-direction: column; }
+    .related li + li { border-top: 1px solid var(--color-line); }
+    .related-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--tap-min);
+      padding: var(--space-3) 0;
+    }
+    .related-row .text { flex: 1; min-width: 0; }
+    .related-row .name { font-size: var(--fs-body); font-weight: 700; line-height: var(--lh-tight); overflow-wrap: anywhere; }
+    .related-row .reason { margin-top: var(--space-1); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-muted); }
+    .related-row .go { flex: none; font-size: var(--fs-title); line-height: 1; color: var(--color-muted); }
+
     /* 알아둘 개념 블록: 요약 탭 쪽, 맞춤 포인트 블록과 같은 간격 */
     .concepts-block { margin-top: var(--space-5); }
     .concepts-block[hidden] { display: none; }
@@ -262,7 +299,11 @@
 
   <script>
     /* ───── 1. 설정 ───── */
+    // "쉽게 풀어서" 탭 스위치. 핵심 요약과 내용이 겹쳐 지금은 숨겨 둔다(데이터 easy와 그리는 코드는 남겨 둠).
+    // 실제 기사로 보니 부족하면 true로 바꾸기만 하면 탭과 "입문이면 먼저 열기" 규칙이 함께 살아난다
+    const SHOW_EASY_TAB = false;
     const PROFILE_KEY = 'briefit.profile';   // js/profile.js와 같은 키
+    const FOLLOWS_KEY = 'briefit.follows';   // 팔로우 목록. 프로필과 따로 두어 팔로우를 바꿔도 프로필은 그대로다 (index.html과 같은 키)
     const HOME = 'index.html';
 
     /* ───── 2. 데이터 읽기 (index.html과 같은 코드. 나중에 js/로 합칠 후보) ───── */
@@ -312,7 +353,28 @@
 
     /* ───── 3-1. 기본 탭 규칙 ───── */
     // 기준: 입문(beginner)이면 "쉽게 풀어서", 보통·전문이거나 이해도가 없으면 "핵심 요약"으로 연다.
-    function defaultTabFor(level) { return level === 'beginner' ? 'easy' : 'points'; }
+    // 쉽게 풀어서 탭을 숨긴 동안에는 없는 탭을 열 수 없으니 항상 핵심 요약이다
+    function defaultTabFor(level) { return SHOW_EASY_TAB && level === 'beginner' ? 'easy' : 'points'; }
+
+    /* ───── 3-2. 팔로우 저장 (이 기기에만. 켜고 끄는 것 말고는 아무것도 기록하지 않는다) ───── */
+    // 값 모양: [{ id: "이슈 id", at: "팔로우한 시각(ISO)" }]. 읽다 실패하면 빈 목록으로 본다
+    function readFollows() {
+      try {
+        const list = JSON.parse(localStorage.getItem(FOLLOWS_KEY));
+        return Array.isArray(list) ? list.filter(f => f && typeof f.id === 'string') : [];
+      } catch (e) { return []; }
+    }
+
+    // 켜고 끈 뒤의 상태(true/false)를 돌려준다. 저장을 못 하는 환경이면 null(화면도 바꾸지 않는다)
+    function toggleFollow(id) {
+      try {
+        const list = readFollows();
+        const on = !list.some(f => f.id === id);
+        const next = on ? list.concat({ id, at: new Date().toISOString() }) : list.filter(f => f.id !== id);
+        localStorage.setItem(FOLLOWS_KEY, JSON.stringify(next));
+        return on;
+      } catch (e) { return null; }
+    }
 
     // 같은 분야가 프로필에 두 번 있어도 이해도가 적힌 첫 항목을 쓴다
     function levelOf(profile, fieldId) {
@@ -377,13 +439,39 @@
       return m[1] + '년 ' + Number(m[2]) + '월' + (m[3] ? ' ' + Number(m[3]) + '일' : '');
     }
 
-    // 맥락 탭은 배경과 타임라인만 담는다. 둘 다 없으면 탭 자체를 만들지 않는다
-    function hasContext(item) {
-      const has = v => (Array.isArray(v) ? v.length > 0 : !!v);
-      return has(item.background) || has(item.timeline);
+    // 이어서 볼 이슈: feed.json에 실제로 있는 이슈만 남긴다. 없는 id는 그 행만 조용히 빠진다
+    function relatedOf(item, itemsById) {
+      return (Array.isArray(item.related) ? item.related : [])
+        .filter(r => r && typeof r.issueId === 'string' && itemsById.has(r.issueId))
+        .map(r => ({ issue: itemsById.get(r.issueId), reason: typeof r.reason === 'string' ? r.reason : '' }));
     }
 
-    function buildContext(item, level) {
+    // 맥락 탭은 배경·타임라인·이어서 볼 이슈를 담는다. 셋 다 없으면 탭 자체를 만들지 않는다
+    function hasContext(item, related) {
+      const has = v => (Array.isArray(v) ? v.length > 0 : !!v);
+      return has(item.background) || has(item.timeline) || related.length > 0;
+    }
+
+    function buildRelated(related) {
+      const list = el('ul', 'related');
+      related.forEach(({ issue, reason }) => {
+        const a = el('a', 'related-row');
+        // 개발용 ?lv=/?why=는 붙이지 않는다. 새 이슈는 진짜 프로필로 열어야 하므로 id만 넘긴다
+        a.href = 'issue.html?id=' + encodeURIComponent(issue.id);
+        const text = el('div', 'text');
+        text.append(el('div', 'name', issue.title));
+        if (reason) text.append(el('div', 'reason', reason));
+        const go = el('span', 'go', '›');
+        go.setAttribute('aria-hidden', 'true');
+        a.append(text, go);
+        const li = el('li');
+        li.append(a);
+        list.append(li);
+      });
+      return list;
+    }
+
+    function buildContext(item, level, related) {
       const box = el('div', 'context');
 
       const background = pickByLevel(item.background, level);
@@ -402,6 +490,9 @@
         });
         box.append(el('h3', '', '주요 사건 흐름'), el('p', 'timeline-hint', '굵은 항목이 핵심 사건이에요.'), list);
       }
+
+      // 맥락을 다 읽은 뒤 자연스럽게 다음 이슈로 넘어가도록 맨 아래에 둔다
+      if (related.length) box.append(el('h3', '', '이어서 볼 이슈'), buildRelated(related));
       return box;
     }
 
@@ -471,8 +562,9 @@
     const TAB_LABELS = { points: '핵심 요약', easy: '쉽게 풀어서', context: '맥락' };
 
     // onSelect: 탭이 바뀔 때 부르는 함수(맞춤 포인트 블록을 요약 탭에서만 보이게 하려고 쓴다)
-    function buildTabs(item, startTab, level, onSelect) {
-      const TABS = ['points', 'easy'].concat(hasContext(item) ? ['context'] : []).map(id => ({ id, label: TAB_LABELS[id] }));
+    function buildTabs(item, startTab, level, related, onSelect) {
+      const TABS = ['points'].concat(SHOW_EASY_TAB ? ['easy'] : [], hasContext(item, related) ? ['context'] : [])
+        .map(id => ({ id, label: TAB_LABELS[id] }));
       const bar = el('div', 'tabs');
       bar.setAttribute('role', 'tablist');
       const panels = {};
@@ -483,7 +575,15 @@
       const easy = el('div');
       // 문단은 빈 줄(\n\n)로 나눈다. 한 문단 안의 줄바꿈은 그냥 공백처럼 보이고, 빈 줄이 없으면 한 문단이다
       String(item.easy || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(p => easy.append(el('p', '', p)));
-      const contents = { points, easy, context: TABS.some(t => t.id === 'context') ? buildContext(item, level) : null };
+      const contents = { points, easy, context: TABS.some(t => t.id === 'context') ? buildContext(item, level, related) : null };
+
+      // 탭이 하나뿐이면 고를 것이 없으니 탭 바 없이 그 내용만 바로 보여 준다
+      if (TABS.length === 1) {
+        const panel = el('div', 'panel');
+        panel.append(contents[TABS[0].id]);
+        if (onSelect) onSelect(TABS[0].id);
+        return { bar: null, panels: [panel] };
+      }
 
       function select(id, moveFocus) {
         for (const tab of TABS) {
@@ -524,6 +624,23 @@
       return { bar, panels: TABS.map(t => panels[t.id]) };
     }
 
+    /* ───── 5-2. 팔로우 칩 ───── */
+    function buildFollowChip(id) {
+      const chip = el('button', 'follow');
+      chip.type = 'button';
+      chip.dataset.followIssueId = id;   // 나중에 "달라진 점"(E단계)을 붙일 때 찾기 쉽게 표시만 해 둔다
+      const paint = on => {
+        chip.setAttribute('aria-pressed', String(on));
+        chip.textContent = on ? '팔로우 중' : '팔로우';
+      };
+      paint(readFollows().some(f => f.id === id));
+      chip.addEventListener('click', () => {
+        const on = toggleFollow(id);
+        if (on !== null) paint(on);   // 저장에 실패하면 모양을 바꾸지 않는다(새로고침하면 사라질 상태를 보여 주지 않으려고)
+      });
+      return chip;
+    }
+
     /* ───── 6. 화면 그리기 ───── */
     function renderNotFound() {
       const box = el('div', 'empty');
@@ -543,6 +660,9 @@
 
       const h1 = el('h1');
       buildTitle(h1, item.title, item.highlights);
+      // 제목 줄: 제목은 남는 폭을 쓰고 팔로우 칩은 오른쪽 위에 붙는다
+      const titleRow = el('div', 'title-row');
+      titleRow.append(h1, buildFollowChip(item.id));
 
       const sources = Array.isArray(item.sources) ? item.sources : [];
       const meta = el('div', 'meta');
@@ -557,7 +677,7 @@
       const forYou = buildForYou(pickForYou(item.forYou, ctx.reasons), ctx.reasonLabels);
       const concepts = buildConcepts(item, ctx.level);
       // 맞춤 포인트와 개념 카드는 요약 탭(핵심 요약·쉽게 풀어서) 쪽 블록이라 맥락 탭에서는 숨긴다
-      const tabs = buildTabs(item, defaultTabFor(ctx.level), ctx.level, id => {
+      const tabs = buildTabs(item, defaultTabFor(ctx.level), ctx.level, relatedOf(item, ctx.itemsById), id => {
         for (const block of [forYou, concepts]) if (block) block.hidden = id === 'context';
       });
 
@@ -568,7 +688,7 @@
       const list = el('ul', 'sources');
       sources.forEach(source => { const li = el('li'); li.append(buildSource(source)); list.append(li); });
 
-      detail.replaceChildren(...[label, h1, meaning, meta, tabs.bar, ...tabs.panels, notice, forYou, concepts,
+      detail.replaceChildren(...[label, titleRow, meaning, meta, tabs.bar, ...tabs.panels, notice, forYou, concepts,
         el('h2', '', '이 요약의 출처 ' + sources.length + '곳'), list].filter(Boolean));
       document.title = item.title + ' — Brief It';
     }
@@ -589,7 +709,9 @@
       const id = new URLSearchParams(location.search).get('id');
       Promise.all([load('feed'), load('fields'), load('topics'), load('reasons')])
         .then(([feed, fields, topicsByField, reasons]) => {
-          const item = (Array.isArray(feed.items) ? feed.items : []).find(i => i.id === id);
+          const items = Array.isArray(feed.items) ? feed.items : [];
+          const item = items.find(i => i.id === id);
+          const itemsById = new Map(items.filter(i => i && typeof i.id === 'string').map(i => [i.id, i]));
           if (!id || !item) { renderNotFound(); return; }
           const fieldLabels = {};
           fields.forEach(f => { fieldLabels[f.id] = f.label; });
@@ -597,7 +719,7 @@
           Object.values(topicsByField).forEach(list => list.forEach(t => { topicLabels[t.id] = t.label; }));
           const reasonLabels = {};
           reasons.forEach(r => { reasonLabels[r.id] = r.label; });
-          const ctx = { fieldLabels, topicLabels, reasonLabels, level: levelOf(profile, item.field), reasons: reasonsOf(profile, item.field) };
+          const ctx = { fieldLabels, topicLabels, reasonLabels, itemsById, level: levelOf(profile, item.field), reasons: reasonsOf(profile, item.field) };
           applyDevOverrides(ctx, reasons.map(r => r.id));   // 개발용: A3 배포 전에 이 줄과 위의 applyDevOverrides 함수를 지운다
           renderIssue(item, ctx);
         })
