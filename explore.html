@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 탐색</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <!-- 프로필이 없으면 온보딩으로 보내는 입구 검사 (피드와 같은 방식) -->
+  <script src="js/profile.js"></script>
+  <script>BriefItProfile.guard('app');</script>
+  <link rel="stylesheet" href="styles/splash.css">
+  <script src="js/splash.js"></script>
+  <script src="js/cards.js"></script>
+  <style>
+    #content { margin-top: var(--space-5); }
+
+    /* ‹ 뒤로 가기: 분야 목록 화면에서만 보인다 (issue.html의 뒤로 가기와 같은 모양) */
+    .back {
+      flex: none;
+      width: var(--tap-min);
+      height: var(--tap-min);
+      margin-left: calc(-1 * var(--space-3));
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: var(--fs-title);
+      line-height: 1;
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+    .back[hidden] { display: none; }
+    /* 분야 목록 화면에서는 ‹와 아이콘이 한 줄, 제목은 그 아래 줄 */
+    .sub-title { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-2); }
+    .sub-title[hidden] { display: none; }
+
+    /* ───── 분야 카드: 피드 카드와 같은 흰 카드. 타일은 왼쪽(분야를 먼저 알아보게) ───── */
+    .field-card .name { font-size: var(--fs-card-title); font-weight: 700; display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+    .field-card .count { margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--color-muted); }
+    /* "내 분야" 표시: 색 강조 없이 테두리만 (분야 색은 타일에만 쓴다) */
+    .mine {
+      font-size: var(--fs-meta);
+      font-weight: 400;
+      color: var(--color-muted);
+      padding: 0 var(--space-2);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-pill);
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="head">
+      <div class="titles">
+        <button class="back" id="back" type="button" aria-label="탐색으로 돌아가기" hidden>‹</button>
+        <h1 id="title">탐색</h1>
+      </div>
+      <div id="my-link"></div>
+    </header>
+    <h1 class="sub-title" id="sub-title" hidden></h1>
+    <main id="content" aria-live="polite"></main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
+
+  <script>
+    const { load, readProfile, labelMaps, byLatest, el, buildList, buildTile, buildEmpty } = BriefItCards;
+    const EXPLORE = 'explore.html';
+
+    // 분야 목록은 같은 파일의 다른 주소(?field=분야 id)로 연다. 주소가 따로 있어야 브라우저 뒤로 가기가 탐색으로 자연스럽게 돌아간다
+    const fieldId = new URLSearchParams(location.search).get('field');
+
+    /* ───── 1. 분야 카드 목록 ───── */
+    function buildFieldCard(field, count, isMine) {
+      const a = el('a', 'card field-card');
+      a.href = EXPLORE + '?field=' + encodeURIComponent(field.id);
+      a.dataset.field = field.id;
+      a.dataset.fieldId = field.id;   // 나중에 "어느 분야를 열었는지" 기록할 때 쓸 표시. 지금은 기록하지 않는다
+      const text = el('div', 'text');
+      const name = el('div', 'name', field.label);
+      if (isMine) name.append(el('span', 'mine', '내 분야'));
+      text.append(name, el('div', 'count', '이슈 ' + count + '개'));
+      a.append(buildTile(field.id), text);
+      return a;
+    }
+
+    function renderFields(fields, items, profile) {
+      // 내가 고르지 않은 분야도 모두 보여 준다. 탐색은 "아직 안 고른 분야를 둘러보는" 자리이기 때문
+      const mine = new Set(profile.interests.map(i => i && i.field));
+      const list = el('div', 'list');
+      fields.forEach(f => list.append(buildFieldCard(f, items.filter(i => i && i.field === f.id).length, mine.has(f.id))));
+      document.getElementById('content').replaceChildren(list);
+    }
+
+    /* ───── 2. 분야 하나의 이슈 목록 ───── */
+    function renderFieldIssues(field, items, labels) {
+      document.getElementById('title').hidden = true;
+      const sub = document.getElementById('sub-title');
+      sub.textContent = field.label;
+      sub.hidden = false;
+      document.title = field.label + ' — Brief It';
+      const back = document.getElementById('back');
+      back.hidden = false;
+      // 탐색에서 눌러 들어왔으면 한 단계 뒤로(브라우저 뒤로 가기와 같게), 주소를 직접 열었으면 탐색으로 간다
+      back.addEventListener('click', () => {
+        const ref = document.referrer;
+        const fromExplore = ref.startsWith(location.origin) && new URL(ref).pathname.endsWith('/' + EXPLORE) && !new URL(ref).search && history.length > 1;
+        if (fromExplore) history.back(); else location.href = EXPLORE;
+      });
+
+      const mine = items.filter(i => i && i.field === field.id).sort(byLatest);
+      document.getElementById('content').replaceChildren(
+        mine.length ? buildList(mine, labels) : buildEmpty('', '이 분야에는 아직 이슈가 없어요.'));
+    }
+
+    function renderNotFound() {
+      const back = el('a', 'end', '탐색으로 돌아가기');
+      back.href = EXPLORE;
+      document.getElementById('content').replaceChildren(buildEmpty('분야를 찾을 수 없어요', '주소가 바뀌었거나 없는 분야예요.'), back);
+    }
+
+    /* ───── 3. 시작 ───── */
+    // 분야 목록 화면에서도 탭바는 그대로 두고 "탐색"을 선택 상태로 둔다(다른 탭으로 바로 갈 수 있게)
+    BriefItCards.renderTabbar('explore');
+    BriefItCards.renderMyLink();
+
+    const profile = readProfile();
+    if (profile) {
+      Promise.all([load('feed'), load('fields'), load('topics')])
+        .then(([feed, fieldsData, topicsByField]) => {
+          const items = Array.isArray(feed.items) ? feed.items : [];
+          const fields = fieldsData.slice().sort((a, b) => a.order - b.order);
+          if (fieldId === null) { renderFields(fields, items, profile); return; }
+          const field = fields.find(f => f.id === fieldId);
+          if (field) renderFieldIssues(field, items, labelMaps(fieldsData, topicsByField));
+          else renderNotFound();
+        })
+        .catch(() => {
+          // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+          document.getElementById('content').replaceChildren(el('p', 'empty', '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
+        });
+    }
+  </script>
+</body>
+</html>

@@ -13,57 +13,19 @@
   <link rel="stylesheet" href="styles/tokens.css">
   <!-- 글꼴을 안 불러오면 시스템 글꼴(400/700만 있음)로 대체돼 굵기 차이가 안 보인다. 외부 서버 없이 assets/fonts에서 읽는다 -->
   <link rel="stylesheet" href="styles/fonts.css">
+  <!-- 세 탭(피드·팔로우·탐색)이 같이 쓰는 카드·탭바·헤더 모양 -->
+  <link rel="stylesheet" href="styles/app.css">
   <!-- 프로필이 없으면 온보딩으로 보내는 입구 검사. 본문이 그려지기 전에 실행해야 깜빡임이 없어 head에서 불러온다 -->
   <script src="js/profile.js"></script>
   <script>BriefItProfile.guard('app');</script>
   <!-- 앱을 새로 연 세션에서 한 번만 보이는 스플래시. 입구 검사 뒤에 불러온다 -->
   <link rel="stylesheet" href="styles/splash.css">
   <script src="js/splash.js"></script>
+  <script src="js/cards.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; }
-
-    :root {
-      /* 색이 아닌 크기 값은 토큰에 아직 없어 이 화면에서만 쓴다. 터치 영역 44px은 손가락으로 누르기 편한 최소 크기 */
-      --tap-min: 44px;
-      --tile-size: 64px;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      font-size: var(--fs-body);
-      line-height: var(--lh-body);
-      color: var(--color-ink);
-      background: var(--color-bg);
-      display: flex;
-      justify-content: center;
-    }
-
-    .screen {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100dvh;
-      padding: var(--space-6);
-      /* 폰에서 오른쪽이 밀려 나가 잘려 보이는 일을 막는다. 가로로 미는 건 칩 줄만 */
-      overflow-x: clip;
-      /* 마지막 행이 하단 탭바에 가려지지 않도록 탭바 높이만큼 여유 */
-      padding-bottom: calc(var(--tabbar-height) + var(--space-6));
-    }
-
-    a { color: inherit; text-decoration: none; }
-    /* 카드에 overflow:hidden을 쓰지 않아 테두리가 잘리지 않는다 (예전엔 그룹 카드 안에서 잘려 파란 선처럼 보였다) */
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-
-    /* 분야 id마다 --field-color 하나만 정해 두면, 라벨·타일이 같은 변수를 읽는다 */
-    [data-field="finance"]     { --field-color: var(--field-finance); }
-    [data-field="realestate"]  { --field-color: var(--field-realestate); }
-    [data-field="robot-ai"]    { --field-color: var(--field-robot-ai); }
-    [data-field="industry"]    { --field-color: var(--field-industry); }
-    [data-field="science-env"] { --field-color: var(--field-science-env); }
-    [data-field="humanities"]  { --field-color: var(--field-humanities); }
-
     /* ───── 인사말 + 제목 ───── */
     .greeting { color: var(--color-muted); font-size: var(--fs-meta); }
-    h1 { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-1); }
+    .head h1 { margin-top: var(--space-1); }
 
     /* ───── 분야 필터 칩: 이 줄만 가로로 밀어 본다 ───── */
     .chips {
@@ -91,167 +53,27 @@
       border-color: var(--color-accent);
       color: var(--color-surface);
     }
-
-    /* ───── 공통: 출처·날짜 줄, 샘플 라벨, 제목 속 강조 ───── */
-    .meta { font-size: var(--fs-meta); display: flex; align-items: center; gap: var(--space-2); }
-    .sample {
-      font-size: var(--fs-tab);
-      line-height: var(--lh-tight);
-      padding: 0 var(--space-2);
-      border: 1px solid currentColor;
-      border-radius: var(--radius-pill);
-    }
-    /* 제목 속 강조는 굵기만 바꾼다. 색은 주변과 같다 (파랑이면 링크처럼 보이므로) */
-    .hl { font-weight: 800; color: inherit; }
-
-    /* ───── 이슈 카드: 이슈마다 따로 떨어진 흰 카드 ───── */
-    .list { display: flex; flex-direction: column; gap: var(--space-3); }
-    .card {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      min-height: var(--tap-min);
-      padding: var(--space-4);
-      border-radius: var(--radius-card);
-      background: var(--color-surface);
-      /* 새 색 값 없이 글자색을 옅게 풀어 약한 그림자를 만든다 */
-      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
-    }
-    .card .text { flex: 1; min-width: 0; }
-    .card .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); }
-    .card h3 {
-      font-size: var(--fs-body);
-      font-weight: 500;
-      line-height: var(--lh-tight);
-      margin: var(--space-1) 0;
-      /* 제목이 한 줄이어도 두 줄 높이를 확보해 모든 카드가 같은 크기로 보이게 한다 */
-      min-height: calc(2 * 1em * var(--lh-tight));
-      display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .card .meta { color: var(--color-muted); }
-    .tile {
-      flex: none;
-      width: var(--tile-size);
-      height: var(--tile-size);
-      border-radius: var(--radius-row);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--field-color);
-      /* 새 색 값을 쓰지 않고 분야 색을 흰색에 섞어 옅은 배경을 만든다 */
-      background: color-mix(in srgb, var(--field-color) 12%, var(--color-surface));
-    }
-    .tile svg { width: 28px; height: 28px; }
-
-    /* ───── 끝 문구 / 빈 화면 / 오류 ───── */
-    .end { text-align: center; color: var(--color-muted); font-size: var(--fs-meta); margin-top: var(--space-6); }
-    .empty { text-align: center; margin-top: var(--space-6); padding: var(--space-6) 0; }
-    .empty strong { display: block; font-size: var(--fs-card-title); }
-    .empty p { color: var(--color-muted); margin-top: var(--space-2); }
-
-    /* ───── 안내 문구(alert 대신 화면 안에 잠깐 띄움) ───── */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--tabbar-height) + var(--space-3));
-      transform: translateX(-50%);
-      max-width: calc(100% - 2 * var(--space-6));
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-row);
-      background: var(--color-ink);
-      color: var(--color-surface);
-      font-size: var(--fs-body);
-      text-align: center;
-    }
-    .toast[hidden] { display: none; }
-
-    /* ───── 하단 탭바: 반투명 + 흐림, 위에 가는 선 ───── */
-    .tabbar {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: var(--tabbar-height);
-      padding-bottom: env(safe-area-inset-bottom);
-      display: flex;
-      background: var(--tabbar-bg);
-      -webkit-backdrop-filter: var(--tabbar-blur);
-      backdrop-filter: var(--tabbar-blur);
-      border-top: 1px solid var(--color-line);
-    }
-    .tab {
-      flex: 1;
-      min-height: var(--tap-min);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: var(--fs-tab);
-      color: var(--color-muted);
-      cursor: pointer;
-    }
-    .tab[aria-current="page"] { color: var(--color-accent); font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="screen">
-    <header>
-      <p class="greeting" id="greeting"></p>
-      <h1>내 피드</h1>
+    <header class="head">
+      <div class="titles">
+        <p class="greeting" id="greeting"></p>
+        <h1>내 피드</h1>
+      </div>
+      <div id="my-link"></div>
     </header>
     <div class="chips" id="chips" role="group" aria-label="분야 필터"></div>
     <main id="feed" aria-live="polite"></main>
   </div>
 
-  <div class="toast" id="toast" role="status" hidden></div>
-
-  <nav class="tabbar" aria-label="하단 메뉴">
-    <!-- 화면을 옮기는 것이라 버튼이 아닌 링크로 둔다 (interests.html의 탭바와 같은 모양) -->
-    <a class="tab" href="index.html" aria-current="page">피드</a>
-    <a class="tab" href="interests.html">내 관심사</a>
-  </nav>
+  <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
 
   <script>
-    /* ───── 1. 설정 ───── */
-    const PROFILE_KEY = 'briefit.profile';   // 온보딩을 끝내면 만들어지는 프로필 (js/profile.js와 같은 키)
-    const FOLLOWS_KEY = 'briefit.follows';   // 이슈 상세에서 팔로우한 이슈 목록 (issue.html과 같은 키). 여기서는 읽기만 한다
-    const FOLLOW_CHIP = 'follow';            // 분야 id와 겹치지 않는 "팔로우" 칩 id
+    const { load, readProfile, labelMaps, byLatest, el, buildList, buildEmpty } = BriefItCards;
 
-    // 이슈 상세 화면 주소는 여기 한 곳에서만 만든다 (issue.html은 주소를 읽기만 한다)
-    function issueUrl(id) { return 'issue.html?id=' + encodeURIComponent(id); }
-
-    // 분야 아이콘. 우리가 직접 쓴 고정 SVG 조각이라 innerHTML을 써도 안전하다 (데이터가 섞이지 않는다).
-    // stroke="currentColor"로 그려서 CSS의 분야 색이 그대로 선 색이 된다.
-    const ICONS = {
-      finance: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
-      realestate: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
-      'robot-ai': '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
-      industry: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
-      'science-env': '<path d="M20 4C10 4 5 9 5 15a5 5 0 0 0 5 5c6 0 10-5 10-16z"/><path d="M5 20c2-5 5-8 9-10"/>',
-      humanities: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2a2 2 0 0 0 2 2h14"/><path d="M9 7h6"/>'
-    };
-
-    /* ───── 2. 데이터 읽기 ───── */
-    // fetch는 파일을 읽어 오는 명령이다. 파일을 더블클릭으로 열면 브라우저가 막으므로 로컬 서버로 열어야 한다.
-    const load = name => fetch('data/' + name + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-
-    function readProfile() {
-      try {
-        const profile = JSON.parse(localStorage.getItem(PROFILE_KEY));
-        return profile && Array.isArray(profile.interests) ? profile : null;
-      } catch (e) { return null; }
-    }
-
-    // 팔로우한 이슈 id 모음. 저장소를 못 쓰거나 값이 망가졌으면 빈 모음으로 본다
-    function readFollowIds() {
-      try {
-        const list = JSON.parse(localStorage.getItem(FOLLOWS_KEY));
-        return new Set(Array.isArray(list) ? list.filter(f => f && typeof f.id === 'string').map(f => f.id) : []);
-      } catch (e) { return new Set(); }
-    }
-
-    /* ───── 3. 거르기: 프로필에 맞는 이슈만 최신순으로 ───── */
+    /* ───── 1. 거르기: 프로필에 맞는 이슈만 최신순으로 ───── */
     function filterByProfile(items, profile, topicsByField) {
       // 분야별로 "고른 토픽"을 모은다. 같은 분야가 두 번 있으면 합친다.
       const picked = new Map();   // 분야 id -> 토픽 id Set
@@ -274,121 +96,18 @@
         .sort(byLatest);
     }
 
-    function byLatest(a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); }   // 최신순 하나만
-
-    /* ───── 4. 화면 조각 만들기 (데이터는 항상 textContent로 넣는다) ───── */
-    function el(tag, className, text) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    }
-
-    // 제목을 "일반 글자 / 강조 글자" 조각으로 나눠 조립한다. innerHTML에 데이터를 넣지 않으므로
-    // 제목에 < > 가 있어도 그냥 글자로 보인다.
-    function buildTitle(parent, title, highlights) {
-      const ranges = [];
-      for (const word of Array.isArray(highlights) ? highlights : []) {
-        const start = typeof word === 'string' && word ? title.indexOf(word) : -1;
-        if (start >= 0) ranges.push([start, start + word.length]);
-      }
-      ranges.sort((a, b) => a[0] - b[0]);
-      let pos = 0;
-      for (const [start, end] of ranges) {
-        if (start < pos) continue;                 // 앞 강조와 겹치면 건너뛴다
-        if (start > pos) parent.append(title.slice(pos, start));
-        parent.append(el('strong', 'hl', title.slice(start, end)));
-        pos = end;
-      }
-      if (pos < title.length) parent.append(title.slice(pos));
-    }
-
-    function formatDate(iso) {
-      const d = new Date(iso);
-      return (d.getMonth() + 1) + '.' + d.getDate();
-    }
-
-    function buildMeta(item) {
-      const meta = el('div', 'meta');
-      meta.append(el('span', '', '출처 ' + item.sources.length + '곳 · ' + formatDate(item.publishedAt)));
-      if (item.isSample) meta.append(el('span', 'sample', '샘플'));
-      return meta;
-    }
-
-    // "분야 이름 · 토픽" 라벨. 토픽이 없는 이슈는 분야 이름만 보여 준다.
-    function buildLabel(item, ctx) {
-      const topicLabel = (item.topics || []).map(id => ctx.topicLabels[id]).find(Boolean);
-      const fieldLabel = ctx.fieldLabels[item.field] || item.field;
-      return topicLabel ? fieldLabel + ' · ' + topicLabel : fieldLabel;
-    }
-
-    function buildIcon(fieldId) {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.8');
-      svg.setAttribute('stroke-linecap', 'round');
-      svg.setAttribute('stroke-linejoin', 'round');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = ICONS[fieldId] || '';
-      return svg;
-    }
-
-    function issueLink(className, item) {
-      const a = el('a', className);
-      a.href = issueUrl(item.id);
-      a.dataset.field = item.field;
-      return a;
-    }
-
-    function buildCard(item, ctx) {
-      const a = issueLink('card', item);
-      const text = el('div', 'text');
-      const h3 = el('h3');
-      buildTitle(h3, item.title, item.highlights);
-      text.append(el('div', 'label', buildLabel(item, ctx)), h3, buildMeta(item));
-      const tile = el('div', 'tile');
-      tile.append(buildIcon(item.field));
-      a.append(text, tile);
-      return a;
-    }
-
-    // 목록 끝 문구. 어색하면 아래 render()의 buildEnd() 호출 한 줄만 지우면 된다.
+    // 목록 끝 문구. 어색하면 아래 renderFeed()의 buildEnd() 호출 한 줄만 지우면 된다.
     function buildEnd() { return el('p', 'end', '오늘은 여기까지예요'); }
 
-    function buildEmpty() {
-      const box = el('div', 'empty');
-      box.append(el('strong', '', '조건에 맞는 소식이 아직 없어요'),
-                 el('p', '', '다른 분야를 눌러 보거나, 새 소식이 올라올 때까지 기다려 주세요.'));
-      return box;
-    }
-
-    function buildFollowEmpty() {
-      const box = el('div', 'empty');
-      box.append(el('p', '', '아직 팔로우한 이슈가 없어요. 이슈 상세에서 팔로우를 눌러 보세요.'));
-      return box;
-    }
-
-    /* ───── 5. 안내 문구 ───── */
-    let noticeTimer;
-    function showNotice(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.hidden = false;
-      clearTimeout(noticeTimer);
-      noticeTimer = setTimeout(() => { toast.hidden = true; }, 2500);
-    }
-
-    /* ───── 6. 화면 그리기 ───── */
+    /* ───── 2. 화면 그리기 ───── */
     const state = { field: 'all' };   // 칩 선택은 저장하지 않는다 (새로고침하면 "전체")
     let ctx;                          // 읽어 온 데이터 묶음
 
     function renderChips() {
       const bar = document.getElementById('chips');
       bar.replaceChildren();
-      // 팔로우 칩은 "전체" 바로 다음. 칩 줄은 가로로 밀어 보므로 맨 끝에 두면 화면 밖에 숨을 수 있다
-      const choices = [{ id: 'all', label: '전체' }, { id: FOLLOW_CHIP, label: '팔로우' }, ...ctx.myFields];
+      // 칩은 분야로 거르는 용도만. 따로 모아 보는 목록(팔로우)은 하단 탭으로 옮겼다
+      const choices = [{ id: 'all', label: '전체' }, ...ctx.myFields];
       for (const choice of choices) {
         const chip = el('button', 'chip', choice.label);
         chip.type = 'button';
@@ -400,24 +119,13 @@
 
     function renderFeed() {
       const feed = document.getElementById('feed');
-      feed.replaceChildren();
-      let visible;
-      if (state.field === FOLLOW_CHIP) {
-        // 팔로우는 프로필(분야·토픽)과 상관없이 피드 전체에서 찾는다. 피드에 없는 id는 자연히 빠진다.
-        // 누를 때마다 다시 읽어서 상세에서 바꾼 팔로우가 바로 반영된다
-        const ids = readFollowIds();
-        visible = ctx.all.filter(item => ids.has(item.id));
-        if (visible.length === 0) { feed.append(buildFollowEmpty()); return; }
-      } else {
-        visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
-        if (visible.length === 0) { feed.append(buildEmpty()); return; }
+      const visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
+      if (visible.length === 0) {
+        feed.replaceChildren(buildEmpty('조건에 맞는 소식이 아직 없어요', '다른 분야를 눌러 보거나, 새 소식이 올라올 때까지 기다려 주세요.'));
+        return;
       }
-
       // 모든 이슈를 같은 크기의 카드로 최신순(ctx.mine이 이미 정렬됨) 그대로 넣는다
-      const list = el('div', 'list');
-      visible.forEach(item => list.append(buildCard(item, ctx)));
-      feed.append(list);
-      feed.append(buildEnd());
+      feed.replaceChildren(buildList(visible, ctx.labels), buildEnd());
     }
 
     function render() { renderChips(); renderFeed(); }
@@ -433,26 +141,21 @@
       return '늦은 시간이에요';
     }
 
-    /* ───── 7. 시작 ───── */
+    /* ───── 3. 시작 ───── */
     document.getElementById('greeting').textContent = greetingText(new Date().getHours());
+    BriefItCards.renderTabbar('feed');
+    BriefItCards.renderMyLink();
 
     const profile = readProfile();
     if (profile) {
       Promise.all([load('feed'), load('fields'), load('topics')])
         .then(([feed, fields, topicsByField]) => {
-          const fieldLabels = {};
-          fields.forEach(f => { fieldLabels[f.id] = f.label; });
-          const topicLabels = {};
-          Object.values(topicsByField).forEach(list => list.forEach(t => { topicLabels[t.id] = t.label; }));
           const mineIds = new Set(profile.interests.map(i => i && i.field));
-          const items = Array.isArray(feed.items) ? feed.items : [];
           ctx = {
-            all: items.slice().sort(byLatest),   // 팔로우 칩용: 프로필로 거르지 않은 전체(순서는 피드와 같은 최신순)
-            fieldLabels,
-            topicLabels,
+            labels: labelMaps(fields, topicsByField),
             // 칩은 fields.json 순서대로, 내가 고른 분야만
             myFields: fields.filter(f => mineIds.has(f.id)).sort((a, b) => a.order - b.order),
-            mine: filterByProfile(items, profile, topicsByField)
+            mine: filterByProfile(Array.isArray(feed.items) ? feed.items : [], profile, topicsByField)
           };
           render();
         })

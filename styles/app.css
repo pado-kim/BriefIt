@@ -1,0 +1,147 @@
+/* 피드·팔로우·탐색 세 탭이 같이 쓰는 모양: 화면 틀, 헤더, 이슈 카드, 빈 상태, 하단 탭바.
+   값은 모두 tokens.css의 변수만 쓴다. (예전에는 index.html 안에 있던 것을 그대로 옮겼다) */
+* { box-sizing: border-box; margin: 0; }
+
+:root {
+  /* 색이 아닌 크기 값은 토큰에 아직 없어 화면 쪽에서 정한다. 터치 영역 44px은 손가락으로 누르기 편한 최소 크기 */
+  --tap-min: 44px;
+  --tile-size: 64px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.screen {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  padding: var(--space-6);
+  /* 폰에서 오른쪽이 밀려 나가 잘려 보이는 일을 막는다. 가로로 미는 건 칩 줄만 */
+  overflow-x: clip;
+  /* 마지막 행이 하단 탭바에 가려지지 않도록 탭바 높이만큼 여유 */
+  padding-bottom: calc(var(--tabbar-height) + var(--space-6));
+}
+
+a { color: inherit; text-decoration: none; }
+/* 카드에 overflow:hidden을 쓰지 않아 테두리가 잘리지 않는다 (예전엔 그룹 카드 안에서 잘려 파란 선처럼 보였다) */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* 분야 id마다 --field-color 하나만 정해 두면, 라벨·타일이 같은 변수를 읽는다 */
+[data-field="finance"]     { --field-color: var(--field-finance); }
+[data-field="realestate"]  { --field-color: var(--field-realestate); }
+[data-field="robot-ai"]    { --field-color: var(--field-robot-ai); }
+[data-field="industry"]    { --field-color: var(--field-industry); }
+[data-field="science-env"] { --field-color: var(--field-science-env); }
+[data-field="humanities"]  { --field-color: var(--field-humanities); }
+
+/* ───── 헤더: 왼쪽 제목, 오른쪽 마이페이지 아이콘 ───── */
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.head .titles { flex: 1; min-width: 0; }
+.head h1 { font-size: var(--fs-title); line-height: var(--lh-tight); }
+/* 아이콘은 작아도 눌리는 영역은 44px. 글자 쪽 오른쪽 끝과 맞추려고 바깥 여백만큼 당긴다 */
+.my-link {
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  margin-right: calc(-1 * var(--space-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+.my-link svg { width: 24px; height: 24px; }
+
+/* ───── 공통: 출처·날짜 줄, 샘플 라벨, 제목 속 강조 ───── */
+.meta { font-size: var(--fs-meta); display: flex; align-items: center; gap: var(--space-2); }
+.sample {
+  font-size: var(--fs-tab);
+  line-height: var(--lh-tight);
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+}
+/* 제목 속 강조는 굵기만 바꾼다. 색은 주변과 같다 (파랑이면 링크처럼 보이므로) */
+.hl { font-weight: 800; color: inherit; }
+
+/* ───── 이슈 카드: 이슈마다 따로 떨어진 흰 카드 ───── */
+.list { display: flex; flex-direction: column; gap: var(--space-3); }
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--tap-min);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  /* 새 색 값 없이 글자색을 옅게 풀어 약한 그림자를 만든다 */
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+.card .text { flex: 1; min-width: 0; }
+.card .label { font-size: var(--fs-meta); font-weight: 700; color: var(--field-color); }
+.card h3 {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  margin: var(--space-1) 0;
+  /* 제목이 한 줄이어도 두 줄 높이를 확보해 모든 카드가 같은 크기로 보이게 한다 */
+  min-height: calc(2 * 1em * var(--lh-tight));
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card .meta { color: var(--color-muted); }
+.tile {
+  flex: none;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--radius-row);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--field-color);
+  /* 새 색 값을 쓰지 않고 분야 색을 흰색에 섞어 옅은 배경을 만든다 */
+  background: color-mix(in srgb, var(--field-color) 12%, var(--color-surface));
+}
+.tile svg { width: 28px; height: 28px; }
+
+/* ───── 끝 문구 / 빈 화면 / 오류 ───── */
+.end { text-align: center; color: var(--color-muted); font-size: var(--fs-meta); margin-top: var(--space-6); }
+.empty { text-align: center; margin-top: var(--space-6); padding: var(--space-6) 0; }
+.empty strong { display: block; font-size: var(--fs-card-title); }
+.empty p { color: var(--color-muted); margin-top: var(--space-2); }
+
+/* ───── 하단 탭바: 반투명 + 흐림, 위에 가는 선. 아이콘 + 글자 ───── */
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: var(--tabbar-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  background: var(--tabbar-bg);
+  -webkit-backdrop-filter: var(--tabbar-blur);
+  backdrop-filter: var(--tabbar-blur);
+  border-top: 1px solid var(--color-line);
+}
+.tab {
+  flex: 1;
+  min-height: var(--tap-min);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-size: var(--fs-tab);
+  color: var(--color-muted);
+}
+.tab svg { width: 24px; height: 24px; }
+/* 선택된 탭: 아이콘과 글자 모두 포인트 색, 글자는 굵게 (예전 탭바와 같은 방식) */
+.tab[aria-current="page"] { color: var(--color-accent); font-weight: 700; }

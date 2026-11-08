@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Brief It — 내 관심사</title>
+  <title>Brief It — 마이</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="styles/fonts.css">
   <!-- 입구 검사(guard)는 하지 않는다. 프로필이 없어도 이 화면에서 "온보딩 시작하기"를 안내하려고 함수만 빌려 쓴다 -->
   <script src="js/profile.js"></script>
+  <!-- ‹가 돌아갈 탭(헤더 아이콘을 누를 때 적어 둔 값)을 읽으려고 불러온다 -->
+  <script src="js/cards.js"></script>
   <link rel="stylesheet" href="styles/splash.css">
   <script src="js/splash.js"></script>
   <style>
@@ -39,8 +41,8 @@
       min-height: 100dvh;
       padding: var(--space-6);
       overflow-x: clip;
-      /* 마지막 줄이 하단 탭바에 가려지지 않도록 탭바 높이만큼 여유 */
-      padding-bottom: calc(var(--tabbar-height) + var(--space-6));
+      /* 하단 탭바가 없는 전체 화면이라 맨 아래 여백만 (issue.html과 같은 값) */
+      padding: var(--space-3) var(--space-6) calc(var(--space-6) * 2);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -55,7 +57,7 @@
     [data-field="humanities"]  { --field-color: var(--field-humanities); }
 
     /* 제목: 피드의 "내 피드"와 같은 크기 */
-    h1 { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-4); }
+    h1 { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-2); }
 
     /* ───── 분야 카드: 피드 카드와 같은 흰 카드. 읽기 전용이라 눌리는 모양은 없다 ───── */
     .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
@@ -109,7 +111,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--tabbar-height) + var(--space-3));
+      bottom: calc(var(--space-6) + env(safe-area-inset-bottom));   /* 이 화면엔 하단 탭바가 없다 */
       transform: translateX(-50%);
       max-width: calc(100% - 2 * var(--space-6));
       padding: var(--space-3) var(--space-4);
@@ -121,46 +123,35 @@
     }
     .toast[hidden] { display: none; }
 
-    /* ───── 하단 탭바 (index.html과 같은 모양) ───── */
-    .tabbar {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: var(--tabbar-height);
-      padding-bottom: env(safe-area-inset-bottom);
-      display: flex;
-      background: var(--tabbar-bg);
-      -webkit-backdrop-filter: var(--tabbar-blur);
-      backdrop-filter: var(--tabbar-blur);
-      border-top: 1px solid var(--color-line);
+    /* ───── ‹ 뒤로 가기 (issue.html과 같은 모양) ───── */
+    .back {
+      width: var(--tap-min);
+      height: var(--tap-min);
+      margin-left: calc(-1 * var(--space-3));   /* 글자 모양은 화면 왼쪽 여백에 맞추고 눌리는 영역만 넓힌다 */
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: var(--fs-title);
+      line-height: 1;
+      color: var(--color-ink);
+      cursor: pointer;
     }
-    .tab {
-      flex: 1;
-      min-height: var(--tap-min);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: var(--fs-tab);
-      color: var(--color-muted);
-    }
-    .tab[aria-current="page"] { color: var(--color-accent); font-weight: 700; }
+
+    /* 구역 소제목. 나중에 "내 활동" 같은 구역이 생겨도 같은 모양으로 쌓는다 */
+    h2 { font-size: var(--fs-card-title); line-height: var(--lh-tight); margin-top: var(--space-6); }
   </style>
 </head>
 <body>
   <div class="screen">
-    <h1>내 관심사</h1>
-    <main id="content" aria-live="polite"></main>
+    <button class="back" id="back" type="button" aria-label="뒤로 가기">‹</button>
+    <h1>마이</h1>
+    <section aria-labelledby="interests-title">
+      <h2 id="interests-title">내 관심사</h2>
+      <div id="content" aria-live="polite"></div>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status" hidden></div>
-
-  <nav class="tabbar" aria-label="하단 메뉴">
-    <a class="tab" href="index.html">피드</a>
-    <a class="tab" href="interests.html" aria-current="page">내 관심사</a>
-  </nav>
 
   <script>
     /* ───── 1. 설정 ───── */
@@ -256,6 +247,15 @@
     }
 
     /* ───── 4. 시작 ───── */
+    // ‹: 마이를 열기 전에 있던 탭으로 간다. 그 탭에서 바로 왔으면 한 단계 뒤로(브라우저 뒤로 가기와 같게),
+    // 수정 모드를 다녀왔거나 주소를 직접 열었으면 적어 둔 탭(없으면 피드)으로 이동한다
+    document.getElementById('back').addEventListener('click', () => {
+      const target = BriefItCards.myReturnUrl();
+      const ref = document.referrer;
+      const fromTarget = ref.startsWith(location.origin) && ref.slice(location.origin.length).replace(/^\//, '').endsWith(target) && history.length > 1;
+      if (fromTarget) history.back(); else location.href = target;
+    });
+
     // 수정 저장 뒤에는 ?saved=1로 돌아온다. 안내를 띄운 뒤 주소에서 지워, 새로고침할 때 또 뜨지 않게 한다
     if (new URLSearchParams(location.search).get('saved') === '1') {
       showNotice('저장했어요');

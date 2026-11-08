@@ -26,10 +26,12 @@
 - 색·크기·간격은 `styles/tokens.css`의 변수만 사용하고, 코드에 값을 직접 쓰지 않습니다.
 
 ## 폴더 구조
-- `index.html` — 화면(프론트엔드)
+- 하단 탭 3개: `index.html`(피드) · `follow.html`(팔로우) · `explore.html`(탐색, 분야 목록은 `?field=`). 이슈 상세는 `issue.html?id=`
+- 마이페이지 `my.html`은 탭이 아니라 세 탭 헤더 오른쪽 사람 아이콘으로 들어간다(내 관심사 + 관심사 수정 = `onboarding.html?mode=edit`)
 - `data/feed.json` — 뉴스 데이터 (지금은 예시)
 - `scripts/` — 수집·요약 스크립트 (예정)
-- `js/` — 여러 화면이 같이 쓰는 브라우저용 코드 (`profile.js`: 프로필 확인·입구 검사)
+- `js/` — 여러 화면이 같이 쓰는 브라우저용 코드 (`profile.js`: 프로필 확인·입구 검사·수정 모드, `cards.js`: 이슈 카드·하단 탭바·마이 아이콘)
+- `styles/app.css` — 세 탭이 같이 쓰는 카드·탭바·헤더 모양
 - `.env.example` — 필요한 설정 견본
 
 ## 로드맵 (현재 위치: 단계 A1)

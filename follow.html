@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 팔로우</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <!-- 프로필이 없으면 온보딩으로 보내는 입구 검사 (피드와 같은 방식) -->
+  <script src="js/profile.js"></script>
+  <script>BriefItProfile.guard('app');</script>
+  <link rel="stylesheet" href="styles/splash.css">
+  <script src="js/splash.js"></script>
+  <script src="js/cards.js"></script>
+  <style>
+    #feed { margin-top: var(--space-5); }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header class="head">
+      <div class="titles"><h1>팔로우</h1></div>
+      <div id="my-link"></div>
+    </header>
+    <main id="feed" aria-live="polite"></main>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
+
+  <script>
+    const { load, readProfile, readFollowIds, labelMaps, byLatest, el, buildList, buildEmpty } = BriefItCards;
+
+    function render(items, labels) {
+      // 팔로우는 프로필(분야·토픽)과 상관없이 피드 전체에서 찾는다. 피드에 없는 id는 자연히 빠진다.
+      // 순서는 팔로우한 순서가 아니라 피드와 같은 이슈 최신순
+      const ids = readFollowIds();
+      const mine = items.filter(item => item && ids.has(item.id)).sort(byLatest);
+      const feed = document.getElementById('feed');
+      if (mine.length === 0) feed.replaceChildren(buildEmpty('', '아직 팔로우한 이슈가 없어요. 이슈 상세에서 팔로우를 눌러 보세요.'));
+      else feed.replaceChildren(buildList(mine, labels));
+    }
+
+    BriefItCards.renderTabbar('follow');
+    BriefItCards.renderMyLink();
+
+    if (readProfile()) {
+      Promise.all([load('feed'), load('fields'), load('topics')])
+        .then(([feed, fields, topicsByField]) => {
+          const items = Array.isArray(feed.items) ? feed.items : [];
+          const labels = labelMaps(fields, topicsByField);
+          render(items, labels);
+          // 이슈 상세에서 팔로우를 끄고 뒤로 오면, 브라우저가 예전 화면을 그대로 보여 줄 때가 있다(뒤로 가기 캐시).
+          // 그때도 바뀐 팔로우가 보이도록 화면이 다시 보일 때마다 목록을 다시 그린다
+          window.addEventListener('pageshow', event => { if (event.persisted) render(items, labels); });
+        })
+        .catch(() => {
+          // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+          document.getElementById('feed').replaceChildren(el('p', 'empty', '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
+        });
+    }
+  </script>
+</body>
+</html>

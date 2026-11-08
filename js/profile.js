@@ -8,7 +8,8 @@
   var EDIT_DRAFT_KEY = 'briefit_edit_draft';
   var HOME = 'index.html';
   var START = 'onboarding.html';
-  var INTERESTS = 'interests.html';
+  // 관심사 수정의 출발점이자 돌아올 곳: 마이페이지(헤더의 사람 아이콘으로 들어가는 화면)
+  var INTERESTS = 'my.html';
 
   // 수정 모드는 주소의 ?mode=edit 하나로만 판단한다. 저장값으로 판단하면 수정하다 나간 흔적 때문에
   // 처음 온보딩까지 수정 모드로 열릴 수 있어서다
@@ -64,7 +65,7 @@
     location.href = START + '?mode=edit';
   }
 
-  // 취소: 임시값만 지우고 내 관심사로 돌아간다. 프로필은 건드리지 않는다.
+  // 취소: 임시값만 지우고 마이페이지로 돌아간다. 프로필은 건드리지 않는다.
   // replace로 가서 뒤로 가기를 눌러도 수정 화면으로 다시 들어오지 않게 한다
   function cancelEdit() {
     try { localStorage.removeItem(EDIT_DRAFT_KEY); } catch (e) {}
@@ -92,7 +93,7 @@
   // kind: 'start'(onboarding.html) / 'step'(2~4단계) / 'app'(index.html)
   function guard(kind) {
     // 수정 모드: 프로필이 있어야 들어올 수 있다(고칠 대상이 없으면 처음 온보딩으로).
-    // 1단계에 임시값 없이 바로 들어오면 프로필로 채우고, 2~4단계에 임시값이 없으면 내 관심사로 돌려보낸다
+    // 1단계에 임시값 없이 바로 들어오면 프로필로 채우고, 2~4단계에 임시값이 없으면 마이페이지로 돌려보낸다
     if (isEdit() && (kind === 'start' || kind === 'step')) {
       if (!hasProfile()) go(START);
       else if (!hasDraftFields(EDIT_DRAFT_KEY)) {
