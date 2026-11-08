@@ -37,6 +37,22 @@
       margin-top: var(--space-4);
     }
 
+    /* 수정 모드에서만 보이는 맨 위 줄: 오른쪽에 "취소". 2~4단계의 "‹ 이전" 줄과 같은 높이 */
+    .top { display: flex; justify-content: flex-end; min-height: 48px; }
+    .top[hidden] { display: none; }
+    .top + .step { margin-top: 0; }
+    .cancel {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--color-muted);
+      cursor: pointer;
+    }
+
     h1 {
       font-size: var(--fs-title);
       line-height: var(--lh-tight);
@@ -137,6 +153,9 @@
 </head>
 <body>
   <main class="screen">
+    <div class="top" id="top" hidden>
+      <button class="cancel" id="cancel" type="button">취소</button>
+    </div>
     <p class="step">1 / 4</p>
     <h1>관심 있는 분야를<br>골라 주세요</h1>
     <p class="desc">3개 이상 고르면 다음으로 넘어갈 수 있어요.</p>
@@ -151,8 +170,14 @@
   <script>
     const MIN_FIELDS = 3;
     // 온보딩 중에만 쓰는 임시 저장 키. 최종 프로필(briefit.profile)은 4단계가 끝날 때 만든다.
-    const DRAFT_KEY = 'briefit_onboarding_draft';
-    const NEXT_PAGE = 'onboarding-topics.html';
+    // 수정 모드(?mode=edit)면 처음 온보딩과 다른 키를 쓴다 (js/profile.js가 정한다)
+    const DRAFT_KEY = BriefItProfile.draftKey();
+    const NEXT_PAGE = BriefItProfile.pageUrl('onboarding-topics.html');
+
+    if (BriefItProfile.isEdit()) {
+      document.getElementById('top').hidden = false;
+      document.getElementById('cancel').addEventListener('click', BriefItProfile.cancelEdit);
+    }
 
     // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
     // (2단계 화면에도 같은 함수가 있다. 두 파일의 저장 모양을 같이 바꿔야 한다.)
@@ -165,7 +190,7 @@
       }
     }
 
-    // 분야를 바꿔 돌아온 경우를 위해, 선택에서 빠진 분야의 토픽·이해도는 같이 지운다.
+    // 분야를 바꿔 돌아온 경우를 위해, 선택에서 빠진 분야의 토픽·이해도·이유는 같이 지운다.
     // 남겨 두면 다음 단계들이 더 이상 고르지 않은 분야의 데이터를 받게 된다.
     // 반대로 남아 있는 분야의 값은 지우면 안 되므로, 통째로 새로 쓰지 않고 읽은 값에서 걸러 낸다.
     function saveFields(fieldIds) {
@@ -178,6 +203,8 @@
       };
       const next = { ...draft, fields: fieldIds, topics: keep(draft.topics) };
       if (draft.levels) next.levels = keep(draft.levels);
+      // 이유는 분야별 {분야 id: [이유 id]} 모양이다. 예전 모양(모든 분야 공통 배열)은 4단계가 알아서 바꾸므로 그대로 둔다
+      if (draft.reasons) next.reasons = Array.isArray(draft.reasons) ? draft.reasons : keep(draft.reasons);
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
       } catch (e) {

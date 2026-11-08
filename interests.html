@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 모바일 우선: 폰 화면 너비에 맞추고, 노치/홈바 영역까지 쓰기 위해 viewport-fit=cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 내 관심사</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <!-- 입구 검사(guard)는 하지 않는다. 프로필이 없어도 이 화면에서 "온보딩 시작하기"를 안내하려고 함수만 빌려 쓴다 -->
+  <script src="js/profile.js"></script>
+  <link rel="stylesheet" href="styles/splash.css">
+  <script src="js/splash.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+
+    :root {
+      /* 터치 영역 44px은 손가락으로 누르기 편한 최소 크기 (index.html과 같은 값) */
+      --tap-min: 44px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: var(--space-6);
+      overflow-x: clip;
+      /* 마지막 줄이 하단 탭바에 가려지지 않도록 탭바 높이만큼 여유 */
+      padding-bottom: calc(var(--tabbar-height) + var(--space-6));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+    /* 분야 id마다 --field-color 하나만 정해 두면 라벨이 같은 변수를 읽는다 (index.html과 같은 규칙) */
+    [data-field="finance"]     { --field-color: var(--field-finance); }
+    [data-field="realestate"]  { --field-color: var(--field-realestate); }
+    [data-field="robot-ai"]    { --field-color: var(--field-robot-ai); }
+    [data-field="industry"]    { --field-color: var(--field-industry); }
+    [data-field="science-env"] { --field-color: var(--field-science-env); }
+    [data-field="humanities"]  { --field-color: var(--field-humanities); }
+
+    /* 제목: 피드의 "내 피드"와 같은 크기 */
+    h1 { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-4); }
+
+    /* ───── 분야 카드: 피드 카드와 같은 흰 카드. 읽기 전용이라 눌리는 모양은 없다 ───── */
+    .list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
+    .card {
+      padding: var(--space-4);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
+    }
+    /* 분야 색은 분야 이름 라벨에만 쓴다 (DESIGN.md 규칙 2) */
+    .card .label { font-size: var(--fs-card-title); font-weight: 700; color: var(--field-color); }
+    .row { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
+    .row dt { flex: none; width: 3.5em; font-size: var(--fs-meta); font-weight: 700; color: var(--color-muted); line-height: var(--lh-body); padding-top: 1px; }
+    .row dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .row .none { color: var(--color-muted); }
+    /* 이유 칩: 눌리는 칩과 헷갈리지 않게 작고 옅게, 색 강조 없이 */
+    .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; padding: 0; }
+    .tags li {
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      font-size: var(--fs-meta);
+      line-height: calc(var(--fs-meta) * 2);
+    }
+
+    /* ───── 버튼과 보조 안내 ───── */
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: var(--tap-min);
+      margin-top: var(--space-6);
+      padding: 0 var(--space-6);
+      border: 0;
+      border-radius: var(--radius-button);
+      background: var(--color-accent);
+      color: var(--color-surface);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hint { margin-top: var(--space-2); text-align: center; font-size: var(--fs-meta); color: var(--color-muted); }
+
+    /* ───── 빈 화면 / 오류 ───── */
+    .empty { text-align: center; margin-top: var(--space-6); padding: var(--space-6) 0; }
+    .empty strong { display: block; font-size: var(--fs-card-title); }
+    .empty p { color: var(--color-muted); margin-top: var(--space-2); }
+
+    /* ───── 안내 문구(index.html과 같은 모양) ───── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tabbar-height) + var(--space-3));
+      transform: translateX(-50%);
+      max-width: calc(100% - 2 * var(--space-6));
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-row);
+      background: var(--color-ink);
+      color: var(--color-surface);
+      font-size: var(--fs-body);
+      text-align: center;
+    }
+    .toast[hidden] { display: none; }
+
+    /* ───── 하단 탭바 (index.html과 같은 모양) ───── */
+    .tabbar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: var(--tabbar-height);
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      background: var(--tabbar-bg);
+      -webkit-backdrop-filter: var(--tabbar-blur);
+      backdrop-filter: var(--tabbar-blur);
+      border-top: 1px solid var(--color-line);
+    }
+    .tab {
+      flex: 1;
+      min-height: var(--tap-min);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-tab);
+      color: var(--color-muted);
+    }
+    .tab[aria-current="page"] { color: var(--color-accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <h1>내 관심사</h1>
+    <main id="content" aria-live="polite"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <nav class="tabbar" aria-label="하단 메뉴">
+    <a class="tab" href="index.html">피드</a>
+    <a class="tab" href="interests.html" aria-current="page">내 관심사</a>
+  </nav>
+
+  <script>
+    /* ───── 1. 설정 ───── */
+    const PROFILE_KEY = BriefItProfile.PROFILE_KEY;
+
+    /* ───── 2. 데이터 읽기 (index.html과 같은 코드) ───── */
+    const load = name => fetch('data/' + name + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+    function readProfile() {
+      try {
+        const profile = JSON.parse(localStorage.getItem(PROFILE_KEY));
+        return profile && Array.isArray(profile.interests) ? profile : null;
+      } catch (e) { return null; }
+    }
+
+    /* ───── 3. 화면 조각 (데이터는 항상 textContent로 넣는다) ───── */
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function row(label, value) {
+      const dl = el('dl', 'row');
+      dl.append(el('dt', '', label));
+      const dd = el('dd');
+      dd.append(value);
+      dl.append(dd);
+      return dl;
+    }
+
+    // 분야 카드 하나. 데이터에 없는 이해도·이유·토픽 id는 그 항목만 조용히 빠진다
+    function buildCard(interest, labels) {
+      const card = el('li', 'card');
+      card.dataset.field = interest.field;
+      card.append(el('div', 'label', labels.fields[interest.field]));
+
+      const level = labels.levels[interest.level];
+      if (level) card.append(row('이해도', level));
+
+      const reasonNames = (Array.isArray(interest.reasons) ? interest.reasons : []).map(id => labels.reasons[id]).filter(Boolean);
+      if (reasonNames.length) {
+        const tags = el('ul', 'tags');
+        reasonNames.forEach(name => tags.append(el('li', '', name)));
+        card.append(row('이유', tags));
+      } else {
+        card.append(row('이유', el('span', 'none', '이유 선택 안 함')));
+      }
+
+      // 토픽을 안 골랐으면(또는 고른 토픽이 모두 사라졌으면) 그 분야 전체를 보는 것이라 "전체"
+      const topicNames = (Array.isArray(interest.topics) ? interest.topics : []).map(id => labels.topics[interest.field + '/' + id]).filter(Boolean);
+      card.append(row('토픽', topicNames.length ? topicNames.join(' · ') : '전체'));
+      return card;
+    }
+
+    function renderProfile(profile, labels) {
+      // 같은 분야가 두 번 있으면 첫 항목만, fields.json에 없는 분야는 건너뛴다. 순서는 피드 칩과 같은 fields.json 순서
+      const seen = new Set();
+      const interests = profile.interests
+        .filter(i => i && labels.fields[i.field] && !seen.has(i.field) && seen.add(i.field))
+        .sort((a, b) => labels.order[a.field] - labels.order[b.field]);
+
+      const list = el('ul', 'list');
+      interests.forEach(i => list.append(buildCard(i, labels)));
+
+      const edit = el('button', 'button', '관심사 수정하기');
+      edit.type = 'button';
+      edit.addEventListener('click', BriefItProfile.startEdit);
+
+      document.getElementById('content').replaceChildren(list, edit, el('p', 'hint', '바꾸면 피드와 이슈 상세에 바로 반영돼요.'));
+    }
+
+    function renderNoProfile() {
+      const box = el('div', 'empty');
+      const start = el('a', 'button', '온보딩 시작하기');
+      start.href = 'onboarding.html';
+      box.append(el('strong', '', '아직 고른 관심사가 없어요'), el('p', '', '몇 가지만 고르면 내 피드를 만들어 드려요.'), start);
+      document.getElementById('content').replaceChildren(box);
+    }
+
+    function showError(message) {
+      document.getElementById('content').replaceChildren(el('p', 'empty', message));
+    }
+
+    let noticeTimer;
+    function showNotice(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.hidden = false;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+    }
+
+    /* ───── 4. 시작 ───── */
+    // 수정 저장 뒤에는 ?saved=1로 돌아온다. 안내를 띄운 뒤 주소에서 지워, 새로고침할 때 또 뜨지 않게 한다
+    if (new URLSearchParams(location.search).get('saved') === '1') {
+      showNotice('저장했어요');
+      history.replaceState(null, '', location.pathname);
+    }
+
+    const profile = readProfile();
+    if (!profile) renderNoProfile();
+    else {
+      Promise.all([load('fields'), load('topics'), load('levels'), load('reasons')])
+        .then(([fields, topicsByField, levels, reasons]) => {
+          // 이름은 코드에 쓰지 않고 data/*.json에서 읽는다. 토픽 id는 분야 안에서만 겹치지 않으므로 "분야/토픽"으로 찾는다
+          const labels = { fields: {}, order: {}, topics: {}, levels: {}, reasons: {} };
+          fields.forEach(f => { labels.fields[f.id] = f.label; labels.order[f.id] = f.order; });
+          Object.entries(topicsByField).forEach(([field, list]) => list.forEach(t => { labels.topics[field + '/' + t.id] = t.label; }));
+          levels.forEach(l => { labels.levels[l.id] = l.label; });
+          reasons.forEach(r => { labels.reasons[r.id] = r.label; });
+          renderProfile(profile, labels);
+        })
+        .catch(() => {
+          // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+          showError('내 관심사를 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.');
+        });
+    }
+  </script>
+</body>
+</html>

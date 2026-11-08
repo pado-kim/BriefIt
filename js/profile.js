@@ -4,8 +4,22 @@
 (function () {
   var PROFILE_KEY = 'briefit.profile';           // 온보딩을 끝내면 만들어지는 최종 프로필
   var DRAFT_KEY = 'briefit_onboarding_draft';    // 온보딩 중에만 쓰는 임시 저장
+  // 관심사 수정 중에만 쓰는 임시 저장. 처음 온보딩의 임시값과 섞이지 않게 키를 따로 둔다
+  var EDIT_DRAFT_KEY = 'briefit_edit_draft';
   var HOME = 'index.html';
   var START = 'onboarding.html';
+  var INTERESTS = 'interests.html';
+
+  // 수정 모드는 주소의 ?mode=edit 하나로만 판단한다. 저장값으로 판단하면 수정하다 나간 흔적 때문에
+  // 처음 온보딩까지 수정 모드로 열릴 수 있어서다
+  function isEdit() {
+    return new URLSearchParams(location.search).get('mode') === 'edit';
+  }
+
+  function draftKey() { return isEdit() ? EDIT_DRAFT_KEY : DRAFT_KEY; }
+
+  // 온보딩 단계 사이를 오갈 때 수정 모드 표시를 잃지 않게 주소를 만든다
+  function pageUrl(page) { return isEdit() ? page + '?mode=edit' : page; }
 
   function read(key) {
     try {
@@ -24,15 +38,46 @@
     return !!profile && Array.isArray(profile.interests);
   }
 
-  function hasDraftFields() {
-    var draft = read(DRAFT_KEY);
+  function hasDraftFields(key) {
+    var draft = read(key);
     return !!draft && Array.isArray(draft.fields) && draft.fields.length > 0;
+  }
+
+  // 지금 프로필을 온보딩 임시값 모양({fields, topics, levels, reasons})으로 옮겨 수정 임시값을 새로 만든다.
+  // 프로필은 읽기만 한다. 같은 분야가 두 번 있으면 첫 항목만 쓴다
+  function seedEditDraft() {
+    var profile = read(PROFILE_KEY);
+    var draft = { fields: [], topics: {}, levels: {}, reasons: {} };
+    (profile && Array.isArray(profile.interests) ? profile.interests : []).forEach(function (i) {
+      if (!i || typeof i.field !== 'string' || draft.fields.indexOf(i.field) >= 0) return;
+      draft.fields.push(i.field);
+      draft.topics[i.field] = Array.isArray(i.topics) ? i.topics.slice() : [];
+      if (typeof i.level === 'string') draft.levels[i.field] = i.level;
+      draft.reasons[i.field] = Array.isArray(i.reasons) ? i.reasons.slice() : [];
+    });
+    try { localStorage.setItem(EDIT_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+  }
+
+  // "관심사 수정하기"를 누를 때마다 지금 프로필로 새로 채운다. 예전에 수정하다 나간 값이 섞이지 않게 하려는 것
+  function startEdit() {
+    seedEditDraft();
+    location.href = START + '?mode=edit';
+  }
+
+  // 취소: 임시값만 지우고 내 관심사로 돌아간다. 프로필은 건드리지 않는다.
+  // replace로 가서 뒤로 가기를 눌러도 수정 화면으로 다시 들어오지 않게 한다
+  function cancelEdit() {
+    try { localStorage.removeItem(EDIT_DRAFT_KEY); } catch (e) {}
+    window.BriefItRedirecting = true;
+    location.replace(INTERESTS);
   }
 
   function reset() {
     try {
       localStorage.removeItem(PROFILE_KEY);
       localStorage.removeItem(DRAFT_KEY);
+      // 프로필이 없으면 수정할 대상도 없으니 수정 임시값도 같이 지운다. 팔로우(briefit.follows)는 프로필과 따로라 남긴다
+      localStorage.removeItem(EDIT_DRAFT_KEY);
     } catch (e) {}
   }
 
@@ -46,6 +91,15 @@
 
   // kind: 'start'(onboarding.html) / 'step'(2~4단계) / 'app'(index.html)
   function guard(kind) {
+    // 수정 모드: 프로필이 있어야 들어올 수 있다(고칠 대상이 없으면 처음 온보딩으로).
+    // 1단계에 임시값 없이 바로 들어오면 프로필로 채우고, 2~4단계에 임시값이 없으면 내 관심사로 돌려보낸다
+    if (isEdit() && (kind === 'start' || kind === 'step')) {
+      if (!hasProfile()) go(START);
+      else if (!hasDraftFields(EDIT_DRAFT_KEY)) {
+        if (kind === 'start') seedEditDraft(); else go(INTERESTS);
+      }
+      return;
+    }
     if (kind === 'start') {
       // reset이 "프로필이 있으면 이동"보다 먼저여야 한다. 안 그러면 초기화하러 왔다가 index.html로 튕긴다.
       if (new URLSearchParams(location.search).get('reset') === '1') {
@@ -57,11 +111,15 @@
       if (hasProfile()) go(HOME);
     } else if (kind === 'step') {
       if (hasProfile()) go(HOME);
-      else if (!hasDraftFields()) go(START);
+      else if (!hasDraftFields(DRAFT_KEY)) go(START);
     } else if (kind === 'app') {
       if (!hasProfile()) go(START);
     }
   }
 
-  window.BriefItProfile = { hasProfile: hasProfile, reset: reset, guard: guard };
+  window.BriefItProfile = {
+    hasProfile: hasProfile, reset: reset, guard: guard,
+    isEdit: isEdit, draftKey: draftKey, pageUrl: pageUrl, startEdit: startEdit, cancelEdit: cancelEdit,
+    PROFILE_KEY: PROFILE_KEY, INTERESTS: INTERESTS
+  };
 })();

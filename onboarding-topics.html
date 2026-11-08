@@ -38,6 +38,21 @@
       text-decoration: none;
     }
 
+    /* 맨 위 줄: 왼쪽 "‹ 이전", 수정 모드에서만 오른쪽 "취소" */
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .cancel {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--color-muted);
+      cursor: pointer;
+    }
+    .cancel[hidden] { display: none; }
+
     .step {
       font-size: var(--fs-meta);
       color: var(--color-muted);
@@ -142,7 +157,10 @@
 </head>
 <body>
   <main class="screen">
-    <a class="back" href="onboarding.html">‹ 이전</a>
+    <div class="top">
+      <a class="back" id="back" href="onboarding.html">‹ 이전</a>
+      <button class="cancel" id="cancel" type="button" hidden>취소</button>
+    </div>
     <p class="step">2 / 4</p>
     <h1>더 궁금한 주제를<br>골라 주세요</h1>
     <p class="desc">고르지 않으면 그 분야 전체를 보여 드려요.</p>
@@ -157,9 +175,17 @@
   </div>
 
   <script>
-    const DRAFT_KEY = 'briefit_onboarding_draft';
-    const PREV_PAGE = 'onboarding.html';
-    const NEXT_PAGE = 'onboarding-level.html';
+    // 수정 모드(?mode=edit)면 처음 온보딩과 다른 임시 키를 쓰고, 단계 이동 주소에도 모드를 붙인다 (js/profile.js가 정한다)
+    const DRAFT_KEY = BriefItProfile.draftKey();
+    const PREV_PAGE = BriefItProfile.pageUrl('onboarding.html');
+    const NEXT_PAGE = BriefItProfile.pageUrl('onboarding-level.html');
+
+    document.getElementById('back').href = BriefItProfile.pageUrl('onboarding.html');
+    if (BriefItProfile.isEdit()) {
+      const cancel = document.getElementById('cancel');
+      cancel.hidden = false;
+      cancel.addEventListener('click', BriefItProfile.cancelEdit);
+    }
 
     // 임시 저장값 읽기. 값이 깨져 있거나 저장소를 못 쓰는 환경이어도 화면이 죽지 않도록 빈 값으로 대체한다.
     // (1단계 화면에도 같은 함수가 있다. 두 파일의 저장 모양을 같이 바꿔야 한다.)
