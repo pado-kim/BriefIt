@@ -44,8 +44,9 @@ SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 # 이해도 키는 levels.json의 id와 같아야 화면이 분야별 이해도로 문구를 고를 수 있다.
 LEVELS = ["beginner", "intermediate", "expert"]
 
-# 온보딩 "알고 싶은 이유"의 id. reasons.json과 같아야 화면이 사용자의 이유와 이슈의 forYou를 겹쳐 고를 수 있다.
-REASONS = ["invest", "work", "study", "current", "interest"]
+# 온보딩 "알고 싶은 이유"의 id는 main()에서 reasons.json을 읽어 정한다.
+# 여기에 따로 적어 두면 이유가 늘 때마다 두 곳을 고쳐야 하고, 한쪽을 빠뜨리면 화면과 검사가 어긋난다.
+REASONS = []
 FOR_YOU_POINTS_MIN, FOR_YOU_POINTS_MAX = 1, 2
 
 # "쉽게 풀어서"(easy)는 빈 줄로 나눈 문단 2~4개, 공백 포함 450자 이하를 권장한다. 빈 줄이 없는 예전 이슈는 검사하지 않는다.
@@ -265,6 +266,7 @@ def main():
     fields = load_json(DATA / "fields.json")
     topics_by_field = load_json(DATA / "topics.json")
     feed = load_json(DATA / "feed.json")
+    REASONS[:] = [r["id"] for r in sorted(load_json(DATA / "reasons.json"), key=lambda r: r["order"])]
 
     field_ids = {f["id"]: f["label"] for f in fields}
     items = feed.get("items") if isinstance(feed, dict) else None
