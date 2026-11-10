@@ -6,6 +6,11 @@
   /* 색이 아닌 크기 값은 토큰에 아직 없어 화면 쪽에서 정한다. 터치 영역 44px은 손가락으로 누르기 편한 최소 크기 */
   --tap-min: 44px;
   --tile-size: 64px;
+  /* 탐색 화면: 색 타일 높이(출처 5곳 이상 / 4곳 / 3곳)와 대표 카드의 큰 숫자 */
+  --xtile-l: 160px;
+  --xtile-m: 128px;
+  --xtile-s: 96px;
+  --fs-lead-number: 40px;
 }
 
 body {
@@ -145,3 +150,62 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .tab svg { width: 24px; height: 24px; }
 /* 선택된 탭: 아이콘과 글자 모두 포인트 색, 글자는 굵게 (예전 탭바와 같은 방식) */
 .tab[aria-current="page"] { color: var(--color-accent); font-weight: 700; }
+
+/* ───── 탐색 화면 (explore.html) ───── */
+/* 대표 이슈 카드: 일반 흰 카드 톤. 분야 색은 위 분야 이름 글자에만 */
+.lead-card { flex-direction: column; align-items: stretch; gap: var(--space-2); padding: var(--space-5); }
+.lead-count { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--fs-body); color: var(--color-muted); }
+.lead-count .num { font-size: var(--fs-lead-number); line-height: 1; font-weight: 800; color: var(--color-ink); }
+.lead-title { font-size: var(--fs-card-title); font-weight: 700; line-height: var(--lh-tight); }
+
+/* 색 타일: 두 열. 배경은 분야 색을 흰색에 섞은 옅은 색(아이콘 타일과 같은 방식), 글자는 대비가 확보되는 기본·보조 글자색 */
+.xtiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-items: start; margin-top: var(--space-3); }
+.xcol { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.xtile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--field-color) 12%, var(--color-surface));
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.xtile[data-size="l"] { min-height: var(--xtile-l); }
+.xtile[data-size="m"] { min-height: var(--xtile-m); }
+.xtile[data-size="s"] { min-height: var(--xtile-s); }
+.xtile h3 {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.xtile .xmeta { font-size: var(--fs-meta); color: var(--color-muted); }
+
+/* 분야별로 보기: 분야 색 점 + 이름 + 이슈 수, 내 분야가 아니면 "+ 추가" */
+.by-field { margin-top: var(--space-6); }
+.by-field h2 { font-size: var(--fs-card-title); margin-bottom: var(--space-3); }
+.field-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-row);
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+.field-link { flex: 1; min-width: 0; min-height: var(--tap-min); display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.field-row .dot { flex: none; width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--field-color); }
+.field-row .fname { flex: 1; font-weight: 700; }
+.field-row .fcount { font-size: var(--fs-meta); color: var(--color-muted); }
+.add-field {
+  flex: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}

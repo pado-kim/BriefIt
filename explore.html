@@ -39,19 +39,6 @@
     /* 분야 목록 화면에서는 ‹와 아이콘이 한 줄, 제목은 그 아래 줄 */
     .sub-title { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-2); }
     .sub-title[hidden] { display: none; }
-
-    /* ───── 분야 카드: 피드 카드와 같은 흰 카드. 타일은 왼쪽(분야를 먼저 알아보게) ───── */
-    .field-card .name { font-size: var(--fs-card-title); font-weight: 700; display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
-    .field-card .count { margin-top: var(--space-1); font-size: var(--fs-meta); color: var(--color-muted); }
-    /* "내 분야" 표시: 색 강조 없이 테두리만 (분야 색은 타일에만 쓴다) */
-    .mine {
-      font-size: var(--fs-meta);
-      font-weight: 400;
-      color: var(--color-muted);
-      padding: 0 var(--space-2);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius-pill);
-    }
   </style>
 </head>
 <body>
@@ -70,41 +57,135 @@
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
 
   <script>
-    const { load, readProfile, labelMaps, byLatest, el, buildList, buildTile, buildEmpty } = BriefItCards;
+    const { load, readProfile, labelMaps, byLatest, el, buildList, buildEmpty } = BriefItCards;
     const EXPLORE = 'explore.html';
 
     // 분야 목록은 같은 파일의 다른 주소(?field=분야 id)로 연다. 주소가 따로 있어야 브라우저 뒤로 가기가 탐색으로 자연스럽게 돌아간다
     const fieldId = new URLSearchParams(location.search).get('field');
 
-    /* ───── 1. 분야 카드 목록 ───── */
-    function buildFieldCard(field, count, isMine) {
-      const a = el('a', 'card field-card');
-      a.href = EXPLORE + '?field=' + encodeURIComponent(field.id);
-      a.dataset.field = field.id;
-      a.dataset.fieldId = field.id;   // 나중에 "어느 분야를 열었는지" 기록할 때 쓸 표시. 지금은 기록하지 않는다
-      const text = el('div', 'text');
-      const name = el('div', 'name', field.label);
-      if (isMine) name.append(el('span', 'mine', '내 분야'));
-      text.append(name, el('div', 'count', '이슈 ' + count + '개'));
-      a.append(buildTile(field.id), text);
+    /* ───── 1. 탐색 첫 화면: 대표 이슈 + 색 타일 + 분야별로 보기 ───── */
+    const TILE_MAX = 8;
+    // 타일 높이는 출처 수로 정한다. 실제 값은 app.css(--xtile-*)에 있고, 여기 숫자는 두 열 높이를 어림하는 데만 쓴다
+    const TILE_SIZE = n => (n >= 5 ? 'l' : n === 4 ? 'm' : 's');
+    const TILE_WEIGHT = { l: 160, m: 128, s: 96 };
+
+    const sourceCount = i => (Array.isArray(i.sources) ? i.sources.length : 0);
+
+    // 대표 이슈: 출처 많은 순 → 최신 → id. 같은 조건이면 늘 같은 이슈가 뽑히게 id까지 비교한다
+    function byLead(a, b) {
+      return sourceCount(b) - sourceCount(a) || byLatest(a, b) || (a.id < b.id ? -1 : 1);
+    }
+
+    // 타일 고르기: 내 관심사 밖 분야는 출처 수에 +1(가산점). 같은 분야가 연달아 3개가 되는 이슈는 뒤로 미룬다
+    function pickTiles(rest, mine) {
+      const score = i => sourceCount(i) + (mine && !mine.has(i.field) ? 1 : 0);
+      const pool = rest.slice().sort((a, b) => score(b) - score(a) || byLatest(a, b) || (a.id < b.id ? -1 : 1));
+      const out = [];
+      while (out.length < TILE_MAX && pool.length) {
+        const n = out.length;
+        const k = pool.findIndex(i => !(n >= 2 && out[n - 1].field === i.field && out[n - 2].field === i.field));
+        if (k < 0) break;                 // 남은 게 전부 같은 분야라면 규칙을 지키려고 멈춘다
+        out.push(pool.splice(k, 1)[0]);
+      }
+      return out;
+    }
+
+    // 분야 이름 · 출처 N곳 (· 새 분야). "새 분야"는 프로필이 있고 내 분야가 아닐 때만
+    function tileMeta(item, labels, mine) {
+      let text = (labels.fieldLabels[item.field] || item.field) + ' · 출처 ' + sourceCount(item) + '곳';
+      if (mine && !mine.has(item.field)) text += ' · 새 분야';
+      return text;
+    }
+
+    function buildLead(item, labels) {
+      const a = el('a', 'card lead-card');
+      a.href = BriefItCards.issueUrl(item.id);
+      a.dataset.field = item.field;
+      a.dataset.issueId = item.id;              // 나중에 기록할 때 쓸 표시. 지금은 기록하지 않는다
+      a.dataset.exploreSection = 'lead';
+      const count = el('div', 'lead-count');
+      count.append(el('span', 'num', String(sourceCount(item))), el('span', '', '곳이 다뤘어요'));
+      a.append(el('div', 'label', labels.fieldLabels[item.field] || item.field), count, el('h2', 'lead-title', item.title));
       return a;
     }
 
-    function renderFields(fields, items, profile) {
-      // 내가 고르지 않은 분야도 모두 보여 준다. 탐색은 "아직 안 고른 분야를 둘러보는" 자리이기 때문
-      const mine = new Set(profile.interests.map(i => i && i.field));
+    function buildXTile(item, labels, mine) {
+      const a = el('a', 'xtile');
+      a.href = BriefItCards.issueUrl(item.id);
+      a.dataset.field = item.field;
+      a.dataset.size = TILE_SIZE(sourceCount(item));
+      a.dataset.issueId = item.id;
+      a.dataset.exploreSection = 'tile';
+      a.append(el('h3', '', item.title), el('div', 'xmeta', tileMeta(item, labels, mine)));
+      return a;
+    }
+
+    // 두 열에 나눠 담기: 지금까지 쌓인 높이가 더 낮은 열에 다음 타일을 넣는다.
+    // CSS 다단(columns)을 쓰면 읽는 순서·키보드 탭 순서가 열 단위로 꼬여서 열 div를 직접 만든다
+    function buildTiles(tiles, labels, mine) {
+      const cols = [el('div', 'xcol'), el('div', 'xcol')];
+      const heights = [0, 0];
+      tiles.forEach(item => {
+        const c = heights[1] < heights[0] ? 1 : 0;
+        cols[c].append(buildXTile(item, labels, mine));
+        heights[c] += TILE_WEIGHT[TILE_SIZE(sourceCount(item))];
+      });
+      const wrap = el('div', 'xtiles');
+      wrap.append(...cols);
+      return wrap;
+    }
+
+    function buildFieldRow(field, count, showAdd) {
+      const row = el('div', 'field-row');
+      row.dataset.field = field.id;
+      row.dataset.fieldId = field.id;
+      const link = el('a', 'field-link');
+      link.href = EXPLORE + '?field=' + encodeURIComponent(field.id);
+      link.append(el('span', 'dot'), el('span', 'fname', field.label), el('span', 'fcount', '이슈 ' + count + '개 ›'));
+      row.append(link);
+      if (showAdd) {
+        const add = el('button', 'add-field', '+ 추가');
+        add.type = 'button';
+        add.setAttribute('aria-label', field.label + ' 관심사에 추가');
+        // 이 분야만 미리 선택된 수정 모드로 간다. 다른 값은 채우지 않는다
+        add.addEventListener('click', () => BriefItProfile.startEditWithField(field.id));
+        row.append(add);
+      }
+      return row;
+    }
+
+    function renderHome(fields, items, profile, labels) {
+      const content = document.getElementById('content');
+      const valid = items.filter(Boolean);
+      if (!valid.length) { content.replaceChildren(buildEmpty('', '아직 보여 줄 이슈가 없어요.')); return; }
+      const mine = profile ? new Set(profile.interests.map(i => i && i.field)) : null;
+
+      const sorted = valid.slice().sort(byLead);
+      const lead = sorted[0];                       // 대표 이슈는 타일 후보에서 뺀다 → 한 이슈는 한 번만 나온다
+      const tiles = pickTiles(sorted.slice(1), mine);
+
+      const nodes = [buildLead(lead, labels)];
+      if (tiles.length) nodes.push(buildTiles(tiles, labels, mine));
+
+      const section = el('section', 'by-field');
+      section.append(el('h2', '', '분야별로 보기'));
       const list = el('div', 'list');
-      fields.forEach(f => list.append(buildFieldCard(f, items.filter(i => i && i.field === f.id).length, mine.has(f.id))));
-      document.getElementById('content').replaceChildren(list);
+      fields.forEach(f => {
+        const count = valid.filter(i => i.field === f.id).length;
+        list.append(buildFieldRow(f, count, !!mine && !mine.has(f.id)));
+      });
+      section.append(list);
+      nodes.push(section);
+      content.replaceChildren(...nodes);
     }
 
     /* ───── 2. 분야 하나의 이슈 목록 ───── */
     function renderFieldIssues(field, items, labels) {
       document.getElementById('title').hidden = true;
       const sub = document.getElementById('sub-title');
-      sub.textContent = field.label;
+      sub.textContent = field.label + ' 이슈 모두 보기';
       sub.hidden = false;
-      document.title = field.label + ' — Brief It';
+      document.title = field.label + ' 이슈 모두 보기 — Brief It';
       const back = document.getElementById('back');
       back.hidden = false;
       // 탐색에서 눌러 들어왔으면 한 단계 뒤로(브라우저 뒤로 가기와 같게), 주소를 직접 열었으면 탐색으로 간다
@@ -130,22 +211,22 @@
     BriefItCards.renderTabbar('explore');
     BriefItCards.renderMyLink();
 
+    // 프로필이 없어도 깨지지 않게 한다(입구 검사가 먼저 온보딩으로 보내지만, 코드는 null을 견디게 둔다)
     const profile = readProfile();
-    if (profile) {
-      Promise.all([load('feed'), load('fields'), load('topics')])
-        .then(([feed, fieldsData, topicsByField]) => {
-          const items = Array.isArray(feed.items) ? feed.items : [];
-          const fields = fieldsData.slice().sort((a, b) => a.order - b.order);
-          if (fieldId === null) { renderFields(fields, items, profile); return; }
-          const field = fields.find(f => f.id === fieldId);
-          if (field) renderFieldIssues(field, items, labelMaps(fieldsData, topicsByField));
-          else renderNotFound();
-        })
-        .catch(() => {
-          // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
-          document.getElementById('content').replaceChildren(el('p', 'empty', '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
-        });
-    }
+    Promise.all([load('feed'), load('fields'), load('topics')])
+      .then(([feed, fieldsData, topicsByField]) => {
+        const items = Array.isArray(feed.items) ? feed.items : [];
+        const fields = fieldsData.slice().sort((a, b) => a.order - b.order);
+        const labels = labelMaps(fieldsData, topicsByField);
+        if (fieldId === null) { renderHome(fields, items, profile, labels); return; }
+        const field = fields.find(f => f.id === fieldId);
+        if (field) renderFieldIssues(field, items, labels);
+        else renderNotFound();
+      })
+      .catch(() => {
+        // file://로 직접 열면 브라우저가 fetch를 막는다. 원인을 화면에서 바로 알 수 있게 안내한다.
+        document.getElementById('content').replaceChildren(el('p', 'empty', '목록을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
+      });
   </script>
 </body>
 </html>

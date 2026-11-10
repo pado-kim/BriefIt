@@ -65,6 +65,20 @@
     location.href = START + '?mode=edit';
   }
 
+  // 탐색의 "+ 추가": 지금 프로필로 임시값을 채운 뒤 분야 id 하나만 더해 1단계에서 미리 선택되게 한다.
+  // 토픽·이해도·이유는 비워 둔다(수정 모드에서 사용자가 직접 고른다). 프로필은 저장할 때까지 바뀌지 않는다
+  function startEditWithField(fieldId) {
+    seedEditDraft();
+    try {
+      var draft = JSON.parse(localStorage.getItem(EDIT_DRAFT_KEY));
+      if (draft && Array.isArray(draft.fields) && draft.fields.indexOf(fieldId) < 0) {
+        draft.fields.push(fieldId);
+        localStorage.setItem(EDIT_DRAFT_KEY, JSON.stringify(draft));
+      }
+    } catch (e) {}
+    location.href = START + '?mode=edit';
+  }
+
   // 취소: 임시값만 지우고 마이페이지로 돌아간다. 프로필은 건드리지 않는다.
   // replace로 가서 뒤로 가기를 눌러도 수정 화면으로 다시 들어오지 않게 한다
   function cancelEdit() {
@@ -120,7 +134,7 @@
 
   window.BriefItProfile = {
     hasProfile: hasProfile, reset: reset, guard: guard,
-    isEdit: isEdit, draftKey: draftKey, pageUrl: pageUrl, startEdit: startEdit, cancelEdit: cancelEdit,
+    isEdit: isEdit, draftKey: draftKey, pageUrl: pageUrl, startEdit: startEdit, startEditWithField: startEditWithField, cancelEdit: cancelEdit,
     PROFILE_KEY: PROFILE_KEY, INTERESTS: INTERESTS
   };
 })();
