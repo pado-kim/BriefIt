@@ -24,7 +24,6 @@ REQUIRED = {
     "id": str,
     "title": str,
     "summary": str,
-    "points": list,
     "sources": list,
     "publishedAt": str,
     "field": str,
@@ -36,6 +35,11 @@ REQUIRED = {
 # 한 이슈가 바탕으로 삼아야 하는 서로 다른 매체의 최소 개수, 핵심 요약 문장 수 범위, 제목 강조 단어 수 상한.
 MIN_SOURCES = 3
 POINTS_MIN, POINTS_MAX = 3, 6
+
+# 핵심 요약은 두 모양 중 하나다. 옛 모양 points(불릿 목록)와 새 모양 brief(소제목 + 짧은 문단).
+# 새 모양 칸 이름은 issue.html의 BRIEF_PARTS와 같아야 화면이 소제목을 붙일 수 있다.
+BRIEF_PARTS = ["what", "why", "impact", "next"]
+BRIEF_NUMBERS_MAX = 4   # 요약 전체 숫자 3~4개 이하 규칙 (docs/summary-rules.md)
 HIGHLIGHTS_MAX = 2
 SOURCE_KEYS = ["name", "title", "url", "publishedAt"]
 
@@ -77,6 +81,50 @@ def is_iso_date(text):
     if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", text):
         return True
     return is_iso_time(text)
+
+
+def count_numbers(text):
+    """요약 속 숫자 개수를 센다. 날짜(10월, 26일, 2026년)와 모델 이름 속 숫자(GPT-6)는 읽는 부담이 적어 빼고,
+    '3.75~4%' 같은 범위는 숫자 하나로 본다. 완벽한 규칙이 아니라서 결과는 오류가 아니라 경고로만 쓴다."""
+    text = re.sub(r"\d+\s*~\s*\d+\s*(월|일)", "", text)       # 4~7일, 1~10월
+    text = re.sub(r"\d+\s*(년|월|일)", "", text)                # 2026년, 1년 전, 11월, 26일
+    text = re.sub(r"(?<!\d)(19|20)\d{2}(?![\d,.])", "", text)   # '2026 로보월드'처럼 이름에 붙은 연도
+    text = re.sub(r"(\d[\d,.]*)\s*~\s*\d[\d,.]*", r"\1", text)  # 3.75~4 → 하나
+    return len(re.findall(r"(?<![\w.-])\d[\d,.]*", text))
+
+
+def check_brief(item, name, errors, warnings):
+    """소제목 문단 요약(brief): [{part, text}]. part는 what/why/impact/next 중 하나, 순서대로, 겹치지 않게."""
+    brief = item.get("brief")
+    if not isinstance(brief, list) or not brief:
+        errors.append(f"{name}: brief는 비어 있지 않은 목록이어야 해요")
+        return
+    parts = []
+    for number, entry in enumerate(brief, start=1):
+        label = f"{name}의 brief {number}번"
+        if not isinstance(entry, dict):
+            errors.append(f"{label}: {{ part, text }} 모양이 아니에요")
+            continue
+        part = entry.get("part")
+        if part not in BRIEF_PARTS:
+            errors.append(f"{label}: part '{part}'는 {', '.join(BRIEF_PARTS)} 중 하나여야 해요")
+        if not isinstance(entry.get("text"), str) or not entry["text"].strip():
+            errors.append(f"{label}: 'text'가 없거나 비어 있어요")
+        parts.append(part)
+    for dup, count in Counter(parts).items():
+        if count > 1:
+            errors.append(f"{name}: brief에 '{dup}' 칸이 {count}번 들어 있어요")
+    # 화면은 정해진 순서로 그리지만, 데이터도 같은 순서여야 사람이 읽고 고치기 쉽다.
+    known = [p for p in parts if p in BRIEF_PARTS]
+    if known != sorted(known, key=BRIEF_PARTS.index):
+        warnings.append(f"{name}: brief 칸 순서가 {' → '.join(BRIEF_PARTS)}와 달라요")
+    # "무슨 일"과 "왜"는 요약의 뼈대라 빠지면 안 된다. 영향·다음은 필요할 때만 쓴다.
+    for required in ("what", "why"):
+        if required not in parts:
+            errors.append(f"{name}: brief에 '{required}' 칸이 없어요")
+    total = sum(count_numbers(e["text"]) for e in brief if isinstance(e, dict) and isinstance(e.get("text"), str))
+    if total > BRIEF_NUMBERS_MAX:
+        warnings.append(f"{name}: brief 속 숫자가 {total}개예요 (권장 {BRIEF_NUMBERS_MAX}개 이하, 날짜 제외)")
 
 
 def check_points(item, name, errors):
@@ -321,6 +369,13 @@ def main():
         if isinstance(item.get("publishedAt"), str) and not is_iso_time(item["publishedAt"]):
             errors.append(f"{name}: publishedAt '{item['publishedAt']}'는 올바른 날짜·시간이 아니에요 (예: 2026-10-28T08:30:00Z)")
 
+        # 핵심 요약은 brief(새 모양)나 points(옛 모양) 중 하나는 꼭 있어야 한다. 둘 다 있으면 서로 어긋날 수 있어 막는다.
+        if "brief" in item and "points" in item:
+            errors.append(f"{name}: brief와 points가 둘 다 있어요 (하나만 남겨 주세요)")
+        elif "brief" in item:
+            check_brief(item, name, errors, warnings)
+        elif not isinstance(item.get("points"), list):
+            errors.append(f"{name}: 핵심 요약이 없어요 (brief 또는 points가 필요해요)")
         check_points(item, name, errors)
         check_highlights(item, name, errors)
         check_sources(item, name, errors)

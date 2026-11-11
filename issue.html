@@ -139,6 +139,9 @@
     .panel[hidden] { display: none; }
     .panel ul { padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
     .panel p + p { margin-top: var(--space-4); }
+    /* 소제목 문단 요약: 소제목은 원하는 칸만 골라 읽는 길잡이라 작고 굵게, 칸 사이는 구분선 대신 간격으로 나눈다 */
+    .brief { display: flex; flex-direction: column; gap: var(--space-5); }
+    .brief h3 { font-size: var(--fs-body); font-weight: 700; line-height: var(--lh-body); margin-bottom: var(--space-1); }
     .notice { margin-top: var(--space-5); font-size: var(--fs-meta); color: var(--color-muted); }
     .notice p + p { margin-top: var(--space-1); }
 
@@ -561,6 +564,39 @@
     /* ───── 5-1. 탭 ───── */
     const TAB_LABELS = { points: '핵심 요약', easy: '쉽게 풀어서', context: '맥락' };
 
+    // 소제목 문단 요약(brief)의 칸 이름. 순서도 이 목록을 따른다(데이터 순서가 섞여도 화면 흐름은 같게).
+    // 첫 칸(what)은 소제목이 없다: 탭 이름이 이미 "핵심 요약"이라 "무슨 일"을 또 붙이면 같은 말이 겹친다.
+    // 나머지 소제목은 같은 말 모양("~한 ○")으로 맞춰, 이슈가 바뀌어도 늘 같은 자리에서 같은 이름을 보게 한다.
+    const BRIEF_PARTS = [
+      { id: 'what', label: '' },
+      { id: 'why', label: '이렇게 된 이유' },
+      { id: 'impact', label: '달라지는 점' },
+      { id: 'next', label: '지켜볼 일' },
+    ];
+
+    // 핵심 요약: brief가 있으면 소제목 + 문단, 없으면(샘플 등 옛 모양) 예전처럼 points 불릿으로 그린다.
+    // 두 모양을 함께 두는 이유: 실제 이슈만 새 구조로 바꾸고, 샘플은 건드리지 않아 화면이 깨지지 않게 하려고.
+    function buildSummary(item) {
+      const brief = Array.isArray(item.brief) ? item.brief : [];
+      if (brief.length) {
+        const box = el('div', 'brief');
+        BRIEF_PARTS.forEach(part => {
+          const entry = brief.find(b => b && b.part === part.id && typeof b.text === 'string' && b.text.trim());
+          if (!entry) return;   // 필요한 칸만 쓰는 규칙이라 없는 칸은 소제목도 숨긴다
+          const section = el('section');
+          // 나중에 "어느 칸을 읽었는지" 기록할 때 쓸 표시. 지금은 붙여 두기만 한다.
+          section.dataset.summaryPart = part.id;
+          if (part.label) section.append(el('h3', '', part.label));
+          section.append(el('p', '', entry.text));
+          box.append(section);
+        });
+        return box;
+      }
+      const list = el('ul');
+      (Array.isArray(item.points) ? item.points : []).forEach(p => list.append(el('li', '', p)));
+      return list;
+    }
+
     // onSelect: 탭이 바뀔 때 부르는 함수(맞춤 포인트 블록을 요약 탭에서만 보이게 하려고 쓴다)
     function buildTabs(item, startTab, level, related, onSelect) {
       const TABS = ['points'].concat(SHOW_EASY_TAB ? ['easy'] : [], hasContext(item, related) ? ['context'] : [])
@@ -570,8 +606,7 @@
       const panels = {};
       const buttons = {};
 
-      const points = el('ul');
-      (Array.isArray(item.points) ? item.points : []).forEach(p => points.append(el('li', '', p)));
+      const points = buildSummary(item);
       const easy = el('div');
       // 문단은 빈 줄(\n\n)로 나눈다. 한 문단 안의 줄바꿈은 그냥 공백처럼 보이고, 빈 줄이 없으면 한 문단이다
       String(item.easy || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(p => easy.append(el('p', '', p)));
