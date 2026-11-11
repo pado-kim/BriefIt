@@ -25,7 +25,6 @@ REQUIRED = {
     "title": str,
     "summary": str,
     "points": list,
-    "easy": str,
     "sources": list,
     "publishedAt": str,
     "field": str,
@@ -328,7 +327,11 @@ def main():
         check_context(item, name, all_ids, errors)
         check_for_you(item, name, errors)
 
+        # "쉽게 풀어서" 탭이 숨겨져 있어(SHOW_EASY_TAB = false) 실제 이슈에는 easy를 만들지 않는다.
+        # 그래서 필수가 아니라 "있으면 모양을 검사"하는 항목으로 둔다. 탭을 되살리면 다시 필수로 올린다.
         easy = item.get("easy")
+        if "easy" in item and not isinstance(easy, str):
+            errors.append(f"{name}: 'easy'는 글자여야 해요")
         if isinstance(easy, str) and re.search(r"\n\s*\n", easy):
             paragraphs = [p for p in re.split(r"\n\s*\n", easy) if p.strip()]
             if not EASY_PARAGRAPHS_MIN <= len(paragraphs) <= EASY_PARAGRAPHS_MAX:
