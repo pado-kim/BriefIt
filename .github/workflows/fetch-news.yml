@@ -1,0 +1,68 @@
+# 뉴스 자동 수집 + GitHub Pages 배포
+# 수집 → (바뀌었으면) 커밋 → 사이트 배포를 한 작업 안에서 차례로 한다.
+# 따로 나누면 "Actions가 올린 커밋으로는 다른 작업이 시작되지 않는" GitHub 규칙 때문에 배포가 빠질 수 있어서다.
+name: 뉴스 수집·배포
+
+on:
+  schedule:
+    # cron은 UTC(영국 기준 시각)로 적는다. 한국 시간 = UTC + 9시간
+    - cron: "0 22 * * *"   # 한국 07:00 (전날 UTC 22:00)
+    - cron: "0 9 * * *"    # 한국 18:00
+  workflow_dispatch:        # Actions 탭의 "Run workflow" 수동 실행 버튼
+  push:
+    branches: [main]        # 화면 코드를 고쳐 올렸을 때도 사이트를 다시 배포한다(이때는 수집하지 않는다)
+
+permissions:
+  contents: write   # articles.json 커밋·푸시
+  pages: write      # Pages 배포
+  id-token: write   # Pages 배포가 "이 저장소의 작업이 맞다"를 확인하는 데 쓴다
+
+# 수집이 겹쳐 돌면 같은 파일을 두 번 커밋하다 충돌할 수 있어 한 번에 하나만 돌린다
+concurrency:
+  group: fetch-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 뉴스 수집
+        id: fetch
+        if: github.event_name != 'push'
+        # 모든 소스가 실패해도 기존 사이트는 배포되게 일단 넘어가고, 맨 끝에서 실패로 표시한다
+        continue-on-error: true
+        run: python3 scripts/fetch_news.py
+
+      - name: 바뀌었을 때만 커밋
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- data/articles.json && [ -z "$(git status --porcelain -- data/articles.json)" ]; then
+            echo "articles.json 변화 없음 → 커밋하지 않음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          git commit -m "자동 수집: 기사 목록 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
+          # 그사이 다른 커밋이 올라왔으면 그 위에 얹어서 올린다
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Pages 배포
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: 수집 실패 표시
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::뉴스 수집이 실패했습니다(위 '뉴스 수집' 단계 로그 확인). 사이트는 예전 기사로 배포됐습니다."
+          exit 1

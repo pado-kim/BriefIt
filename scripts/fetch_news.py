@@ -1,0 +1,254 @@
+"""RSS에서 기사 목록(제목·링크·짧은 설명)을 모아 data/articles.json에 저장한다.
+
+실행: python scripts/fetch_news.py   (저장소 맨 위 폴더에서)
+
+- 파이썬 기본 기능만 쓴다. GitHub Actions에서 따로 설치할 것이 없어 실패할 곳이 줄어든다.
+- 원문 본문은 저장하지 않는다. RSS 설명도 앞부분만 남긴다(일부 매체는 설명란에 본문을 통째로 넣기 때문).
+- 소스 하나가 실패해도 나머지는 계속 모은다. 모든 소스가 실패하면 기존 파일을 지키고 오류로 끝낸다.
+"""
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_PATH = ROOT / "data" / "sources.json"
+ARTICLES_PATH = ROOT / "data" / "articles.json"
+
+KST = timezone(timedelta(hours=9))
+KEEP_DAYS = 7          # 최근 7일 기사만 남긴다
+MAX_TOTAL = 100        # 전체 최대 개수
+# 한 소스가 하루 80개씩 올리면 100개를 혼자 다 채운다. 분야·매체가 고르게 보이도록 소스별 상한을 둔다
+MAX_PER_SOURCE = 20
+SUMMARY_LIMIT = 150    # 설명은 이 글자 수까지만. 본문 복제를 막는 선
+TIMEOUT = 20           # 초. 응답 없는 서버 하나 때문에 전체가 멈추지 않게
+# 사람 이름·연락처를 넣지 않은 일반 이름. 일부 서버는 User-Agent가 비어 있으면 거절한다
+USER_AGENT = "Mozilla/5.0 (compatible; BriefIt-RSS/1.0)"
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+MEDIA = "{http://search.yahoo.com/mrss/}"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
+
+# GitHub Actions 화면은 UTF-8이고, Windows 콘솔은 cp949라 일부 글자에서 멈출 수 있어 바꿀 수 없는 글자는 ?로 찍는다
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def warn(msg):
+    # "::warning::"으로 시작하면 GitHub Actions 결과 화면에 노란 경고로 따로 보인다
+    print(f"::warning::{msg}", flush=True)
+
+
+def normalize_link(link):
+    # 같은 기사가 주소 끝 #이나 공백 차이로 두 번 들어오지 않게 다듬는다
+    link = (link or "").strip()
+    return link.split("#", 1)[0]
+
+
+def article_id(link):
+    # 링크가 같으면 언제 모아도 같은 id가 나온다 → 중복 판단과 화면 키로 쓴다
+    return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
+
+
+def clean_text(raw):
+    # HTML 태그를 지우고 &amp; 같은 표기를 글자로 되돌린 뒤 공백을 한 칸으로
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def short_summary(raw):
+    text = clean_text(raw)
+    if len(text) <= SUMMARY_LIMIT:
+        return text
+    return text[:SUMMARY_LIMIT].rstrip() + "…"
+
+
+def first_img(raw):
+    m = re.search(r"<img[^>]+src=[\"']([^\"']+)", raw or "")
+    return m.group(1) if m else None
+
+
+def parse_date(text):
+    """RSS(Sun, 22 Nov 2026 19:00:18 +0900)와 Atom(2026-11-17T18:45:00Z) 두 모양을 모두 읽는다."""
+    if not text:
+        return None
+    text = text.strip()
+    try:
+        d = parsedate_to_datetime(text)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)   # 시간대가 없으면 UTC로 본다
+    return d.astimezone(KST)
+
+
+def child_text(node, *tags):
+    for tag in tags:
+        found = node.find(tag)
+        if found is not None and (found.text or "").strip():
+            return found.text
+    return ""
+
+
+def image_of(node, *raw_texts):
+    for tag in (MEDIA + "content", MEDIA + "thumbnail"):
+        m = node.find(tag)
+        if m is not None and m.get("url"):
+            return m.get("url")
+    enc = node.find("enclosure")
+    if enc is not None and (enc.get("type") or "").startswith("image") and enc.get("url"):
+        return enc.get("url")
+    for raw in raw_texts:
+        src = first_img(raw)
+        if src:
+            return src
+    return None
+
+
+def parse_feed(data):
+    """RSS 2.0의 <item>과 Atom의 <entry>를 같은 모양(dict)으로 바꾼다."""
+    root = ET.fromstring(data)
+    entries = []
+    for item in root.iter("item"):
+        desc = child_text(item, "description")
+        body = child_text(item, CONTENT + "encoded")
+        entries.append({
+            "title": clean_text(child_text(item, "title")),
+            "link": child_text(item, "link"),
+            "published": parse_date(child_text(item, "pubDate", "{http://purl.org/dc/elements/1.1/}date")),
+            # content:encoded(본문)는 요약에 쓰지 않는다. 사진 주소를 찾을 때만 본다
+            "summary": short_summary(desc),
+            "imageUrl": image_of(item, desc, body),
+            "categories": [clean_text(c.text).lower() for c in item.findall("category") if c.text],
+        })
+    for entry in root.iter(ATOM + "entry"):
+        link = ""
+        for l in entry.findall(ATOM + "link"):
+            if l.get("rel", "alternate") == "alternate" and l.get("href"):
+                link = l.get("href")
+                break
+        desc = child_text(entry, ATOM + "summary")
+        entries.append({
+            "title": clean_text(child_text(entry, ATOM + "title")),
+            "link": link,
+            "published": parse_date(child_text(entry, ATOM + "published", ATOM + "updated")),
+            "summary": short_summary(desc),
+            "imageUrl": image_of(entry, desc, child_text(entry, ATOM + "content")),
+            "categories": [(c.get("term") or "").lower() for c in entry.findall(ATOM + "category")],
+        })
+    return entries
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        return resp.read()
+
+
+def load_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def main():
+    now = datetime.now(KST)
+    cutoff = now - timedelta(days=KEEP_DAYS)
+    sources = load_json(SOURCES_PATH, {}).get("sources", [])
+    old = load_json(ARTICLES_PATH, {"updatedAt": None, "articles": []})
+
+    # 지난번에 모은 기사도 7일 안이면 남긴다. RSS는 최근 몇십 개만 보여 주므로, 새로 못 받은 기사가 사라지지 않게
+    by_link = {}
+    for a in old.get("articles", []):
+        if a.get("link"):
+            by_link[normalize_link(a["link"])] = a
+
+    ok_count = 0
+    for src in sources:
+        name = src.get("name", src.get("id"))
+        try:
+            entries = parse_feed(fetch(src["rssUrl"]))
+        except Exception as e:  # 네트워크·형식 오류 모두 이 소스만 건너뛴다
+            warn(f"[실패] {name} ({src.get('rssUrl')}): {type(e).__name__}: {e}")
+            continue
+        ok_count += 1
+        # 분야 전용 피드가 없는 매체는 전체 피드에서 분류(category)로 골라 다른 분야 기사가 섞이지 않게 한다
+        wanted = {c.lower() for c in src.get("categories", [])}
+        if wanted:
+            entries = [e for e in entries if wanted & set(e["categories"])]
+        recent = 0
+        for e in entries:
+            link = normalize_link(e["link"])
+            if not link.startswith(("http://", "https://")) or not e["title"]:
+                continue
+            published = e["published"]
+            if published is None:
+                # 날짜 없는 기사는 처음 본 시각으로 둔다(이미 있던 기사면 예전 값을 지킨다)
+                published = now
+            if published < cutoff:
+                continue
+            recent += 1
+            if link in by_link:
+                continue   # 링크가 같으면 같은 기사: 처음 저장한 것을 그대로 둔다
+            by_link[link] = {
+                "id": article_id(link),
+                "title": e["title"],
+                "link": link,
+                "source": name,
+                "sourceId": src["id"],
+                "field": src["field"],
+                "lang": src.get("lang", "ko"),
+                "publishedAt": published.isoformat(timespec="seconds"),
+                "summary": e["summary"],
+                "imageUrl": e["imageUrl"],   # 저장만 한다. 화면에는 쓰지 않는다
+            }
+        log(f"[성공] {name}: 받은 기사 {len(entries)}개 중 최근 {KEEP_DAYS}일 {recent}개")
+
+    if sources and ok_count == 0:
+        warn("모든 소스가 실패해 articles.json을 바꾸지 않습니다.")
+        sys.exit(1)
+
+    # 7일 지난 기사 빼기 → 소스별 최신 20개 → 전체 최신 100개
+    def when(a):
+        return datetime.fromisoformat(a["publishedAt"])
+
+    fresh = sorted((a for a in by_link.values() if when(a) >= cutoff), key=when, reverse=True)
+    per_source = {}
+    kept = []
+    for a in fresh:
+        n = per_source.get(a["sourceId"], 0)
+        if n < MAX_PER_SOURCE:
+            per_source[a["sourceId"]] = n + 1
+            kept.append(a)
+    kept = kept[:MAX_TOTAL]
+
+    # 기사 목록이 그대로면 갱신 시각도 그대로 둔다. 그래야 파일이 안 바뀌고 Actions가 빈 커밋을 만들지 않는다
+    if kept == old.get("articles") and old.get("updatedAt"):
+        log(f"바뀐 기사 없음 (전체 {len(kept)}개)")
+        return
+    out = {
+        "_comment": "scripts/fetch_news.py가 만드는 파일. 손으로 고치지 않는다. 제목·링크·RSS 설명 앞부분만 있고 본문은 없다.",
+        "updatedAt": now.isoformat(timespec="seconds"),
+        "articles": kept,
+    }
+    ARTICLES_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    log("소스별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in per_source.items()))
+    log(f"저장: 전체 {len(kept)}개 → data/{ARTICLES_PATH.name}")
+
+
+if __name__ == "__main__":
+    main()

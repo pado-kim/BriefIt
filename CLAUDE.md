@@ -28,8 +28,9 @@
 ## 폴더 구조
 - 하단 탭 3개: `index.html`(피드) · `follow.html`(팔로우) · `explore.html`(탐색, 분야 목록은 `?field=`). 이슈 상세는 `issue.html?id=`
 - 마이페이지 `my.html`은 탭이 아니라 세 탭 헤더 오른쪽 사람 아이콘으로 들어간다(내 관심사 + 관심사 수정 = `onboarding.html?mode=edit`)
-- `data/feed.json` — 뉴스 데이터 (지금은 예시)
-- `scripts/` — 수집·요약 스크립트 (예정)
+- `data/feed.json` — 이슈 데이터 (손으로 만든 실제 이슈 + 샘플)
+- `data/sources.json` — 자동 수집 RSS 소스 목록, `data/articles.json` — 자동 수집 결과(Actions가 하루 2번 갱신, 손으로 고치지 않음)
+- `scripts/fetch_news.py` — RSS 수집 스크립트, `.github/workflows/fetch-news.yml` — 수집·Pages 배포 자동 실행
 - `js/` — 여러 화면이 같이 쓰는 브라우저용 코드 (`profile.js`: 프로필 확인·입구 검사·수정 모드, `cards.js`: 이슈 카드·하단 탭바·마이 아이콘)
 - `styles/app.css` — 세 탭이 같이 쓰는 카드·탭바·헤더 모양
 - `.env.example` — 필요한 설정 견본
@@ -47,8 +48,11 @@
 기능 로드맵 전체는 사용자의 Claude 프로젝트("AI Learning Crew")의 `BriefIt-기능-로드맵.md`에 있습니다.
 
 ## 배포 전 할 일
-- A3 배포 전에 issue.html의 개발용 ?lv=&why= 코드(applyDevOverrides 함수와 호출 한 줄)를 지운다.
+- (B1에서 완료) issue.html의 개발용 ?lv=&why= 코드는 지웠다. 이해도별 화면은 마이페이지에서 관심사를 바꿔 확인한다.
 - "쉽게 풀어서" 탭은 SHOW_EASY_TAB = false로 숨겨 둔 상태다. 되살리려면 스위치를 켠다(데이터 easy는 남아 있음).
+
+## 확인할 것 (체크리스트)
+- [ ] 물가 이슈(finance-20261103-cpi) '태풍 피해 없이' 문장 출처 확인 필요
 
 ## 세션을 마칠 때
 - 오늘 한 일, 쓴 프롬프트, 결과, 배운 점을 3줄로 정리해서 보여 주세요. 사용자가 프로젝트 대화에서 `/playbook`으로 AI 플레이북에 기록합니다.

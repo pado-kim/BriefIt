@@ -42,8 +42,11 @@
 
   /* ───── 데이터 읽기 ───── */
   // fetch는 파일을 읽어 오는 명령이다. 파일을 더블클릭으로 열면 브라우저가 막으므로 로컬 서버로 열어야 한다.
-  function load(name) {
-    return fetch('data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // fresh: 자주 바뀌는 파일(articles.json)은 브라우저가 예전 사본을 쓰지 않고 서버에 "바뀌었나?"를 먼저 묻게 한다.
+  // GitHub Pages는 파일을 10분쯤 기억해 두라고 알려 주기 때문에, 이게 없으면 새 기사가 늦게 보인다
+  function load(name, fresh) {
+    return fetch('data/' + name + '.json', fresh ? { cache: 'no-cache' } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
   function readProfile() {
@@ -165,6 +168,49 @@
     return box;
   }
 
+  /* ───── 새로 들어온 기사(RSS) 카드 ───── */
+  // "3시간 전"처럼 지금과의 차이로 보여 준다. 7일까지만 보관하므로 그보다 오래된 표시는 필요 없다
+  function relativeTime(iso, now) {
+    var diff = Math.max(0, (now || Date.now()) - new Date(iso).getTime());
+    var min = Math.floor(diff / 60000);
+    if (min < 1) return '방금';
+    if (min < 60) return min + '분 전';
+    var hour = Math.floor(min / 60);
+    if (hour < 24) return hour + '시간 전';
+    return Math.floor(hour / 24) + '일 전';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // 마지막 갱신 시각: "11월 23일 07:02" (보는 사람의 기기 시각 기준)
+  function formatDateTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  // 기사 카드: 분야 → 제목 → 출처 · 상대 시간. 우리 요약이 아니라 원문 링크라서 이슈 카드와 달리 아이콘 타일이 없고,
+  // 누르면 원문을 새 탭으로 연다. http(s) 주소만 링크로 만든다(javascript: 같은 주소를 막기 위해)
+  function buildArticleCard(article, labels, now) {
+    var safe = /^https?:\/\//.test(article.link || '');
+    var a = el(safe ? 'a' : 'div', 'card article');
+    if (safe) {
+      a.href = article.link;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    a.dataset.field = article.field;
+    a.dataset.articleId = article.id;   // 나중에 "무엇을 눌렀는지" 기록할 때 쓸 표시. 지금은 기록하지 않는다
+    var text = el('div', 'text');
+    var meta = el('div', 'meta');
+    meta.append(el('span', '', article.source + ' · ' + relativeTime(article.publishedAt, now)));
+    if (article.lang === 'en') meta.append(el('span', 'sample', '영문'));
+    var label = el('div', 'label', labels.fieldLabels[article.field] || article.field);
+    text.append(label, el('h3', '', article.title), meta);
+    a.append(text);
+    return a;
+  }
+
   /* ───── 하단 탭바 + 헤더의 마이페이지 아이콘 ───── */
   // current: 지금 화면의 탭 id. 탭은 화면을 옮기는 것이라 버튼이 아닌 링크로 만든다
   function renderTabbar(current) {
@@ -204,7 +250,7 @@
 
   window.BriefItCards = {
     load: load, readProfile: readProfile, readFollowIds: readFollowIds, labelMaps: labelMaps, byLatest: byLatest,
-    el: el, buildCard: buildCard, buildList: buildList, buildTile: buildTile, buildEmpty: buildEmpty,
+    el: el, buildCard: buildCard, buildArticleCard: buildArticleCard, formatDateTime: formatDateTime, buildList: buildList, buildTile: buildTile, buildEmpty: buildEmpty,
     renderTabbar: renderTabbar, renderMyLink: renderMyLink, myReturnUrl: myReturnUrl, issueUrl: issueUrl
   };
 })();
