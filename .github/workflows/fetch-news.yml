@@ -13,7 +13,7 @@ on:
     branches: [main]        # 화면 코드를 고쳐 올렸을 때도 사이트를 다시 배포한다(이때는 수집하지 않는다)
 
 permissions:
-  contents: write   # articles.json 커밋·푸시
+  contents: write   # articles.json·검수 목록 커밋·푸시
   pages: write      # Pages 배포
   id-token: write   # Pages 배포가 "이 저장소의 작업이 맞다"를 확인하는 데 쓴다
 
@@ -30,24 +30,42 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 우분투 기본 파이썬은 pip 설치를 막아 두어(시스템 보호) 따로 파이썬을 준비한다
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
 
       - name: 뉴스 수집
         id: fetch
         if: github.event_name != 'push'
         # 모든 소스가 실패해도 기존 사이트는 배포되게 일단 넘어가고, 맨 끝에서 실패로 표시한다
         continue-on-error: true
-        run: python3 scripts/fetch_news.py
+        run: python scripts/fetch_news.py
+
+      # AI 요약. 키(GitHub Secrets의 ANTHROPIC_API_KEY)가 없으면 스크립트가 조용히 건너뛴다.
+      # 요약이 실패해도 기사 목록은 배포되도록 이 단계의 실패는 작업 전체를 멈추지 않는다
+      - name: AI 요약
+        id: summarize
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install --quiet anthropic trafilatura
+          python scripts/summarize.py
 
       - name: 바뀌었을 때만 커밋
         if: github.event_name != 'push'
         run: |
-          if git diff --quiet -- data/articles.json && [ -z "$(git status --porcelain -- data/articles.json)" ]; then
-            echo "articles.json 변화 없음 → 커밋하지 않음"
+          # 기사 목록·요약(articles.json)과 검수 목록(docs/review) 중 바뀐 것이 있을 때만 커밋한다
+          if [ -z "$(git status --porcelain -- data/articles.json docs/review)" ]; then
+            echo "변화 없음 → 커밋하지 않음"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json
+          git add data/articles.json docs/review
           git commit -m "자동 수집: 기사 목록 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
           # 그사이 다른 커밋이 올라왔으면 그 위에 얹어서 올린다
           git pull --rebase origin main

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brief It — 검수 목록</title>
+  <!-- 개발용 화면이라 검색에 잡히지 않게 한다 -->
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <style>
+    /* 개발용 검수 화면: scripts/summarize.py가 만든 docs/review의 최신 파일을 읽기 쉽게 보여 준다.
+       체크 칸은 눌러 볼 수만 있고 저장하지 않는다. 결과는 파일(docs/review/날짜.md)을 직접 고쳐 남긴다 */
+    * { box-sizing: border-box; margin: 0; }
+    :root { --tap-min: 44px; }   /* 다른 화면과 같은 최소 터치 크기 */
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+    }
+    .screen { width: 100%; max-width: 480px; min-height: 100dvh; padding: var(--space-3) var(--space-6) calc(var(--space-6) * 2); overflow-x: clip; }
+    a { color: var(--color-accent-strong); overflow-wrap: anywhere; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: var(--tap-min); height: var(--tap-min);
+      margin-left: calc(-1 * var(--space-3));
+      font-size: var(--fs-title); line-height: 1; color: var(--color-ink); text-decoration: none;
+    }
+    h1 { font-size: var(--fs-title); line-height: var(--lh-tight); margin-top: var(--space-2); }
+    .hint { margin-top: var(--space-2); font-size: var(--fs-meta); color: var(--color-muted); }
+    h2 { font-size: var(--fs-card-title); line-height: var(--lh-tight); margin-top: var(--space-6); }
+    /* 요약 하나 = 흰 카드 하나 (출처 카드와 같은 모양) */
+    .item {
+      margin-top: var(--space-3);
+      padding: var(--space-4);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 8%, transparent);
+    }
+    .item h3 { font-size: var(--fs-body); font-weight: 700; line-height: var(--lh-tight); }
+    .item .info { margin-top: var(--space-2); font-size: var(--fs-meta); color: var(--color-muted); overflow-wrap: anywhere; }
+    .item blockquote { margin-top: var(--space-3); font-size: var(--fs-body); line-height: var(--lh-reading); }
+    .item blockquote p + p { margin-top: var(--space-2); }
+    .checks { list-style: none; padding: 0; margin-top: var(--space-3); border-top: 1px solid var(--color-line); }
+    .checks label { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); cursor: pointer; }
+    .checks input { width: 20px; height: 20px; accent-color: var(--color-accent); }
+    .empty { margin-top: var(--space-6); color: var(--color-muted); }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <a class="back" href="my.html" aria-label="마이로 돌아가기">‹</a>
+    <h1 id="title">검수 목록</h1>
+    <p class="hint">개발용 화면이에요. AI 요약을 원문과 대조하고, 결과는 저장소의 docs/review 파일에 체크해 남겨요.</p>
+    <main id="content" aria-live="polite"></main>
+  </div>
+
+  <script>
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    // "**굵게**" 표시만 살려 글자로 넣는다. innerHTML을 쓰지 않아 요약에 < > 가 있어도 글자로 보인다
+    function appendBold(parent, text) {
+      text.split(/(\*\*[^*]+\*\*)/).forEach(part => {
+        if (/^\*\*[^*]+\*\*$/.test(part)) parent.append(el('strong', '', part.slice(2, -2)));
+        else if (part) parent.append(part);
+      });
+    }
+
+    // 원문 주소(http/https)만 링크로 만든다
+    function appendLinked(parent, text) {
+      text.split(/(https?:\/\/\S+)/).forEach(part => {
+        if (/^https?:\/\//.test(part)) {
+          const a = el('a', '', part);
+          a.href = part; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          parent.append(a);
+        } else if (part) appendBold(parent, part);
+      });
+    }
+
+    // summarize.py가 쓰는 모양만 읽는 아주 작은 마크다운 해석기(# 제목, ## 실행, ### 요약, - 정보, > 요약, - [ ] 체크)
+    function render(md) {
+      const box = document.getElementById('content');
+      box.replaceChildren();
+      let item = null, quote = null, checks = null;
+      md.split('\n').forEach(line => {
+        if (line.startsWith('# ')) { document.getElementById('title').textContent = line.slice(2); return; }
+        if (line.startsWith('## ')) { box.append(el('h2', '', line.slice(3))); item = null; return; }
+        if (line.startsWith('### ')) {
+          item = el('section', 'item'); quote = null; checks = null;
+          item.append(el('h3', '', line.slice(4)));
+          box.append(item);
+          return;
+        }
+        if (!item) return;   // 첫 설명 문단은 화면 위 안내 문구로 대신한다
+        if (line.startsWith('- [ ] ') || line.startsWith('- [x] ')) {
+          if (!checks) { checks = el('ul', 'checks'); item.append(checks); }
+          const label = el('label');
+          const box2 = document.createElement('input');
+          box2.type = 'checkbox';
+          box2.checked = line.startsWith('- [x] ');
+          label.append(box2, line.slice(6));
+          const li = el('li'); li.append(label); checks.append(li);
+        } else if (line.startsWith('- ')) {
+          const p = el('p', 'info'); appendLinked(p, line.slice(2)); item.append(p);
+        } else if (line.startsWith('>')) {
+          const text = line.replace(/^>\s?/, '');
+          if (!quote) { quote = el('blockquote'); item.append(quote); }
+          if (text) { const p = el('p'); appendBold(p, text); quote.append(p); }
+        }
+      });
+      if (!box.children.length) box.append(el('p', 'empty', '이 파일에 검수할 요약이 없어요.'));
+    }
+
+    // latest.json에 적힌 가장 최근 파일을 읽는다. 하루 2번 바뀌므로 브라우저의 예전 사본을 쓰지 않는다
+    const getText = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    getText('docs/review/latest.json')
+      .then(text => {
+        const file = JSON.parse(text).file;
+        if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(file)) throw new Error('bad file name');
+        return getText('docs/review/' + file);
+      })
+      .then(render)
+      .catch(() => {
+        document.getElementById('content').replaceChildren(
+          el('p', 'empty', '아직 검수 목록이 없어요. AI 요약이 한 번 이상 실행되면 생겨요.'));
+      });
+  </script>
+</body>
+</html>

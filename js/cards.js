@@ -189,12 +189,29 @@
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
-  // 기사 카드: 분야 → 제목 → 출처 · 상대 시간. 우리 요약이 아니라 원문 링크라서 이슈 카드와 달리 아이콘 타일이 없고,
-  // 누르면 원문을 새 탭으로 연다. http(s) 주소만 링크로 만든다(javascript: 같은 주소를 막기 위해)
+  // AI 요약이 붙은 기사(scripts/summarize.py가 만든 ai 칸)인지. 모양이 망가졌으면 요약 없는 기사로 본다
+  function hasAiSummary(article) {
+    return !!(article.ai && typeof article.ai.title === 'string' && Array.isArray(article.ai.brief) && article.ai.brief.length);
+  }
+
+  // 화면에 쓸 기사 제목. 영문 기사는 AI가 만든 한국어 제목을 쓰고 원제목은 작게 따로 보여 준다.
+  // 국문 기사는 매체가 붙인 원제목을 그대로 쓴다(출처와 같은 제목이어야 원문을 찾기 쉽다)
+  function articleTitle(article) {
+    return article.lang === 'en' && hasAiSummary(article) ? article.ai.title : article.title;
+  }
+
+  function articleUrl(id) { return 'issue.html?article=' + encodeURIComponent(id); }
+
+  // 기사 카드: 분야 → 제목 → 출처 · 상대 시간. 이슈와 달리 아이콘 타일이 없다.
+  // AI 요약이 있으면 이슈 상세와 같은 모양의 요약 화면으로, 없으면 원문을 새 탭으로 연다.
+  // 원문은 http(s) 주소만 링크로 만든다(javascript: 같은 주소를 막기 위해)
   function buildArticleCard(article, labels, now) {
+    var summarized = hasAiSummary(article);
     var safe = /^https?:\/\//.test(article.link || '');
-    var a = el(safe ? 'a' : 'div', 'card article');
-    if (safe) {
+    var a = el(summarized || safe ? 'a' : 'div', 'card article');
+    if (summarized) {
+      a.href = articleUrl(article.id);
+    } else if (safe) {
       a.href = article.link;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
@@ -205,8 +222,12 @@
     var meta = el('div', 'meta');
     meta.append(el('span', '', article.source + ' · ' + relativeTime(article.publishedAt, now)));
     if (article.lang === 'en') meta.append(el('span', 'sample', '영문'));
+    // 누르면 원문이 아니라 요약이 열린다는 것을 미리 알려 준다
+    if (summarized) meta.append(el('span', 'sample', 'AI 요약'));
     var label = el('div', 'label', labels.fieldLabels[article.field] || article.field);
-    text.append(label, el('h3', '', article.title), meta);
+    text.append(label, el('h3', '', articleTitle(article)));
+    if (article.lang === 'en' && summarized) text.append(el('p', 'original', article.title));
+    text.append(meta);
     a.append(text);
     return a;
   }
@@ -250,7 +271,7 @@
 
   window.BriefItCards = {
     load: load, readProfile: readProfile, readFollowIds: readFollowIds, labelMaps: labelMaps, byLatest: byLatest,
-    el: el, buildCard: buildCard, buildArticleCard: buildArticleCard, formatDateTime: formatDateTime, buildList: buildList, buildTile: buildTile, buildEmpty: buildEmpty,
+    el: el, buildCard: buildCard, buildArticleCard: buildArticleCard, hasAiSummary: hasAiSummary, articleTitle: articleTitle, formatDateTime: formatDateTime, buildList: buildList, buildTile: buildTile, buildEmpty: buildEmpty,
     renderTabbar: renderTabbar, renderMyLink: renderMyLink, myReturnUrl: myReturnUrl, issueUrl: issueUrl
   };
 })();

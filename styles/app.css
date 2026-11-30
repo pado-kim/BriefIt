@@ -120,6 +120,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .articles .updated { font-size: var(--fs-meta); color: var(--color-muted); margin: var(--space-1) 0 var(--space-3); }
 /* 기사 카드는 아이콘 타일이 없어 글자만 있다. 제목은 이슈 카드와 같이 최대 2줄 */
 .card.article .meta span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 좁은 폭에서 매체 이름이 먼저 줄어들고 "영문·AI 요약" 표시는 찌그러지지 않게 한다 */
+.card.article .meta .sample { flex: none; }
+/* 영문 기사의 원제목: 한국어 제목 아래 작게 한 줄. 출처와 같은 제목이라 원문을 찾을 때 쓴다 */
+.card .original {
+  font-size: var(--fs-meta);
+  color: var(--color-muted);
+  margin-bottom: var(--space-1);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .more {
   display: block;
   width: 100%;

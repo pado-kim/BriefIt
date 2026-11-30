@@ -98,6 +98,8 @@
       border-color: var(--color-accent);
       color: var(--color-accent-strong);
     }
+    /* 영문 기사 요약 화면의 원제목: 한국어 제목 아래 작게 */
+    .original { margin-top: var(--space-2); font-size: var(--fs-meta); line-height: var(--lh-body); color: var(--color-muted); overflow-wrap: anywhere; }
     /* 제목 속 강조는 굵기만 바꾼다. 색은 주변과 같다 */
     .hl { font-weight: 800; color: inherit; }
     .meta { font-size: var(--fs-meta); color: var(--color-muted); display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
@@ -710,6 +712,51 @@
       document.title = item.title + ' — Brief It';
     }
 
+    /* ───── 6-1. 자동 수집 기사의 AI 요약 화면 (issue.html?article=기사 id) ───── */
+    // 이슈 상세와 같은 모양을 쓰되, 기사 한 편의 요약이라 핵심 요약만 있다(맥락 탭·팔로우·맞춤 포인트 없음).
+    // 따로 화면을 만들지 않은 이유: 요약 글자 크기·소제목 모양을 이슈와 똑같이 유지하려고
+    function renderArticle(article, fieldLabels) {
+      const detail = document.getElementById('detail');
+      detail.dataset.field = article.field;
+      const ai = article.ai;
+      const english = article.lang === 'en';
+
+      const label = el('div', 'label', fieldLabels[article.field] || article.field);
+      const titleRow = el('div', 'title-row');
+      // 영문 기사는 AI가 만든 한국어 제목, 국문 기사는 매체 원제목(출처와 같은 제목이라 원문을 찾기 쉽다)
+      titleRow.append(el('h1', '', english ? ai.title : article.title));
+      const original = english ? el('p', 'original', '원제목: ' + article.title) : null;
+
+      const meta = el('div', 'meta');
+      meta.append(el('span', '', '원문 1곳 · ' + formatDate(article.publishedAt)));
+      if (english) meta.append(el('span', 'sample', '영문'));
+      if (ai.short) meta.append(el('span', 'sample', '짧은 요약'));
+
+      // 탭이 핵심 요약 하나뿐이라 buildTabs가 탭 바 없이 본문만 돌려준다
+      const tabs = buildTabs({ brief: ai.brief }, 'points', undefined, [], null);
+
+      const notice = el('div', 'notice');
+      notice.append(el('p', '', '기사 한 편을 바탕으로 AI가 정리한 요약이에요. AI는 틀릴 수 있으니 정확한 내용은 아래 원문에서 확인하세요.'));
+      if (ai.short) notice.append(el('p', '', '원문 본문을 읽지 못해 기사 소개글만으로 짧게 정리했어요.'));
+
+      const list = el('ul', 'sources');
+      const li = el('li');
+      li.append(buildSource({ name: article.source, title: article.title, url: article.link, publishedAt: article.publishedAt }));
+      list.append(li);
+
+      detail.replaceChildren(...[label, titleRow, original, meta, ...tabs.panels, notice, el('h2', '', '원문'), list].filter(Boolean));
+      document.title = (english ? ai.title : article.title) + ' — Brief It';
+    }
+
+    function renderArticleNotFound() {
+      const box = el('div', 'empty');
+      const back = el('a', 'button', '피드로 돌아가기');
+      back.href = HOME;
+      // 기사는 7일이 지나면 목록에서 빠지므로 예전 주소로 들어오면 여기로 온다
+      box.append(el('strong', '', '기사를 찾을 수 없어요'), el('p', '', '7일이 지나 목록에서 빠졌거나, 아직 요약이 없는 기사예요.'), back);
+      document.getElementById('detail').replaceChildren(box);
+    }
+
     function showError(message) {
       document.getElementById('detail').replaceChildren(el('p', 'empty', message));
     }
@@ -722,7 +769,21 @@
     });
 
     const profile = readProfile();
-    if (profile) {
+    const articleId = new URLSearchParams(location.search).get('article');
+    if (profile && articleId) {
+      // 기사 파일은 하루 2번 바뀌므로 브라우저의 예전 사본을 쓰지 않게 서버에 먼저 묻는다(js/cards.js의 load와 같은 이유)
+      Promise.all([fetch('data/articles.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), load('fields')])
+        .then(([data, fields]) => {
+          const articles = data && Array.isArray(data.articles) ? data.articles : [];
+          const article = articles.find(a => a && a.id === articleId);
+          const ai = article && article.ai;
+          if (!ai || typeof ai.title !== 'string' || !Array.isArray(ai.brief) || !ai.brief.length) { renderArticleNotFound(); return; }
+          const fieldLabels = {};
+          fields.forEach(f => { fieldLabels[f.id] = f.label; });
+          renderArticle(article, fieldLabels);
+        })
+        .catch(() => showError('내용을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
+    } else if (profile) {
       const id = new URLSearchParams(location.search).get('id');
       Promise.all([load('feed'), load('fields'), load('topics'), load('reasons')])
         .then(([feed, fields, topicsByField, reasons]) => {

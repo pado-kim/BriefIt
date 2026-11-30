@@ -139,6 +139,10 @@
 
     /* 구역 소제목. 나중에 "내 활동" 같은 구역이 생겨도 같은 모양으로 쌓는다 */
     h2 { font-size: var(--fs-card-title); line-height: var(--lh-tight); margin-top: var(--space-6); }
+
+    /* 개발용 링크: 나만 쓰는 검수 화면이라 눈에 띄지 않게 맨 아래 작은 보조색 글자로 둔다 */
+    .dev-link { margin-top: calc(var(--space-6) * 2); text-align: center; font-size: var(--fs-meta); }
+    .dev-link a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--color-muted); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -149,6 +153,8 @@
       <h2 id="interests-title">내 관심사</h2>
       <div id="content" aria-live="polite"></div>
     </section>
+    <!-- AI 요약을 원문과 대조하는 개발용 화면(review.html). 사용자 기능이 아니다 -->
+    <p class="dev-link"><a href="review.html">오늘의 검수 목록</a></p>
   </div>
 
   <div class="toast" id="toast" role="status" hidden></div>
