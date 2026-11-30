@@ -65,7 +65,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json docs/review
+          # 키가 없어 요약을 건너뛴 날은 docs/review가 비어 있을 수 있다. 없는 경로를 add하면
+          # "pathspec did not match"(exit 128)로 멈추므로 있는 것만 더한다(.gitkeep으로 폴더도 미리 둠)
+          git add data/articles.json
+          if [ -d docs/review ]; then git add docs/review; fi
           git commit -m "자동 수집: 기사 목록 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
           # 그사이 다른 커밋이 올라왔으면 그 위에 얹어서 올린다
           git pull --rebase origin main
