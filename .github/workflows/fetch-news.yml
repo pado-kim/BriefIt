@@ -29,9 +29,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # v5·v6은 Node.js 24로 동작한다(v4·v5는 Node.js 20 종료 경고가 떠서 올림)
+      - uses: actions/checkout@v5
       # 우분투 기본 파이썬은 pip 설치를 막아 두어(시스템 보호) 따로 파이썬을 준비한다
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: github.event_name != 'push'
         with:
           python-version: "3.12"
