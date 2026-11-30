@@ -66,8 +66,33 @@ def clean_text(raw):
     return re.sub(r"\s+", " ", text).strip()
 
 
+# 기사 맨 앞의 "[세종=뉴시스]홍길동 기자 =" 같은 머리말. 내용이 아니라 지운다.
+# 속보는 설명란에 이 머리말만 있어서, 지우고 나면 빈 설명이 된다(화면·요약에 쓰지 않음)
+DATELINE = re.compile(r"^\s*\[[^\]]{1,30}\]\s*(?:[^=\s]{1,10}(?:\s[^=\s]{1,10}){0,3}\s*기자\s*=\s*)?")
+
+# 제목이 이렇게 시작하는 글은 분야와 상관없이 뺀다.
+# 속보는 곧 같은 내용의 정식 기사가 따로 올라오고, 인사·부고·사진은 요약할 내용이 없다
+SKIP_TITLE_PREFIXES = ("[속보]", "[인사]", "[부고]", "[포토]", "[사진]", "[게시판]", "[표]")
+
+
+def strip_dateline(text):
+    return DATELINE.sub("", text or "", count=1).strip()
+
+
+def fits_source(title, src):
+    """제목만 보고 이 소스의 분야에 맞는 기사인지 고른다(sources.json의 includeKeywords·excludeKeywords).
+    전체 피드만 있는 매체에서 다른 분야 기사가 섞이지 않게 하려는 것. 완벽하지 않아 놓치는 기사는 있다."""
+    if title.startswith(SKIP_TITLE_PREFIXES):
+        return False
+    include = src.get("includeKeywords") or []
+    exclude = src.get("excludeKeywords") or []
+    if include and not any(k in title for k in include):
+        return False
+    return not any(k in title for k in exclude)
+
+
 def short_summary(raw):
-    text = clean_text(raw)
+    text = strip_dateline(clean_text(raw))
     if len(text) <= SUMMARY_LIMIT:
         return text
     return text[:SUMMARY_LIMIT].rstrip() + "…"
@@ -171,11 +196,17 @@ def main():
     sources = load_json(SOURCES_PATH, {}).get("sources", [])
     old = load_json(ARTICLES_PATH, {"updatedAt": None, "articles": []})
 
-    # 지난번에 모은 기사도 7일 안이면 남긴다. RSS는 최근 몇십 개만 보여 주므로, 새로 못 받은 기사가 사라지지 않게
+    # 지난번에 모은 기사도 7일 안이면 남긴다. RSS는 최근 몇십 개만 보여 주므로, 새로 못 받은 기사가 사라지지 않게.
+    # 단, 지금 소스 목록에 없는 소스의 기사와 지금 거르기 규칙에 안 맞는 기사는 뺀다
+    # (소스 주소나 키워드를 바꾸면 예전에 섞여 들어온 기사도 함께 정리되게)
+    src_by_id = {src["id"]: src for src in sources}
     by_link = {}
     for a in old.get("articles", []):
-        if a.get("link"):
-            by_link[normalize_link(a["link"])] = a
+        src = src_by_id.get(a.get("sourceId"))
+        if not a.get("link") or not src or not fits_source(a.get("title", ""), src):
+            continue
+        a["summary"] = strip_dateline(a.get("summary", ""))
+        by_link[normalize_link(a["link"])] = a
 
     ok_count = 0
     for src in sources:
@@ -194,6 +225,8 @@ def main():
         for e in entries:
             link = normalize_link(e["link"])
             if not link.startswith(("http://", "https://")) or not e["title"]:
+                continue
+            if not fits_source(e["title"], src):
                 continue
             published = e["published"]
             if published is None:
