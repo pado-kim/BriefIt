@@ -4,7 +4,9 @@
 
 - 파이썬 기본 기능만 쓴다. GitHub Actions에서 따로 설치할 것이 없어 실패할 곳이 줄어든다.
 - 원문 본문은 저장하지 않는다. RSS 설명도 앞부분만 남긴다(일부 매체는 설명란에 본문을 통째로 넣기 때문).
-- 소스 하나가 실패해도 나머지는 계속 모은다. 모든 소스가 실패하면 기존 파일을 지키고 오류로 끝낸다.
+- 소스 하나가 실패해도 나머지는 계속 모아 저장한다. 다만 끝날 때 오류(종료 코드 1)로 끝내서 Actions에 빨간색으로 보이게 한다.
+- 모든 소스가 실패하면 기존 파일을 지키고 오류로 끝낸다.
+- updatedAt은 "마지막으로 수집에 성공한 시각"이다. 새 기사가 없어도 수집이 돌았으면 바꾼다.
 """
 import hashlib
 import html
@@ -209,12 +211,14 @@ def main():
         by_link[normalize_link(a["link"])] = a
 
     ok_count = 0
+    failed = []   # 실패한 소스 이름. 저장은 하되 마지막에 오류로 끝내려고 모은다
     for src in sources:
         name = src.get("name", src.get("id"))
         try:
             entries = parse_feed(fetch(src["rssUrl"]))
         except Exception as e:  # 네트워크·형식 오류 모두 이 소스만 건너뛴다
             warn(f"[실패] {name} ({src.get('rssUrl')}): {type(e).__name__}: {e}")
+            failed.append(name)
             continue
         ok_count += 1
         # 분야 전용 피드가 없는 매체는 전체 피드에서 분류(category)로 골라 다른 분야 기사가 섞이지 않게 한다
@@ -252,7 +256,7 @@ def main():
         log(f"[성공] {name}: 받은 기사 {len(entries)}개 중 최근 {KEEP_DAYS}일 {recent}개")
 
     if sources and ok_count == 0:
-        warn("모든 소스가 실패해 articles.json을 바꾸지 않습니다.")
+        print("::error::모든 소스가 실패해 articles.json을 바꾸지 않습니다.", flush=True)
         sys.exit(1)
 
     # 7일 지난 기사 빼기 → 소스별 최신 20개 → 분야별로 고르게 전체 100개
@@ -279,10 +283,11 @@ def main():
                 kept.append(q.pop(0))
     kept.sort(key=when, reverse=True)   # 파일 안 순서는 예전처럼 최신순
 
-    # 기사 목록이 그대로면 갱신 시각도 그대로 둔다. 그래야 파일이 안 바뀌고 Actions가 빈 커밋을 만들지 않는다
-    if kept == old.get("articles") and old.get("updatedAt"):
-        log(f"바뀐 기사 없음 (전체 {len(kept)}개)")
-        return
+    # 예전에는 기사 목록이 그대로면 updatedAt도 그대로 두었다(빈 커밋을 막으려고).
+    # 그랬더니 수집이 멀쩡히 돌아도 화면의 "마지막 업데이트"가 며칠 전으로 남아, 수집이 멈춘 것과 구별할 수 없었다.
+    # 그래서 수집에 성공했으면 늘 지금 시각을 적는다. 대신 하루 2번 Actions 커밋이 생긴다
+    if kept == old.get("articles"):
+        log(f"바뀐 기사 없음 (전체 {len(kept)}개) - 갱신 시각만 바꾼다")
     out = {
         "_comment": "scripts/fetch_news.py가 만드는 파일. 손으로 고치지 않는다. 제목·링크·RSS 설명 앞부분만 있고 본문은 없다.",
         "updatedAt": now.isoformat(timespec="seconds"),
@@ -297,6 +302,11 @@ def main():
     log("소스별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in saved_src.items()))
     log("분야별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in saved_field.items()))
     log(f"저장: 전체 {len(kept)}개 → data/{ARTICLES_PATH.name}")
+
+    # 일부 소스 실패: 받은 기사는 이미 저장했다. 그래도 오류로 끝내야 Actions 화면이 빨간색이 되어 알아챌 수 있다
+    if failed:
+        print(f"::error::수집 실패한 소스 {len(failed)}개: {', '.join(failed)}", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

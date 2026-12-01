@@ -21,7 +21,7 @@ AI와 함께 만들며 AI와 일하는 방법을 배우는 학습 프로젝트�
 ```
 RSS 5곳 ──▶ ① 수집 ──▶ ② AI 요약 ──▶ ③ 배포 ──▶ 폰·PC 브라우저
            fetch_news.py  summarize.py   GitHub Pages
-           (하루 2번 자동: 한국 시각 07:00, 18:00 — GitHub Actions)
+           (하루 2번 자동: 한국 시각 07:17, 18:17 — GitHub Actions)
 ```
 
 1. **수집** `scripts/fetch_news.py`: `data/sources.json`에 적은 RSS(뉴스 사이트가 새 글 목록을 공개하는 주소)에서 제목·링크·소개글 앞부분만 모아 `data/articles.json`에 저장해요. 본문은 저장하지 않아요.

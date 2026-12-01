@@ -6,8 +6,10 @@ name: 뉴스 수집·배포
 on:
   schedule:
     # cron은 UTC(영국 기준 시각)로 적는다. 한국 시간 = UTC + 9시간
-    - cron: "0 22 * * *"   # 한국 07:00 (전날 UTC 22:00)
-    - cron: "0 9 * * *"    # 한국 18:00
+    # 정각(0분)은 전 세계 예약 실행이 몰려 GitHub가 늦추거나 아예 건너뛸 수 있다(공식 문서).
+    # 실제로 정각으로 둔 동안 예약 실행이 한 번도 돌지 않아 17분으로 옮겼다
+    - cron: "17 22 * * *"   # 한국 07:17 (전날 UTC 22:17)
+    - cron: "17 9 * * *"    # 한국 18:17
   workflow_dispatch:        # Actions 탭의 "Run workflow" 수동 실행 버튼
   push:
     branches: [main]        # 화면 코드를 고쳐 올렸을 때도 사이트를 다시 배포한다(이때는 수집하지 않는다)
@@ -40,7 +42,8 @@ jobs:
       - name: 뉴스 수집
         id: fetch
         if: github.event_name != 'push'
-        # 모든 소스가 실패해도 기존 사이트는 배포되게 일단 넘어가고, 맨 끝에서 실패로 표시한다
+        # 소스가 하나라도 실패하면 스크립트가 오류로 끝난다(받은 기사는 저장한 뒤).
+        # 그래도 받은 기사 커밋과 사이트 배포는 해야 하므로 일단 넘어가고, 맨 끝 "수집 실패 표시"에서 작업을 빨간색으로 만든다
         continue-on-error: true
         run: python scripts/fetch_news.py
 
@@ -83,8 +86,10 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
 
+      # continue-on-error 단계가 실패하면 그 단계는 주황 느낌표만 뜨고 작업 전체는 초록색으로 끝나 실패가 가려진다.
+      # 그래서 마지막에 따로 실패 단계를 두어 작업 전체를 빨간색으로 만든다(배포는 이미 끝난 뒤라 사이트에는 영향 없음)
       - name: 수집 실패 표시
-        if: steps.fetch.outcome == 'failure'
+        if: always() && steps.fetch.outcome == 'failure'
         run: |
-          echo "::error::뉴스 수집이 실패했습니다(위 '뉴스 수집' 단계 로그 확인). 사이트는 예전 기사로 배포됐습니다."
+          echo "::error::뉴스 수집 중 실패한 소스가 있습니다('뉴스 수집' 단계 로그의 [실패] 줄 확인). 받은 기사까지만 저장·배포했습니다."
           exit 1
