@@ -150,12 +150,18 @@ def check_highlights(item, name, errors):
             errors.append(f"{name}: highlights '{word}'가 제목 안에 없어요")
 
 
-def check_sources(item, name, errors):
+def check_sources(item, name, errors, warnings):
     sources = item.get("sources")
     if not isinstance(sources, list):
         return
     if len(sources) < MIN_SOURCES:
-        errors.append(f"{name}: 출처(sources)가 {len(sources)}개예요 (서로 다른 매체 {MIN_SOURCES}곳 이상이어야 해요)")
+        message = f"{name}: 출처(sources)가 {len(sources)}개예요 (서로 다른 매체 {MIN_SOURCES}곳 이상이어야 해요)"
+        # /brief 명령으로 기사 하나를 바로 이슈로 올릴 때는 출처가 1~2곳일 수 있다.
+        # 이건 일부러 허용한 경우라 막지는 않되, 출처가 적다는 사실은 경고로 계속 보이게 한다.
+        if item.get("madeBy") == "brief" and sources:
+            warnings.append(message)
+        else:
+            errors.append(message)
 
     names, latest = [], None
     for number, source in enumerate(sources, start=1):
@@ -378,7 +384,7 @@ def main():
             errors.append(f"{name}: 핵심 요약이 없어요 (brief 또는 points가 필요해요)")
         check_points(item, name, errors)
         check_highlights(item, name, errors)
-        check_sources(item, name, errors)
+        check_sources(item, name, errors, warnings)
         check_context(item, name, all_ids, errors)
         check_for_you(item, name, errors)
 
