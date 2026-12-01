@@ -255,19 +255,29 @@ def main():
         warn("모든 소스가 실패해 articles.json을 바꾸지 않습니다.")
         sys.exit(1)
 
-    # 7일 지난 기사 빼기 → 소스별 최신 20개 → 전체 최신 100개
+    # 7일 지난 기사 빼기 → 소스별 최신 20개 → 분야별로 고르게 전체 100개
     def when(a):
         return datetime.fromisoformat(a["publishedAt"])
 
     fresh = sorted((a for a in by_link.values() if when(a) >= cutoff), key=when, reverse=True)
     per_source = {}
-    kept = []
+    by_field = {}   # 분야 id -> 그 분야 기사 목록(최신순)
     for a in fresh:
         n = per_source.get(a["sourceId"], 0)
         if n < MAX_PER_SOURCE:
             per_source[a["sourceId"]] = n + 1
-            kept.append(a)
-    kept = kept[:MAX_TOTAL]
+            by_field.setdefault(a["field"], []).append(a)
+
+    # 전체 100개를 "가장 최신 100개"로 자르면 하루에 수십 개씩 올라오는 분야(경제·AI)가 다 차지하고,
+    # 기사가 드문 분야(과학·인문)는 밀려나 화면에서 사라진다.
+    # 그래서 분야마다 최신 기사를 한 개씩 돌아가며 담는다. 기사가 적은 분야가 바닥나면 남은 자리는 다른 분야가 채운다
+    queues = [list(items) for items in by_field.values()]
+    kept = []
+    while len(kept) < MAX_TOTAL and any(queues):
+        for q in queues:
+            if q and len(kept) < MAX_TOTAL:
+                kept.append(q.pop(0))
+    kept.sort(key=when, reverse=True)   # 파일 안 순서는 예전처럼 최신순
 
     # 기사 목록이 그대로면 갱신 시각도 그대로 둔다. 그래야 파일이 안 바뀌고 Actions가 빈 커밋을 만들지 않는다
     if kept == old.get("articles") and old.get("updatedAt"):
@@ -279,7 +289,13 @@ def main():
         "articles": kept,
     }
     ARTICLES_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    log("소스별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in per_source.items()))
+    # 실제로 남은 개수(분야 고르게 담기 뒤)를 소스별·분야별로 찍는다
+    saved_src, saved_field = {}, {}
+    for a in kept:
+        saved_src[a["sourceId"]] = saved_src.get(a["sourceId"], 0) + 1
+        saved_field[a["field"]] = saved_field.get(a["field"], 0) + 1
+    log("소스별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in saved_src.items()))
+    log("분야별 저장 개수: " + ", ".join(f"{k} {v}" for k, v in saved_field.items()))
     log(f"저장: 전체 {len(kept)}개 → data/{ARTICLES_PATH.name}")
 
 

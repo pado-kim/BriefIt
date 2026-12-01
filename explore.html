@@ -20,6 +20,8 @@
   <script src="js/cards.js"></script>
   <style>
     #content { margin-top: var(--space-5); }
+    /* 분야 목록 화면의 첫 구역(새로 들어온 기사)은 제목 바로 아래라 구역 위 여백을 겹쳐 주지 않는다 */
+    #content > .articles:first-child { margin-top: 0; }
 
     /* ‹ 뒤로 가기: 분야 목록 화면에서만 보인다 (issue.html의 뒤로 가기와 같은 모양) */
     .back {
@@ -57,7 +59,8 @@
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
 
   <script>
-    const { load, readProfile, labelMaps, byLatest, el, buildList, buildEmpty } = BriefItCards;
+    const { load, readProfile, labelMaps, byLatest, el, buildList, buildEmpty, buildArticleCard, sourceFields, isFieldReady } = BriefItCards;
+    const ARTICLE_PAGE = 20;   // 분야 목록에서 기사를 20개씩 더 보여 준다(피드와 같은 수)
     const EXPLORE = 'explore.html';
 
     // 분야 목록은 같은 파일의 다른 주소(?field=분야 id)로 연다. 주소가 따로 있어야 브라우저 뒤로 가기가 탐색으로 자연스럽게 돌아간다
@@ -135,13 +138,23 @@
       return wrap;
     }
 
-    function buildFieldRow(field, count, showAdd) {
+    // 개수 글자: 자동 수집 기사가 중심이라 기사 수를 먼저, 깊게 정리한 이슈는 있을 때만 붙인다.
+    // 수집 소스가 없는 분야는 0개 대신 "준비 중"이라고 쓴다(기사가 없는 게 아니라 아직 안 모으는 것이라)
+    function fieldCountText(articleCount, issueCount, ready) {
+      const parts = [];
+      if (!ready && articleCount === 0) parts.push('기사 준비 중');
+      else parts.push('기사 ' + articleCount + '개');
+      if (issueCount) parts.push('이슈 ' + issueCount + '개');
+      return parts.join(' · ') + ' ›';
+    }
+
+    function buildFieldRow(field, countText, showAdd) {
       const row = el('div', 'field-row');
       row.dataset.field = field.id;
       row.dataset.fieldId = field.id;
       const link = el('a', 'field-link');
       link.href = EXPLORE + '?field=' + encodeURIComponent(field.id);
-      link.append(el('span', 'dot'), el('span', 'fname', field.label), el('span', 'fcount', '이슈 ' + count + '개 ›'));
+      link.append(el('span', 'dot'), el('span', 'fname', field.label), el('span', 'fcount', countText));
       row.append(link);
       if (showAdd) {
         const add = el('button', 'add-field', '+ 추가');
@@ -154,38 +167,44 @@
       return row;
     }
 
-    function renderHome(fields, items, profile, labels) {
+    function renderHome(fields, items, articles, ready, profile, labels) {
       const content = document.getElementById('content');
       const valid = items.filter(Boolean);
-      if (!valid.length) { content.replaceChildren(buildEmpty('', '아직 보여 줄 이슈가 없어요.')); return; }
       const mine = profile ? new Set(profile.interests.map(i => i && i.field)) : null;
 
-      const sorted = valid.slice().sort(byLead);
-      const lead = sorted[0];                       // 대표 이슈는 타일 후보에서 뺀다 → 한 이슈는 한 번만 나온다
-      const tiles = pickTiles(sorted.slice(1), mine);
-
-      const nodes = [buildLead(lead, labels)];
-      if (tiles.length) nodes.push(buildTiles(tiles, labels, mine));
+      // 대표 카드·색 타일은 출처를 여럿 읽고 정리한 이슈로만 만든다(기사는 출처 수가 없어 크기를 정할 수 없다).
+      // 이슈가 하나도 없어도 아래 "분야별로 보기"(기사 포함)는 보여 준다
+      const nodes = [];
+      if (valid.length) {
+        const sorted = valid.slice().sort(byLead);
+        const lead = sorted[0];                     // 대표 이슈는 타일 후보에서 뺀다 → 한 이슈는 한 번만 나온다
+        const tiles = pickTiles(sorted.slice(1), mine);
+        nodes.push(buildLead(lead, labels));
+        if (tiles.length) nodes.push(buildTiles(tiles, labels, mine));
+      }
 
       const section = el('section', 'by-field');
       section.append(el('h2', '', '분야별로 보기'));
       const list = el('div', 'list');
       fields.forEach(f => {
-        const count = valid.filter(i => i.field === f.id).length;
-        list.append(buildFieldRow(f, count, !!mine && !mine.has(f.id)));
+        const issueCount = valid.filter(i => i.field === f.id).length;
+        const articleCount = articles.filter(a => a.field === f.id).length;
+        const text = fieldCountText(articleCount, issueCount, isFieldReady(ready, f.id));
+        list.append(buildFieldRow(f, text, !!mine && !mine.has(f.id)));
       });
       section.append(list);
       nodes.push(section);
       content.replaceChildren(...nodes);
     }
 
-    /* ───── 2. 분야 하나의 이슈 목록 ───── */
-    function renderFieldIssues(field, items, labels) {
+    /* ───── 2. 분야 하나의 기사·이슈 목록 ───── */
+    // 피드와 같은 순서: 새로 들어온 기사가 위, 깊게 정리한 이슈가 아래
+    function renderFieldIssues(field, items, articles, ready, labels) {
       document.getElementById('title').hidden = true;
       const sub = document.getElementById('sub-title');
-      sub.textContent = field.label + ' 이슈 모두 보기';
+      sub.textContent = field.label + ' 모두 보기';
       sub.hidden = false;
-      document.title = field.label + ' 이슈 모두 보기 — Brief It';
+      document.title = field.label + ' 모두 보기 — Brief It';
       const back = document.getElementById('back');
       back.hidden = false;
       // 탐색에서 눌러 들어왔으면 한 단계 뒤로(브라우저 뒤로 가기와 같게), 주소를 직접 열었으면 탐색으로 간다
@@ -195,9 +214,43 @@
         if (fromExplore) history.back(); else location.href = EXPLORE;
       });
 
-      const mine = items.filter(i => i && i.field === field.id).sort(byLatest);
-      document.getElementById('content').replaceChildren(
-        mine.length ? buildList(mine, labels) : buildEmpty('', '이 분야에는 아직 이슈가 없어요.'));
+      const issues = items.filter(i => i && i.field === field.id).sort(byLatest);
+      const fieldArticles = articles.filter(a => a.field === field.id).sort(byLatest);
+
+      // 기사 구역 (피드의 "새로 들어온 기사"와 같은 모양, 같은 20개씩 더 보기)
+      const articleSection = el('section', 'articles');
+      articleSection.append(el('h2', '', '새로 들어온 기사'));
+      const articleList = el('div');
+      articleSection.append(articleList);
+      let shown = ARTICLE_PAGE;
+      const now = Date.now();
+      function drawArticles() {
+        if (!fieldArticles.length) {
+          articleList.replaceChildren(buildEmpty('', isFieldReady(ready, field.id)
+            ? '이 분야의 새 기사가 아직 없어요.'
+            : '이 분야 기사 자동 수집은 준비 중이에요.'));
+          return;
+        }
+        const box = el('div', 'list');
+        fieldArticles.slice(0, shown).forEach(a => box.append(buildArticleCard(a, labels, now)));
+        articleList.replaceChildren(box);
+        if (fieldArticles.length > shown) {
+          const more = el('button', 'more', '기사 더 보기 (' + (fieldArticles.length - shown) + '개 남음)');
+          more.type = 'button';
+          more.addEventListener('click', () => { shown += ARTICLE_PAGE; drawArticles(); });
+          articleList.append(more);
+        }
+      }
+      drawArticles();
+
+      // 이슈 구역은 이슈가 있을 때만. 기사만 있는 분야에 빈 이슈 구역을 두면 "없다"는 말만 늘어난다
+      const nodes = [articleSection];
+      if (issues.length) {
+        const issueSection = el('section', 'articles');
+        issueSection.append(el('h2', '', '깊게 정리한 이슈'), buildList(issues, labels));
+        nodes.push(issueSection);
+      }
+      document.getElementById('content').replaceChildren(...nodes);
     }
 
     function renderNotFound() {
@@ -213,14 +266,19 @@
 
     // 프로필이 없어도 깨지지 않게 한다(입구 검사가 먼저 온보딩으로 보내지만, 코드는 null을 견디게 둔다)
     const profile = readProfile();
-    Promise.all([load('feed'), load('fields'), load('topics')])
-      .then(([feed, fieldsData, topicsByField]) => {
+    // 기사·소스 파일은 없거나 망가져도 이슈 탐색은 떠야 하므로 실패를 null로 바꿔 따로 받는다
+    const articlesReady = load('articles', true).catch(() => null);
+    const sourcesReady = load('sources').catch(() => null);
+    Promise.all([load('feed'), load('fields'), load('topics'), articlesReady, sourcesReady])
+      .then(([feed, fieldsData, topicsByField, articlesData, sources]) => {
         const items = Array.isArray(feed.items) ? feed.items : [];
+        const articles = articlesData && Array.isArray(articlesData.articles) ? articlesData.articles.filter(a => a && a.title) : [];
+        const ready = sourceFields(sources);
         const fields = fieldsData.slice().sort((a, b) => a.order - b.order);
         const labels = labelMaps(fieldsData, topicsByField);
-        if (fieldId === null) { renderHome(fields, items, profile, labels); return; }
+        if (fieldId === null) { renderHome(fields, items, articles, ready, profile, labels); return; }
         const field = fields.find(f => f.id === fieldId);
-        if (field) renderFieldIssues(field, items, labels);
+        if (field) renderFieldIssues(field, items, articles, ready, labels);
         else renderNotFound();
       })
       .catch(() => {

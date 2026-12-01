@@ -28,7 +28,7 @@
 ## 폴더 구조
 - 하단 탭 3개: `index.html`(피드) · `follow.html`(팔로우) · `explore.html`(탐색, 분야 목록은 `?field=`). 이슈 상세는 `issue.html?id=`
 - 마이페이지 `my.html`은 탭이 아니라 세 탭 헤더 오른쪽 사람 아이콘으로 들어간다(내 관심사 + 관심사 수정 = `onboarding.html?mode=edit`)
-- `data/feed.json` — 이슈 데이터 (손으로 만든 실제 이슈 + 샘플)
+- `data/feed.json` — 깊게 정리한 실제 이슈(손으로 또는 `/brief` 명령으로 만든 것. 샘플 이슈는 2026-12-01에 지웠다)
 - `data/sources.json` — 자동 수집 RSS 소스 목록, `data/articles.json` — 자동 수집 결과(Actions가 하루 2번 갱신, 손으로 고치지 않음)
 - `scripts/fetch_news.py` — RSS 수집 스크립트, `scripts/summarize.py` — 새 기사 AI 요약(articles.json의 `ai` 칸) + 검수 목록, `.github/workflows/fetch-news.yml` — 수집·요약·Pages 배포 자동 실행
 - 기사 AI 요약 화면은 `issue.html?article=`. 검수 목록은 `docs/review/날짜.md`, 화면은 `review.html`(마이 맨 아래 개발용 링크)

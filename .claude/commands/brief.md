@@ -48,7 +48,7 @@ description: 수집된 기사에서 요약 후보 5개 추천 → 고른 기사�
 요청대로 고친 뒤 **2단계 6번 형식으로 다시 전부 보여 주고** 다시 멈춘다. 고친 문장도 근거 표를 다시 맞춘다.
 
 ## 3단계: "OK"를 받으면
-1. `data/feed.json`의 `items`에서 실제 이슈들 바로 뒤(첫 샘플 `sample-...` 앞)에 넣는다.
+1. `data/feed.json`의 `items` 맨 끝에 넣는다.
    - `id`: `분야-YYYYMMDD-짧은영어키워드` (기존 id와 겹치지 않게)
    - `sources`: 실제로 읽은 기사만. **출처가 1곳이면 그 기사 링크 하나만** 넣는다. 각 항목은 `name`(매체명), `title`(원문 제목), `url`, `publishedAt`(articles.json 값).
    - 이슈의 `publishedAt` = sources 중 가장 최근 시각.

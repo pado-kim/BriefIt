@@ -202,6 +202,15 @@
 
   function articleUrl(id) { return 'issue.html?article=' + encodeURIComponent(id); }
 
+  // 자동 수집 소스(data/sources.json)가 하나라도 있는 분야 id 모음.
+  // 소스가 없는 분야는 "기사가 없다"가 아니라 "수집 준비 중"이라고 보여 줘야 해서 피드·탐색이 같이 쓴다.
+  // sources.json을 못 읽었으면(null) 모든 분야를 준비된 것으로 본다(잘못된 "준비 중" 표시를 막으려고)
+  function sourceFields(sourcesData) {
+    if (!sourcesData || !Array.isArray(sourcesData.sources)) return null;
+    return new Set(sourcesData.sources.map(function (s) { return s && s.field; }).filter(Boolean));
+  }
+  function isFieldReady(ready, fieldId) { return !ready || ready.has(fieldId); }
+
   // 기사 카드: 분야 → 제목 → 출처 · 상대 시간. 이슈와 달리 아이콘 타일이 없다.
   // AI 요약이 있으면 이슈 상세와 같은 모양의 요약 화면으로, 없으면 원문을 새 탭으로 연다.
   // 원문은 http(s) 주소만 링크로 만든다(javascript: 같은 주소를 막기 위해)
@@ -271,6 +280,7 @@
 
   window.BriefItCards = {
     load: load, readProfile: readProfile, readFollowIds: readFollowIds, labelMaps: labelMaps, byLatest: byLatest,
+    sourceFields: sourceFields, isFieldReady: isFieldReady,
     el: el, buildCard: buildCard, buildArticleCard: buildArticleCard, hasAiSummary: hasAiSummary, articleTitle: articleTitle, formatDateTime: formatDateTime, buildList: buildList, buildTile: buildTile, buildEmpty: buildEmpty,
     renderTabbar: renderTabbar, renderMyLink: renderMyLink, myReturnUrl: myReturnUrl, issueUrl: issueUrl
   };
