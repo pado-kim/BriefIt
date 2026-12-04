@@ -1,6 +1,6 @@
 {
   "_comment": "scripts/fetch_news.py가 만드는 파일. 손으로 고치지 않는다. 제목·링크·RSS 설명 앞부분만 있고 본문은 없다.",
-  "updatedAt": "2026-12-04T20:03:59+09:00",
+  "updatedAt": "2026-12-05T03:02:41+09:00",
   "articles": [
     {
       "id": "01fe964689ce",
@@ -61,6 +61,78 @@
       "publishedAt": "2026-12-05T01:20:00+09:00",
       "summary": "아이빔테크놀로지(대표 김필한)는 프랑스 국립보건의학연구소(INSERM) 산하 스트라스부르 생의학연구센터(CRBS)에 생체현미경 'IVM-CMS3'와 장기별 관찰 장비를 공급한다고 4일 밝혔다.계약 규모는 약 5억4900만원으로, 프랑스 현지 유통사인 옵톤레이저 인터내셔…",
       "imageUrl": null
+    },
+    {
+      "id": "f4441440692d",
+      "title": "Your coding agents are burying you in pull requests. Now what?",
+      "link": "https://www.theregister.com/ai-and-ml/2026/12/04/partner-content-your-coding-agents-are-burying-you-in-pull-requests-now-what/5312571",
+      "source": "The Register",
+      "sourceId": "theregister-ai",
+      "field": "robot-ai",
+      "lang": "en",
+      "publishedAt": "2026-12-05T01:00:00+09:00",
+      "summary": "PARTNER CONTENT: Code review and functional testing need to keep pace with AI coding agents if faster code generation is going to translate to faster…",
+      "imageUrl": "https://image.theregister.com/?imageId=5312602&width=800"
+    },
+    {
+      "id": "7df7410224c0",
+      "title": "\"외국인 매도 끝나가는 것 같다\"…코스피 반등에 주목한 전문가",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896123",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T00:00:00+09:00",
+      "summary": "최근 주식시장에서 반등세가 나타난 가운데, 외국인 투자자의 매수세와 국내 기업들의 실적을 고려하면 증시가 바닥을 다지고 있을 가능성이 있다는 분석이 나왔다. 지난 4일 구독자 88만명 유튜브 채널 '표영호 tv'에 출연한 염승환 LS증권 이사는 최근 국내 증시의 반등…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310986_web.jpg?rnd=20261204143402"
+    },
+    {
+      "id": "99a1f30fb437",
+      "title": "\"추세 상승 아직 이르다\"…증시 좌우할 핵심 변수는 유가·금리",
+      "link": "https://www.newsis.com/view/NISX20261204_0003895872",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T00:00:00+09:00",
+      "summary": "국내 증시가 큰 폭의 변동성을 보이는 가운데, 추세적인 상승 여부를 판단할 핵심 변수로 국제 유가와 금리를 주목해야 한다는 분석이 나왔다. 경기 흐름을 예측하기보다 급락과 과열 국면에서 자산 비중을 조절하는 전략이 필요하다는 조언도 이어졌다. 3일 구독자 약 38만명의…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310770_web.jpg?rnd=20261204112649"
+    },
+    {
+      "id": "0f5095a5aa86",
+      "title": "\"5년·10년 뒤 내 자산 어디에 둘 건가\"…환율 예측 대신 '달러 자산' 확보하라",
+      "link": "https://www.newsis.com/view/NISX20261203_0003893708",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T00:00:00+09:00",
+      "summary": "미국 국채금리가 다시 상승하고 주식시장의 변동성이 확대되는 가운데, 채권 비중 확대와 달러 자산 확보, 절세 계좌 활용 장기 투자를 통해 자산을 형성해야 한다는 전문가의 조언이 나왔다. 2일 구독자 52만명 유튜브 채널 '교양이를 부탁해' 영상에 출연한 신환종 한국투자…",
+      "imageUrl": "https://image.newsis.com/2026/12/03/NISI20261203_0002309530_web.jpg?rnd=20261203111235"
+    },
+    {
+      "id": "0ff5b0ec24b8",
+      "title": "\"SK하이닉스 솔리다임, 59조원 美낸드 공장 건설 계획 철회\"",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896830",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T23:15:36+09:00",
+      "summary": "SK하이닉스 미국 손자회사 솔리다임이 미국 뉴욕주 북부에 450억 달러(59조2500여억원)를 투자해 낸드 플래시 메모리 공장을 건설하려던 계획을 철회했다는 외신 보도가 나왔다. 4일(현지 시간) 인베스팅닷컴, CNBC 에 따르면 솔리다임은 전날 공장 부지 개발 권리에…",
+      "imageUrl": "https://image.newsis.com/2026/08/08/NISI20260808_0002207569_web.jpg?rnd=20260808191849"
+    },
+    {
+      "id": "1ff3e53f33fc",
+      "title": "EY 설문조사: 연결된 AI 에이전트 통제 체인을 갖춘 조직에서 비용 절감과 성장 재투자 보고 가능성 높아",
+      "link": "https://zdnet.co.kr/view/?no=20261204231003",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T23:10:03+09:00",
+      "summary": "조사 대상 조직 10곳 중 4곳 이상(41%)이 AI 에이전트에 중대한 비즈니스 의사결정 또는 승인 허용 거의 모든 조직(99%)이 지난 1년간 개입이나 시정 조치가 필요한 AI 에이전트 문제 또는 아차사고를 한 차례 이상 경험 에이전트의 작동을 모니터링하고 오류를 탐…",
+      "imageUrl": "https://mmx.prnasia.com/media/MS683713/EY-Shape-the-future-with-confidence-Logo.jpg?id=OA3113740&amp;p=medium600"
     },
     {
       "id": "f5a6d9fe9aba",
@@ -171,6 +243,18 @@
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002311305_web.jpg?rnd=20261204180105"
     },
     {
+      "id": "2334cead3bd1",
+      "title": "춘천~원주, 청주공항~김천…지방 철도에 54조",
+      "link": "https://www.hankyung.com/article/2026120405401",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T18:00:53+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
       "id": "5f188dbc07cd",
       "title": "코스피·코스닥 하락 마감 [오늘의 한 컷]",
       "link": "https://www.newsis.com/view/NISX20261204_0003896449",
@@ -181,6 +265,30 @@
       "publishedAt": "2026-12-04T18:00:00+09:00",
       "summary": "4일 오후 서울 중구 하나은행 딜링룸에서 딜러들이 업무를 보고 있다. 코스피는 276.72포인트(5.01%) 내린 5241.55에 장을 마쳤다. 코스닥 지수는 44.74포인트(5.92%) 내린 711.39에 거래를 종료했다. 서울 외환시장에서 원·달러 환율은 1.4원…",
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556207_web.jpg?rnd=20261204154835"
+    },
+    {
+      "id": "a55142b55bbc",
+      "title": "강남까지 18분?…'103조' 역대급 프로젝트에 들썩이는 곳",
+      "link": "https://www.hankyung.com/article/2026120405411",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:56:16+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "0cec004773f1",
+      "title": "수도권 지하철 2·6·8호선 연장",
+      "link": "https://www.hankyung.com/article/2026120406341",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:54:17+09:00",
+      "summary": "",
+      "imageUrl": null
     },
     {
       "id": "5919c42b9cc6",
@@ -195,6 +303,18 @@
       "imageUrl": null
     },
     {
+      "id": "bce03facc7e0",
+      "title": "'한경주거문화대상' 주인공들…챔피언스시티·더샵 송도그란테르·힐스테이트 레이크 송도",
+      "link": "https://www.hankyung.com/article/2026120404891",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:23:53+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
       "id": "54b92a61eea1",
       "title": "中 YMTC 3분기 낸드 출하량 50%↑…eSSD 부진에 매출은 제자리",
       "link": "https://www.newsis.com/view/NISX20261204_0003896431",
@@ -205,6 +325,66 @@
       "publishedAt": "2026-12-04T17:22:24+09:00",
       "summary": "중국 최대 낸드플래시 제조업체 양쯔메모리(YMTC)가 전년 동기 대비 낸드 출하량을 50% 늘리며 삼성전자와 SK하이닉스를 추격하고 있다. YMTC는 자국의 거대한 시장을 등에 업고 빠르게 물량을 늘렸지만, 제품군이 상대적으로 부가가치가 낮은 비(非)서버용에 치우쳐 출…",
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002311179_web.jpg?rnd=20261204162620"
+    },
+    {
+      "id": "5d5be467586f",
+      "title": "반포삼호가든5차·오류동 현대연립 재건축 속도",
+      "link": "https://www.hankyung.com/article/2026120404931",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:21:21+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "92ef5c1d1a60",
+      "title": "'디에이치 반포124' 분양가 9768만원",
+      "link": "https://www.hankyung.com/article/2026120404901",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:20:50+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "805fa8d51612",
+      "title": "성수동에 11층 IT 업무시설…게임 등 정보통신 업종 거점",
+      "link": "https://www.hankyung.com/article/2026120404951",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:20:16+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "54a438433955",
+      "title": "\"소득명세서 뽑아오세요\"…강남 아파트 사려다 벌어진 일",
+      "link": "https://www.hankyung.com/article/2026120404961",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:19:58+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "c9715b3575a3",
+      "title": "'호반써밋 에디션 위례' 576실 분양",
+      "link": "https://www.hankyung.com/article/2026120404971",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T17:19:11+09:00",
+      "summary": "",
+      "imageUrl": null
     },
     {
       "id": "3c0ac491f20e",
@@ -229,6 +409,18 @@
       "publishedAt": "2026-12-04T17:02:15+09:00",
       "summary": "메타가 스마트워치 개발 계획을 재개했다. 인공지능(AI) 에이전트 '뮤즈'를 중심으로 하드웨어 전략을 재편하면서 애플 아이폰과 유사한 형태의 기기 개발 가능성도 열어둬 주목된다.맥루머스 등 외신은 3일(현지시간) 앤드류 보스워스 메타 최고기술책임자(CTO)가 블룸버그의…",
       "imageUrl": "https://image.zdnet.co.kr/2026/04/09/1bd85489771c057ab0c355853e82d48c.png"
+    },
+    {
+      "id": "0277c8f6e6c8",
+      "title": "디에이치 반포124 연내 분양한다…3.3㎡당 9768만원",
+      "link": "https://www.hankyung.com/article/202612040389i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T16:52:21+09:00",
+      "summary": "",
+      "imageUrl": null
     },
     {
       "id": "51a456931252",
@@ -387,42 +579,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021555779_web.jpg?rnd=20261204110110"
     },
     {
-      "id": "5aff71e1759b",
-      "title": "원·달러 환율, 1.4원 오른 1322.7원 마감",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896445",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T16:02:11+09:00",
-      "summary": "원·달러 환율이 1320원대 초반에서 장을 마쳤다. 4일 서울 외환시장에 따르면 이날 원·달러 환율은 1.4원 오른 1322.7원으로 거래를 마무리했다. 주요 6개국 통화 대비 달러 가치를 나타내는 달러인덱스는 오후 3시49분 105.12로 전날(105.04)보다 상승…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556200_web.jpg?rnd=20261204154835"
-    },
-    {
-      "id": "40adfb335016",
-      "title": "하나금융, 남궁원 하나생명·양동원 하나저축은행 대표 연임",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896437",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T16:00:59+09:00",
-      "summary": "남궁원 하나생명 대표와 양동원 하나저축은행 대표가 연임 추천됐다. 하나금융지주는 4일 그룹임원후보추천위원회(그룹임추위)를 열고 하나생명·하나저축은행 대표이사 사장 후보로 남궁원 대표와 양동원 대표를 각각 추천했다. 그룹임추위는 고금리·저성장 기조 장기화와 자본건전성 규…",
-      "imageUrl": "https://image.newsis.com/2026/10/02/NISI20261002_0002254053_web.jpg?rnd=20261002095342"
-    },
-    {
-      "id": "eda00089945e",
-      "title": "증시 전망에 인문학 더했다…교보증권, 8일 투자클래스",
-      "link": "https://www.metroseoul.co.kr/article/20261204500064",
-      "source": "메트로신문",
-      "sourceId": "metroseoul",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T15:58:42+09:00",
-      "summary": "교보증권이 내년도 증시 전망과 인문학 강연을 결합한 고객 초청 투자클래스를 마련했다. 교보증권은 오는 8일 프리미어골드 대치센터에서 금융시장에 대한 이해를 높이고 균형 있는 삶에 대한 새로운 관점을 제시하기 위한 '고객 초청 투자클래스'를 개최한다고 4일 밝혔다. 1부…",
-      "imageUrl": null
-    },
-    {
       "id": "9c8edcd550f3",
       "title": "K조선, 11월 수주 전년比 62% 감소…중국은 점유율 80% 돌파",
       "link": "https://www.newsis.com/view/NISX20261204_0003896401",
@@ -543,6 +699,18 @@
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310592_web.jpg?rnd=20261204101146"
     },
     {
+      "id": "f5b006c503b0",
+      "title": "7만원이 75만원 됐다…1년 만에 10배 뛴 종부세 고지서 '발칵'",
+      "link": "https://www.hankyung.com/article/202612049067H",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T10:29:11+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
       "id": "a26e75c04eb6",
       "title": "‘AI 시대, 어떻게 공부할까’…관련 도서들 베스트셀러에",
       "link": "https://www.khan.co.kr/article/202612041023001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
@@ -552,6 +720,42 @@
       "lang": "ko",
       "publishedAt": "2026-12-04T10:23:00+09:00",
       "summary": "무라카미 하루키 ‘가호’는 6주째 정상인공지능(AI) 시대의 교육, 공부에 대해 성찰하는 책들이 베스트셀러 순위권에 올랐다.4일 교보문고 11월 넷째 주 종합 베스트셀러 순위를 보면 정재승 카이스트 교수의 <서늘한 대화>가 4위에 올랐다. 정재승 교수는 8년 만에 낸…",
+      "imageUrl": null
+    },
+    {
+      "id": "3a75114eb492",
+      "title": "반포 삼호가든5차 통합심의 통과…168가구서 316가구로",
+      "link": "https://www.hankyung.com/article/202612049020i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T10:00:13+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "34dc81827ffc",
+      "title": "오류동 현대연립, 층수 제한 완화로 재건축 정상화…25층·529가구로 재건축",
+      "link": "https://www.hankyung.com/article/202612049047i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T10:00:09+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "1da8bea9cc60",
+      "title": "방배동 내방역 역세권 개발 속도…256가구·업무시설 조성",
+      "link": "https://www.hankyung.com/article/202612048999i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T10:00:06+09:00",
+      "summary": "",
       "imageUrl": null
     },
     {
@@ -603,6 +807,18 @@
       "imageUrl": "https://image.newsis.com/2026/11/20/NISI20261120_0021540617_web.jpg?rnd=20261120155930"
     },
     {
+      "id": "18fdb2684628",
+      "title": "지방마다 최소 1개씩 철도망 신설…제5차 국가철도망 정부안 나왔다",
+      "link": "https://www.hankyung.com/article/202612048859i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T09:30:32+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
       "id": "c7179fc5ffcb",
       "title": "Australian university and ad agency create a font AI can’t read",
       "link": "https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475",
@@ -613,6 +829,18 @@
       "publishedAt": "2026-12-04T09:15:44+09:00",
       "summary": "Needs a Chrome extension to replace characters with random codes while preserving readabiilty for meatbags",
       "imageUrl": "https://image.theregister.com/?imageId=5314480&width=800"
+    },
+    {
+      "id": "0fe8a8dcf550",
+      "title": "'남부터미널역 도보 1분 소형 신축'…서초 롯데캐슬 아트팰리스 분양 돌입",
+      "link": "https://www.hankyung.com/article/2026120489056",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-04T09:11:45+09:00",
+      "summary": "",
+      "imageUrl": null
     },
     {
       "id": "42822d5e71ef",
@@ -843,114 +1071,6 @@
       "imageUrl": "https://mmx.prnasia.com/media/MS2046236/20261201221155EST_image_1.jpg?id=OA3110937&amp;p=medium600"
     },
     {
-      "id": "f2e75d0276d1",
-      "title": "[르포] \"GV90 배터리는 자동화, 엠블럼은 수작업\" 로봇·사람 공존하는 현대차 울산EV공장",
-      "link": "https://www.newsis.com/view/NISX20261202_0003893337",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T18:00:33+09:00",
-      "summary": "#. 고전압 배터리와 1·2열 시트 같은 무거운 부품은 로봇팔이 GV90에 달았다. 하지만, 화룡점정 격인 제네시스 엠블럼은 작업자가 직접 위치를 맞춰 붙였다. 현대자동차가 3일 준공식을 연 울산EV공장 의장 라인은 첨단 로봇과 작업자가 호흡을 맞추며 플래그십 SUV를…",
-      "imageUrl": "https://image.newsis.com/2026/12/02/NISI20261202_0002309122_web.jpg?rnd=20261202231516"
-    },
-    {
-      "id": "a611c253deb4",
-      "title": "금천구, 독산동 공군부대 부지와 시흥동 정비사업 기대",
-      "link": "https://www.hankyung.com/article/202612025721i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T18:00:05+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "4cc1b37f15a7",
-      "title": "HPE’s X10000 context graph gives AI agents a place to look",
-      "link": "https://www.theregister.com/ai-and-ml/2026/12/03/partner-content-hpes-x10000-context-graph-gives-ai-agents-a-place-to-look/5312621",
-      "source": "The Register",
-      "sourceId": "theregister-ai",
-      "field": "robot-ai",
-      "lang": "en",
-      "publishedAt": "2026-12-03T18:00:00+09:00",
-      "summary": "PARTNER CONTENT: HPE says its storage-based index helped agents answer more questions on financial filings while using up to 88 per cent fewer tokens…",
-      "imageUrl": "https://image.theregister.com/?imageId=5312623&width=800"
-    },
-    {
-      "id": "17bc1495fecd",
-      "title": "DL이앤씨 \"대표이사 통해서만 업무지시할 것\"",
-      "link": "https://www.hankyung.com/article/2026120382341",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:58:44+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "c713e46cb4e5",
-      "title": "전셋집은 없어서 못 구할 판",
-      "link": "https://www.hankyung.com/article/2026120383281",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:54:33+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "95dd0ee4e6b8",
-      "title": "아파트 아니면 안 된다더니…\"몸테크 기꺼이 할게요\" 대반전",
-      "link": "https://www.hankyung.com/article/2026120383301",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:54:08+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "8f8186bd0c25",
-      "title": "42억 찍었던 은마아파트마저 꺾였다…심상찮은 서울 집값",
-      "link": "https://www.hankyung.com/article/2026120383271",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:53:28+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "815b7fd57966",
-      "title": "집값 95주만에 하락…전셋값 95주째 상승",
-      "link": "https://www.hankyung.com/article/2026120382701",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:40:25+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "acb3eca78f98",
-      "title": "센드버드, ACC 2026서 쇼핑·예약·고객 관리 AI 에이전트 선보인다",
-      "link": "https://zdnet.co.kr/view/?no=20261203172637",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:26:46+09:00",
-      "summary": "센드버드가 인공지능(AI) 에이전트 활용 범위를 고객 상담에서 상품 구매와 고객 유지 등 매출 창출 영역으로 확대한다.센드버드는 'AI & 클라우드 컨퍼런스 2026(ACC 2026)'에 참가해 브랜드 맞춤형 AI 컨시어지 서비스 딜라이트AI(delight.ai)를 선…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/03/ee2713e855060adb99ccd4aeab9f785e.jpg"
-    },
-    {
       "id": "6730f7f938db",
       "title": "\"한개 값으로 두개\"…국립중앙박물관 특별전 통합권 판매",
       "link": "https://www.newsis.com/view/NISX20261203_0003894952",
@@ -961,78 +1081,6 @@
       "publishedAt": "2026-12-03T17:16:40+09:00",
       "summary": "한 해를 마무리하는 12월. 국립중앙박물관에서 두 개의 특별전이 진행된다. 동시에 관람할 수 있는 통합권도 판매한다. 국립중앙박물관은 오는 18일부터 내년 3월 31일까지 서울 용산구 국립중앙박물관 특별전시실 2에서 영국 빅토리아앨버트박물관(V&A)과 함께 특별전 '마…",
       "imageUrl": "https://image.newsis.com/2026/12/03/NISI20261203_0002309276_web.jpg?rnd=20261203092930"
-    },
-    {
-      "id": "8503d592d8f1",
-      "title": "자금조달 부담에…도심복합사업 줄줄이 유찰",
-      "link": "https://www.hankyung.com/article/2026120380791",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:15:48+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "6c07092fc38d",
-      "title": "내년 호텔·데이터센터 유망…수도권 물류센터 공실률 하락",
-      "link": "https://www.hankyung.com/article/2026120380731",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:14:20+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "5982ea19a99a",
-      "title": "'공사비 해결' 방배13·수색8, 연내 착공",
-      "link": "https://www.hankyung.com/article/2026120380751",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:13:45+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "6657b3ad906e",
-      "title": "범어동 재건축…HS화성·IPARK현산이 뛴다",
-      "link": "https://www.hankyung.com/article/2026120380721",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:13:14+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "28912d59d87f",
-      "title": "'용인반도체 라온프라이빗' 564가구",
-      "link": "https://www.hankyung.com/article/2026120380761",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:12:22+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "8bb58275f7e5",
-      "title": "김해·고양 등 8개 지자체, 국토부 '스마트도시' 인증",
-      "link": "https://www.hankyung.com/article/2026120380781",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T17:11:52+09:00",
-      "summary": "",
-      "imageUrl": null
     },
     {
       "id": "9932af75a34c",
@@ -1056,54 +1104,6 @@
       "lang": "ko",
       "publishedAt": "2026-12-03T16:33:00+09:00",
       "summary": "지류 미술품 복원가 김민중. 미래에서 온 종이 협회 제공한지에 대해 설명하는 김민중 복원가(사진 윗줄 가운데). 미래에서 온 종이 협회 제공“루브르가 소장품 복원에 한지를 쓰기 시작한 건 2017년입니다. 당시 복원에 쓰이던 종이의 99%가 일본 화지였는데, 지금은 한…",
-      "imageUrl": null
-    },
-    {
-      "id": "755ad2758708",
-      "title": "주민 동의율 75% 넘겼다…개봉동 모아타운 선정 여부 촉각",
-      "link": "https://www.hankyung.com/article/202612037587i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T16:27:09+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "fde1a1071671",
-      "title": "\"K-실버타운 업계 첫 '소통의 장' 열린다”",
-      "link": "https://www.hankyung.com/article/202612037819i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T16:02:20+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "d7decba7f915",
-      "title": "SM그룹, 서울 정비사업 첫 수주…현저동에 362가구 조성",
-      "link": "https://www.hankyung.com/article/202612037748i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T15:42:22+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "04a226124b35",
-      "title": "대구 범어동 3000억 재건축 수주전 성사되나…HS화성·현대산업개발 관심",
-      "link": "https://www.hankyung.com/article/202612025209i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T15:31:21+09:00",
-      "summary": "",
       "imageUrl": null
     },
     {
