@@ -1,7 +1,211 @@
 {
   "_comment": "scripts/fetch_news.py가 만드는 파일. 손으로 고치지 않는다. 제목·링크·RSS 설명 앞부분만 있고 본문은 없다.",
-  "updatedAt": "2026-12-05T12:39:26+09:00",
+  "updatedAt": "2026-12-06T03:03:43+09:00",
   "articles": [
+    {
+      "id": "b6f929f5be08",
+      "title": "초저금리 시대의 종말…부자들이 자산 70%를 미국채에 넣는 이유",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896097",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "고물가·고금리 시대가 장기화할 것이라는 전망이 나오는 가운데 거액 자산가들이 미국 국채에 자산의 60~70%를 투자하는 사례도 있다는 전문가의 분석이 나왔다. 지난 3일 유튜브 채널 '부읽남TV_내집마련부터건물주까지'에 출연한 신환종 한국투자증권 고문은 현재의 금리·물…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310922_web.jpg?rnd=20261204140146"
+    },
+    {
+      "id": "a297ec9e905e",
+      "title": "中 혁신 원동력 '생존R&D·헝그리 정신' 韓 과학기술계 \"집단지성으로 돌파하자\"",
+      "link": "http://www.hellodd.com/news/articleView.html?idxno=114096",
+      "source": "대덕넷",
+      "sourceId": "hellodd",
+      "field": "science-env",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "중국의 과학기술 발전을 직접 확인한 과학기술인들이 위기감을 공유했다. 출연연 연구자부터 기업인, 대학 관계자, 공직자까지 서로 다른 분야에서 활동하는 이들이었지만 고민은 비슷했다. 중국의 성장 속도에 놀라는 데서 벗어나 상대를 제대로 이해하고 우리 스스로의 경쟁력을 돌…",
+      "imageUrl": null
+    },
+    {
+      "id": "54fd289328e3",
+      "title": "외국인 돌아왔다고 안심 못 한다…코스피 반등 떠받치는 '한시적 자금'",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896021",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "최근 코스피가 상승세를 보이는 가운데 외국인의 순매수를 본격적인 증시 회복 신호로 보기 어렵다는 분석이 나왔다. 증시 반등을 떠받치는 한시적 매수 자금의 영향력이 약해질 것으로 예상되는 12월 말이 향후 주가 흐름을 가를 분수령으로 꼽혔다. 지난 3일 경제 전문가인 박…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310895_web.jpg?rnd=20261204134816"
+    },
+    {
+      "id": "87624fe9276f",
+      "title": "내년 증시, 낙관도 비관도 아닌 '완만한 절충점' 찾는다",
+      "link": "https://www.newsis.com/view/NISX20261203_0003894699",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "외국인 수급 변동성과 인공지능(AI)·반도체 업황 전망을 두고 시장의 시선이 엇갈리는 가운데, 2027년 증시 흐름은 과도한 낙관이나 비관 대신 절충점에서 완만하게 형성될 것이라는 전문가의 분석이 나왔다. 최근 유튜브 채널 '신사임당'에 출연한 이영훈 iM증권 서울금융…",
+      "imageUrl": "https://image.newsis.com/2026/12/03/NISI20261203_0002309939_web.jpg?rnd=20261203153715"
+    },
+    {
+      "id": "60733878af07",
+      "title": "\"코스피 5000선 방어 다행…진정한 시장 분기점은 내년 3~4월\"",
+      "link": "https://www.newsis.com/view/NISX20261202_0003891785",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "최근 반등한 코스피를 두고 투자자들의 관심이 이어지는 가운데, 전문가가 본격적인 증권시장 회복에 대한 확신은 내년 3월 이후에나 커질 수 있다고 전망했다. 최근 유튜브 채널 '채국장의 코스피2만행 머니버스'에 출연한 한지영 키움증권 연구위원은 최근 증시 흐름과 내년 시…",
+      "imageUrl": "https://image.newsis.com/2026/12/02/NISI20261202_0002308747_web.jpg?rnd=20261202153949"
+    },
+    {
+      "id": "af34f822bcb6",
+      "title": "\"삼성전자 주가, 단기 반등 후 내년 봄 다시 하락할 수도\"…김영익 교수",
+      "link": "https://www.newsis.com/view/NISX20261202_0003891745",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-06T00:00:00+09:00",
+      "summary": "실물 지표인 반도체 수출과 삼성전자 주가의 괴리가 커지는 가운데, 주가가 경기 둔화를 선반영하고 있다는 진단이 제기됐다. 단기 반등 여력은 있으나 내년 3~4월 다시 하락세로 돌아설 수 있다는 전망이 나왔다. 김영익 내일희망경제연구소 소장(서강대학교 경제대학원 교수)은…",
+      "imageUrl": "https://image.newsis.com/2026/12/02/NISI20261202_0002308327_web.jpg?rnd=20261202112745"
+    },
+    {
+      "id": "94c22d0d41a4",
+      "title": "\"1300원대 환율은 인위적…지금은 돈 벌 때 아닌 '지킬 때'\"",
+      "link": "https://www.newsis.com/view/NISX20261205_0003897079",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T22:12:00+09:00",
+      "summary": "최근 원·달러 환율이 1300원대까지 하락했지만 인위적인 정책 효과가 반영된 결과인 만큼 다시 상승할 가능성이 있으며, 금리 인상 기조가 이어지는 상황에서는 자산을 지키는 데 집중해야 한다는 분석이 나왔다. 5일 구독자 186만명 유튜브 채널 '부읽남TV' 영상에 출연…",
+      "imageUrl": "https://image.newsis.com/2026/12/05/NISI20261205_0002311582_web.jpg?rnd=20261205161552"
+    },
+    {
+      "id": "1c2c9b899317",
+      "title": "‘집단 성폭행’ 수사받는 작가 미셸 우엘벡…신간 출간도 보류",
+      "link": "https://www.khan.co.kr/article/202612052147001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
+      "source": "경향신문",
+      "sourceId": "khan-culture",
+      "field": "humanities",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T21:47:00+09:00",
+      "summary": "미셸 우엘벡. 게티이미지프랑스 국민 배우 제라르 드파르디외와 함꼐 집단 성폭행 혐의로 수사를 받게 된 소설가 미셸 우엘벡의 신간 출간이 보류됐다. 우엘벡은 프랑스 최고 권위의 문학상인 공쿠르상을 받은 작가다.영국 일간 가디언은 4일(현지시간) 프랑스 출판사 플라마리옹이…",
+      "imageUrl": null
+    },
+    {
+      "id": "856f6b42d160",
+      "title": "\"코스피 상승은 일시적 반등…내년 상반기 증시 다시 조정받을 수도\"",
+      "link": "https://www.newsis.com/view/NISX20261205_0003896970",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T21:31:00+09:00",
+      "summary": "내년 한국과 미국의 경기 둔화가 예상되는 가운데, 최근 증시 반등은 일시적인 현상에 그치고 금리 하락과 원화 강세 흐름이 이어질 것이라는 전망이 나왔다. 5일 김영익 서강대학교 경제대학원 교수는 자신의 유튜브 채널에 내년 경기 흐름과 주가·금리·환율의 방향을 전망하는…",
+      "imageUrl": "https://image.newsis.com/2026/12/05/NISI20261205_0002311509_web.jpg?rnd=20261205112604"
+    },
+    {
+      "id": "7cfc5ee97572",
+      "title": "AI+국방 의료·온톨로지·클러스터·데이터센터 구축 방안 모색",
+      "link": "https://zdnet.co.kr/view/?no=20261205161808",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T16:18:08+09:00",
+      "summary": "민간 AI의 국방 분야 활용 및 실증과 국방 AI 생태계 조성을 위한 'K-DEX 2026 국방 AX 세미나'가 개최된다.국방산업연구원(원장 이종호)과 국방소프트웨어협회, 대한의료데이터협회, 한국산업연합포럼, 글로벌산업경쟁력포럼, 한국우주항공산업협회가 주최, 주관하는…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/09/04/4d95b3eed1b071487c19d73089de77d6.png"
+    },
+    {
+      "id": "a24822a8ee4b",
+      "title": "\"빈 공장은 창업기업에, 중고설비는 금융 지원을\"[위기의 산업단지③]",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896672",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T15:01:00+09:00",
+      "summary": "경영난에 빠진 중소 제조기업은 공장과 기계설비를 팔아 자금을 마련하려 하지만 새 주인을 찾기 어렵다. 반면 새로 창업했거나 생산을 늘리려는 기업에는 공장·설비 마련 비용이 부담이다. 산업단지에 쌓인 매물이 실제 거래로 이어지도록 중고설비 구매에 금융을 지원하고, 빈 공…",
+      "imageUrl": "https://image.newsis.com/2026/03/31/NISI20260331_0021228912_web.jpg?rnd=20260331133500"
+    },
+    {
+      "id": "313aa5d64249",
+      "title": "태안 호우주의보·흑산도 강풍경보…전국에 강한 비바람, 밤엔 호우특보 확대",
+      "link": "https://www.khan.co.kr/article/202612051449001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
+      "source": "경향신문",
+      "sourceId": "khan-science",
+      "field": "science-env",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T14:49:00+09:00",
+      "summary": "전국에 강한 바람이 부는 가운데 비도 강해질 전망이다. 권도현 기자전국에 강한 비와 바람이 이어지는 가운데 서해안과 제주를 중심으로 기상특보가 내려졌다. 충남 태안에는 호우주의보가 발효됐고, 전남 흑산도와 홍도에는 강풍경보가 내려졌다. 기상청은 밤사이 전북과 제주, 전…",
+      "imageUrl": null
+    },
+    {
+      "id": "1cb3c3458151",
+      "title": "트럼프, 한국 거론하며 관세 압박…“美 공장 없으면 최대 300%”",
+      "link": "https://www.metroseoul.co.kr/article/20261205500049",
+      "source": "메트로신문",
+      "sourceId": "metroseoul",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T14:39:03+09:00",
+      "summary": "도널드 트럼프 미국 대통령이 미국에 생산시설을 짓지 않는 외국 기업에 최대 300%의 관세를 부과하겠다고 재차 경고했다. 한국을 비롯한 주요 교역국을 직접 거론하며 미국 내 투자와 고용 확대를 압박하고, 관세를 외교·안보 협상에도 활용하겠다는 입장을 밝혔다. 트럼프 대…",
+      "imageUrl": null
+    },
+    {
+      "id": "2994bcad827d",
+      "title": "\"살고보자\"…경영위기에 공장 설비까지 내다판다[위기의 산업단지②]",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896468",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T14:01:00+09:00",
+      "summary": "\"산업단지 내 공장과 기계설비 매물이 누적된다는 건 제조업의 경영난과 투자 위축이 동시에 진행될 수 있다는 걸 보여주는 경고 신호입니다.\" 5일 노민선 중소벤처기업연구원 연구위원은 국내 제조업의 핵심 생산기지인 '국가산업단지'의 공장 매물 출현 현상을 두고 이같이 진단…",
+      "imageUrl": "https://image.newsis.com/2026/03/31/NISI20260331_0021228909_web.jpg?rnd=20260331133500"
+    },
+    {
+      "id": "76ed007fa8aa",
+      "title": "\"공장 팔아요\" 전국서 쏟아지는 매물…무슨 일이?[위기의 산업단지①]",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896295",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T13:01:00+09:00",
+      "summary": "국내 제조업의 핵심 생산기지인 '국가산업단지'의 공장 매물이 새 주인을 찾지 못하고 있다. 반도체 수출 호황이 경제성장을 이끌고 있지만, 산단에 밀집한 중소 제조업체들은 비용 상승과 내수 부진에 경영난을 겪고 있다. 5일 관련업계에 따르면 네이버부동산에 등록된 반월국가…",
+      "imageUrl": "https://image.newsis.com/2023/09/03/NISI20230903_0001355027_web.jpg?rnd=20230903000343"
+    },
+    {
+      "id": "d9dca25cdf2f",
+      "title": "AI안전포럼 7일 출범...국회서 민관 공동 대응 논의",
+      "link": "https://zdnet.co.kr/view/?no=20261205123144",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T12:31:44+09:00",
+      "summary": "AI안전포럼이 7일 출범한다. 출범식과 함께 세미나를 열고 AI 안전성 평가 검증 역량을 높일 방안과 정부 기업이 AI 위험에 공동으로 대응할 체계를 논의한다.세미나는 7일 오후 1시 30분부터 4시 30분까지 국회도서관 지하 1층 소강당에서 열린다. 송기헌 국회 과학…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/05/3334c15c2dcd76ff71fe5d3aec29750a.png"
+    },
+    {
+      "id": "f1a7dbb99b08",
+      "title": "AI 보이스피싱 탐지 기준 생긴다",
+      "link": "https://zdnet.co.kr/view/?no=20261205122654",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T12:26:54+09:00",
+      "summary": "AI로 만든 음성에 삽입한 워터마크를 잡음이 섞이거나 음질이 떨어진 상태에서도 찾아낼 수 있는지 평가하는 공통 기준이 마련됐다. 통신사의 보이스피싱 탐지 서비스 등에 쓰이는 워터마크 기술의 성능을 같은 조건에서 비교할 수 있게 된다.한국정보통신기술협회(TTA)는 4일…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/05/46a67285a721df6638b4e1eea98e2407.jpg"
+    },
     {
       "id": "9ad8762736d7",
       "title": "비트코인, 한때 6000만원선마저 깨져…양자컴퓨터發 공포 확산",
@@ -159,18 +363,6 @@
       "imageUrl": null
     },
     {
-      "id": "4fc12bf4456a",
-      "title": "주가 누르면 세금 더 낸다…저PBR株 반란 시작될까[갈림길 선 코스피①]",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896034",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-05T08:00:00+09:00",
-      "summary": "이른바 '주가 누르기 방지법'이 국회 문턱을 넘으면서 국내 증시의 대표적인 저평가 종목들이 재평가 국면에 들어설지 주목된다. 기업가치를 의도적으로 낮게 유지해 최대주주의 상속·증여세 부담을 줄이려는 행태에 제동을 거는 법안인 만큼, 지배구조 개선과 주주환원 확대를 압박…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556199_web.jpg?rnd=20261204154835"
-    },
-    {
       "id": "bf8f5fba5283",
       "title": "250만원이냐, 400만원이냐…성패는 세액공제 설계 [전기차 안방 사수③]",
       "link": "https://www.newsis.com/view/NISX20261203_0003893755",
@@ -181,6 +373,18 @@
       "publishedAt": "2026-12-05T08:00:00+09:00",
       "summary": "전기차 국내생산세액공제 도입이 확정됐지만 구체적인 지원 규모를 놓고 정부와 자동차업계의 기대 수준에는 차이가 있다. 완성차 업계는 전기차 한 대당 400만원 수준의 세액공제를 요구하는 반면 정부는 250만원 안팎을 검토하고 있는 것으로 알려졌다. 공제액을 얼마로 정할지…",
       "imageUrl": "https://image.newsis.com/2026/10/20/NISI20261020_0021496596_web.jpg?rnd=20261020125557"
+    },
+    {
+      "id": "4fc12bf4456a",
+      "title": "주가 누르면 세금 더 낸다…저PBR株 반란 시작될까[갈림길 선 코스피①]",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896034",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T08:00:00+09:00",
+      "summary": "이른바 '주가 누르기 방지법'이 국회 문턱을 넘으면서 국내 증시의 대표적인 저평가 종목들이 재평가 국면에 들어설지 주목된다. 기업가치를 의도적으로 낮게 유지해 최대주주의 상속·증여세 부담을 줄이려는 행태에 제동을 거는 법안인 만큼, 지배구조 개선과 주주환원 확대를 압박…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556199_web.jpg?rnd=20261204154835"
     },
     {
       "id": "3eeb5cfee7d9",
@@ -219,18 +423,6 @@
       "imageUrl": null
     },
     {
-      "id": "befc81785a88",
-      "title": "반도체가 벌어온 달러에 원화값 1320원대로…내년 1200원대 전망도",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896548",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-05T07:00:00+09:00",
-      "summary": "반도체 수출업체들이 벌어온 달러에 힘입어 원화 가치가 1320원대까지 반등했다. 5일 서울 외환시장에 따르면 주간 거래 종가 기준 이번주 평균 원·달러 환율은 1324.2원이다. 최근 글로벌 달러 강세 흐름에도 원화는 1320원대에서 움직이는 등 비교적 흔들림이 덜한…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556205_web.jpg?rnd=20261204154835"
-    },
-    {
       "id": "89708fa32dda",
       "title": "48.7% vs 43.5%…기술·가격 경쟁력에 과반 무너진 국산 [전기차 안방 사수①]",
       "link": "https://www.newsis.com/view/NISX20261204_0003896571",
@@ -241,6 +433,18 @@
       "publishedAt": "2026-12-05T07:00:00+09:00",
       "summary": "국내에서 새로 등록되는 자동차 4대 중 1대가 전기차일 정도로 전기차 시장이 빠르게 성장하고 있지만 정작 국산 전기승용차의 점유율은 처음으로 50% 아래로 떨어졌다. 국산 전기승용차의 점유율이 48.7%로 내려앉은 사이 중국에서 생산된 전기승용차는 43.5%까지 올라섰…",
       "imageUrl": "https://image.newsis.com/2022/03/14/NISI20220314_0018592591_web.jpg?rnd=20220314125901"
+    },
+    {
+      "id": "befc81785a88",
+      "title": "반도체가 벌어온 달러에 원화값 1320원대로…내년 1200원대 전망도",
+      "link": "https://www.newsis.com/view/NISX20261204_0003896548",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-05T07:00:00+09:00",
+      "summary": "반도체 수출업체들이 벌어온 달러에 힘입어 원화 가치가 1320원대까지 반등했다. 5일 서울 외환시장에 따르면 주간 거래 종가 기준 이번주 평균 원·달러 환율은 1324.2원이다. 최근 글로벌 달러 강세 흐름에도 원화는 1320원대에서 움직이는 등 비교적 흔들림이 덜한…",
+      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556205_web.jpg?rnd=20261204154835"
     },
     {
       "id": "512d7cc20f37",
@@ -471,66 +675,6 @@
       "imageUrl": "https://image.theregister.com/?imageId=5261295&width=800"
     },
     {
-      "id": "fd191e5d8f8d",
-      "title": "\"600만원 넣으면 6만원 더\"…토스증권, 연금저축 혜택 강화",
-      "link": "https://www.metroseoul.co.kr/article/20261204500086",
-      "source": "메트로신문",
-      "sourceId": "metroseoul",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:17:13+09:00",
-      "summary": "토스증권이 연말정산 시즌을 맞아 연금저축 고객을 대상으로 추가 납입 혜택을 제공한다. 기존 세액공제 혜택에 더해 3년간 매년 순입금액의 1%를 지원금으로 지급해 고객의 장기적인 연금자산 형성을 돕겠다는 취지다. 토스증권은 연금저축계좌 순입금액의 1%를 지원금으로 지급하…",
-      "imageUrl": null
-    },
-    {
-      "id": "25091720c376",
-      "title": "\"AIDC 세액공제, 반도체 수준으로 높여야\"",
-      "link": "https://zdnet.co.kr/view/?no=20261204172653",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:12:50+09:00",
-      "summary": "AI 데이터센터(AIDC) 구축 경쟁이 본격화하는 가운데 한국이 투자를 유치하려면 세액공제율을 반도체 수준으로 높이고, 코로케이션 AIDC에도 지원을 확대해야 한다는 주장이 나왔다. 대규모 AIDC에 전력을 안정적으로 공급할 수 있도록 전력망 접속·운영 기준인 그리드코…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/04/f6bac02e6d3e6688ccfaf024bfdf64ad.jpg"
-    },
-    {
-      "id": "f631a4199190",
-      "title": "기업은행, KDB생명 인수 검토…\"비은행 경쟁력 강화 일환\"",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896697",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:09:41+09:00",
-      "summary": "IBK기업은행은 KDB생명 인수를 검토하고 있다고 4일 밝혔다. 수익성 다각화 추진의 일환으로 여러 방안 중 하나로 검토하고 있다는 설명이다. 기업은행 관계자는 \"비은행 경쟁력 강화를 위해 여러 방안을 다각도로 검토 중\"이라며 \"아직 초기 단계로 구체적으로 확정된 바는…",
-      "imageUrl": "https://image.newsis.com/2023/07/21/NISI20230721_0001321444_web.jpg?rnd=20230721092958"
-    },
-    {
-      "id": "a211deebe44f",
-      "title": "씨티 \"달러 매수 개입에도 원화 강세 지속…환율 1270원 전망\"",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896696",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:04:34+09:00",
-      "summary": "한국씨티은행이 외환당국과 국민연금의 달러 매수 가능성에도 원화 강세 흐름이 이어질 것으로 전망했다. 큰 폭의 경상수지 흑자가 원화 강세를 뒷받침하면서 향후 6~12개월 내 원·달러 환율이 1270원까지 하락할 것이라는 관측이다. 김진욱 씨티 이코노미스트는 4일 보고서에…",
-      "imageUrl": "https://image.newsis.com/2026/12/01/NISI20261201_0021551310_web.jpg?rnd=20261201123053"
-    },
-    {
-      "id": "56bf9683217c",
-      "title": "한국투자증권, 미국주식 시세 서비스 확대…주간거래도 최대 200호가 제공",
-      "link": "https://www.metroseoul.co.kr/article/20261204500082",
-      "source": "메트로신문",
-      "sourceId": "metroseoul",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:03:49+09:00",
-      "summary": "한국투자증권이 미국주식 거래시간 확대에 발맞춰 시세 정보 제공 서비스를 강화한다. 국내 투자자들이 낮 시간대에도 미국 정규장 수준의 호가 정보를 확인하고 거래할 수 있도록 지원한다는 취지다. 한국투자증권은 오는 7일 오전 11시부터 미국주식 호가 제공 서비스인 '나스닥…",
-      "imageUrl": null
-    },
-    {
       "id": "8160b201004c",
       "title": "LG전자, 식물생활가전 '틔운'으로 분재 시장 공략…구독 모델도 검토",
       "link": "https://www.newsis.com/view/NISX20261204_0003896690",
@@ -555,30 +699,6 @@
       "imageUrl": null
     },
     {
-      "id": "5f188dbc07cd",
-      "title": "코스피·코스닥 하락 마감 [오늘의 한 컷]",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896449",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T18:00:00+09:00",
-      "summary": "4일 오후 서울 중구 하나은행 딜링룸에서 딜러들이 업무를 보고 있다. 코스피는 276.72포인트(5.01%) 내린 5241.55에 장을 마쳤다. 코스닥 지수는 44.74포인트(5.92%) 내린 711.39에 거래를 종료했다. 서울 외환시장에서 원·달러 환율은 1.4원…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0021556207_web.jpg?rnd=20261204154835"
-    },
-    {
-      "id": "f830fa4f02bd",
-      "title": "NH투자증권, 인도 초이스증권 지분투자 완료…인도 시장 진출 본격화",
-      "link": "https://www.metroseoul.co.kr/article/20261204500080",
-      "source": "메트로신문",
-      "sourceId": "metroseoul",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T17:59:15+09:00",
-      "summary": "NH투자증권이 인도 현지 증권사에 대한 전략적 지분투자를 마무리하고 인도 시장 진출을 본격화한다. NH투자증권은 4일 서울 여의도 본사에서 인도 상장 금융그룹 초이스그룹의 증권 자회사인 초이스증권에 대한 전략적 지분투자 완료 기념식을 개최했다고 밝혔다. NH투자증권은…",
-      "imageUrl": null
-    },
-    {
       "id": "a55142b55bbc",
       "title": "강남까지 18분?…'103조' 역대급 프로젝트에 들썩이는 곳",
       "link": "https://www.hankyung.com/article/2026120405411",
@@ -600,18 +720,6 @@
       "lang": "ko",
       "publishedAt": "2026-12-04T17:54:17+09:00",
       "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "5919c42b9cc6",
-      "title": "증시 한파에 증권사 3분기 순익 60% 급감…거래대금·운용수익 '뚝'",
-      "link": "https://www.metroseoul.co.kr/article/20261204500074",
-      "source": "메트로신문",
-      "sourceId": "metroseoul",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T17:37:11+09:00",
-      "summary": "올해 상반기 증시 호황에 힘입어 역대 최대 실적을 거뒀던 국내 증권사들의 순이익이 3분기 들어 60% 넘게 급감했다. 국내 증시 하락으로 주식 거래대금이 크게 줄어든 데다 주식·채권 등 자기매매 부문에서도 수익성이 악화한 영향이다. 4일 금융감독원이 발표한 '2026년…",
       "imageUrl": null
     },
     {
@@ -699,30 +807,6 @@
       "imageUrl": null
     },
     {
-      "id": "3c0ac491f20e",
-      "title": "기술의 GAC, 세계를 잇다: 2026 글로벌 인공지능 제조전자 박람회서 세계적 수준의 GAC 스마트 제조 품질 선보여",
-      "link": "https://zdnet.co.kr/view/?no=20261204171002",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T17:10:02+09:00",
-      "summary": "마카오 2026년 12월 4일 /PRNewswire/ -- 12월 3일 마카오 코타이 엑스포(Cotai Expo)에서 2026 글로벌 인공지능 제조전자 박람회(AIE 2026)가 개막했다. GAC 인터내셔널(GAC International)은 '장인정신과 기술이 만나는…",
-      "imageUrl": "https://mmx.prnasia.com/media/MS2047115/20261203031022EST_image_1.jpg?id=OA3112821&amp;p=medium600"
-    },
-    {
-      "id": "21befb764924",
-      "title": "메타, 스마트워치 개발 재개…AI 에이전트 '뮤즈' 탑재",
-      "link": "https://zdnet.co.kr/view/?no=20261204090751",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T17:02:15+09:00",
-      "summary": "메타가 스마트워치 개발 계획을 재개했다. 인공지능(AI) 에이전트 '뮤즈'를 중심으로 하드웨어 전략을 재편하면서 애플 아이폰과 유사한 형태의 기기 개발 가능성도 열어둬 주목된다.맥루머스 등 외신은 3일(현지시간) 앤드류 보스워스 메타 최고기술책임자(CTO)가 블룸버그의…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/04/09/1bd85489771c057ab0c355853e82d48c.png"
-    },
-    {
       "id": "0277c8f6e6c8",
       "title": "디에이치 반포124 연내 분양한다…3.3㎡당 9768만원",
       "link": "https://www.hankyung.com/article/202612040389i",
@@ -733,18 +817,6 @@
       "publishedAt": "2026-12-04T16:52:21+09:00",
       "summary": "",
       "imageUrl": null
-    },
-    {
-      "id": "51a456931252",
-      "title": "저축은행 79개사, 휴면예금 출연에 전체 동참",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896517",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T16:46:13+09:00",
-      "summary": "저축은행중앙회는 4일 서민금융진흥원·금융감독원·저축은행과 휴면예금 출연 공동 협약을 체결했다. 중앙회에 따르면 이날 협약으로 16개 저축은행이 휴면예금 출연에 참여하게 됐다. 서금원은 기존에 협약을 체결한 63개 저축은행을 포함해 79개 전체 저축은행과 휴면예금 출연…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002311182_web.jpg?rnd=20261204162651"
     },
     {
       "id": "1d5023528180",
@@ -855,30 +927,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310451_web.jpg?rnd=20261204092054"
     },
     {
-      "id": "5e80f200ab1c",
-      "title": "삼성SDI, 韓美 ESS 배터리 확장 시동…\"중장기 성장 기반 강화 지속\"",
-      "link": "https://www.newsis.com/view/NISX20261204_0003895883",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T11:32:55+09:00",
-      "summary": "삼성SDI가 한국과 미국에서 에너지저장장치(ESS) 배터리 사업을 본격 확장하고 있다. 글로벌 인공지능(AI) 데이터센터 확장과 맞물린 ESS 배터리 수요가 급증하고 있는 가운데, 삼성SDI가 ESS 배터리 수요 선점을 지속하고 있다는 분석이다. 이에 따라 삼성SDI가…",
-      "imageUrl": "https://image.newsis.com/2026/12/03/NISI20261203_0002309213_web.jpg?rnd=20261203085537"
-    },
-    {
-      "id": "d860451568d5",
-      "title": "133년전 세계 앞에 선 조선·대한제국…고궁박물관 특별전",
-      "link": "https://www.newsis.com/view/NISX20261204_0003895661",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T10:29:33+09:00",
-      "summary": "세계박람회(World Expo)는 월드컵, 올림픽과 함께 '3대 이벤트'로 꼽힌다. 조선은 1893년 미국 시카고박람회에 처음으로 전시품을 출품했다. 세계에 이름을 알리며 근대화와 자주독립을 이루겠다는 열망이 배어 있었다. 국립고궁박물관은 오는 5일부터 내년 2월 21…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310592_web.jpg?rnd=20261204101146"
-    },
-    {
       "id": "f5b006c503b0",
       "title": "7만원이 75만원 됐다…1년 만에 10배 뛴 종부세 고지서 '발칵'",
       "link": "https://www.hankyung.com/article/202612049067H",
@@ -927,18 +975,6 @@
       "imageUrl": null
     },
     {
-      "id": "1da8bea9cc60",
-      "title": "방배동 내방역 역세권 개발 속도…256가구·업무시설 조성",
-      "link": "https://www.hankyung.com/article/202612048999i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T10:00:06+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
       "id": "b53a7b0c5bd2",
       "title": "개관 15주년 양평군립미술관, 국제교류 기획전 '내일의 뉴스'",
       "link": "https://www.newsis.com/view/NISX20261204_0003895606",
@@ -951,18 +987,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310540_web.jpg?rnd=20261204095235"
     },
     {
-      "id": "f3bc142141c8",
-      "title": "겨울 신발 대명사 '어그', 옷장까지 점령…의류·잡화 매출 70%↑",
-      "link": "https://www.newsis.com/view/NISX20261204_0003895501",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T09:50:10+09:00",
-      "summary": "겨울철 대표 브랜드 어그(UGG)의 인기가 옷과 패션 소품으로 확산되고 있다. 신발을 중심으로 확보한 고객층이 아우터와 키링 등으로 구매 영역을 넓히면서 종합 라이프스타일 브랜드로 성장하는 모습이다. 4일 신세계인터내셔날에 따르면 어그의 올해 가을·겨울(FW) 시즌 의…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310517_web.jpg?rnd=20261204094200"
-    },
-    {
       "id": "8f4924f787b7",
       "title": "국가유산청, 내년 예산 1조7131억원 확정…전년비 14.4%↑",
       "link": "https://www.newsis.com/view/NISX20261204_0003895528",
@@ -973,18 +997,6 @@
       "publishedAt": "2026-12-04T09:41:19+09:00",
       "summary": "국가유산청 내년 예산이 지난 9월 공개된 예산안 1조6645억원보다 500억원 가까이 증가했다. 올해 1조4971억원보다는 2160억원 더 늘었다. 국가유산청은 2027년 예산 및 기금운용계획 총지출 규모가 1조 7131억원으로 확정, 국가유산 분야 역대 최대 증가 규…",
       "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310478_web.jpg?rnd=20261204092744"
-    },
-    {
-      "id": "5faf914340c3",
-      "title": "역대급 실적에도 주가 하락…삼전·닉스 경영진, 자사주 매입으로 '책임경영'",
-      "link": "https://www.newsis.com/view/NISX20261204_0003895475",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T09:35:04+09:00",
-      "summary": "삼성전자와 SK하이닉스가 올해 역대급 실적 행진을 이어가는 와중에도 주가가 하락세를 보이자, 주요 경영진들이 자사주 매입에 나섰다. 자사주 매입으로 기업가치 변동에 따른 경제적 이해관계를 주주와 공유하며 책임경영 의지를 피력한 것으로 해석된다. 4일 업계에 따르면 삼성…",
-      "imageUrl": "https://image.newsis.com/2026/11/20/NISI20261120_0021540617_web.jpg?rnd=20261120155930"
     },
     {
       "id": "4c956679f5d6",
@@ -1105,18 +1117,6 @@
       "publishedAt": "2026-12-03T17:16:40+09:00",
       "summary": "한 해를 마무리하는 12월. 국립중앙박물관에서 두 개의 특별전이 진행된다. 동시에 관람할 수 있는 통합권도 판매한다. 국립중앙박물관은 오는 18일부터 내년 3월 31일까지 서울 용산구 국립중앙박물관 특별전시실 2에서 영국 빅토리아앨버트박물관(V&A)과 함께 특별전 '마…",
       "imageUrl": "https://image.newsis.com/2026/12/03/NISI20261203_0002309276_web.jpg?rnd=20261203092930"
-    },
-    {
-      "id": "9932af75a34c",
-      "title": "금천구, 서울시 에코마일리지 ‘최우수’ 구에 선정[서울25]",
-      "link": "https://www.khan.co.kr/article/202612031641001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
-      "source": "경향신문",
-      "sourceId": "khan-science",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-03T16:41:00+09:00",
-      "summary": "에코마일리지 제도정착 위한 각종 홍보 펼쳐관내 공공시설 2곳 ‘기후동행건물’로도 선정서울 금천구 주민들이 지난해 10월 청사 앞 광장에서 열린 에코마일리지 홍보 부스 모여 설명을 듣고 있다. 금천구 제공서울 금천구가 3일 ‘2026년 서울시 에코마일리지 자치구 평가’에…",
-      "imageUrl": null
     },
     {
       "id": "14900f2eaf5f",
