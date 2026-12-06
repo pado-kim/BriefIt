@@ -748,12 +748,48 @@
       document.title = (english ? ai.title : article.title) + ' — Brief It';
     }
 
+    /* ───── 6-2. 요약이 아직 없는 기사의 간이 화면 ───── */
+    // 매체가 RSS로 준 소개글(앞부분)과 원문 버튼만 보여 준다. 소개글은 AI가 쓴 글이 아니라 매체가 쓴 글이라
+    // "요약"이라 부르지 않고 안내 문구로 구분한다. 새 글자 모양을 만들지 않으려고 핵심 요약 첫 문단과 같은 모양을 쓴다
+    function renderArticleStub(article, fieldLabels) {
+      const detail = document.getElementById('detail');
+      detail.dataset.field = article.field;
+      const english = article.lang === 'en';
+
+      const label = el('div', 'label', fieldLabels[article.field] || article.field);
+      const titleRow = el('div', 'title-row');
+      titleRow.append(el('h1', '', article.title));
+
+      const meta = el('div', 'meta');
+      meta.append(el('span', '', '원문 1곳 · ' + formatDate(article.publishedAt)));
+      if (english) meta.append(el('span', 'sample', '영문'));
+      meta.append(el('span', 'sample', '요약 전'));
+
+      // 소개글이 거의 없는 기사("[세종=뉴시스]"만 남은 경우 등)는 본문 칸을 만들지 않고 안내만 한다
+      const intro = typeof article.summary === 'string' ? article.summary.trim() : '';
+      const hasIntro = intro.length >= 15;
+      const body = hasIntro ? buildTabs({ brief: [{ part: 'what', text: intro }] }, 'points', undefined, [], null).panels : [];
+
+      const notice = el('div', 'notice');
+      notice.append(el('p', '', hasIntro
+        ? '아직 AI 요약이 없는 기사예요. 위 내용은 매체가 제공한 소개글 앞부분이에요. 자세한 내용은 아래 원문에서 확인하세요.'
+        : '아직 AI 요약이 없고, 매체가 소개글도 제공하지 않은 기사예요. 아래 원문에서 확인하세요.'));
+
+      const list = el('ul', 'sources');
+      const li = el('li');
+      li.append(buildSource({ name: article.source, title: article.title, url: article.link, publishedAt: article.publishedAt }));
+      list.append(li);
+
+      detail.replaceChildren(...[label, titleRow, meta, ...body, notice, el('h2', '', '원문'), list].filter(Boolean));
+      document.title = article.title + ' — Brief It';
+    }
+
     function renderArticleNotFound() {
       const box = el('div', 'empty');
       const back = el('a', 'button', '피드로 돌아가기');
       back.href = HOME;
       // 기사는 7일이 지나면 목록에서 빠지므로 예전 주소로 들어오면 여기로 온다
-      box.append(el('strong', '', '기사를 찾을 수 없어요'), el('p', '', '7일이 지나 목록에서 빠졌거나, 아직 요약이 없는 기사예요.'), back);
+      box.append(el('strong', '', '기사를 찾을 수 없어요'), el('p', '', '7일이 지나 목록에서 빠졌거나, 주소가 잘못된 기사예요.'), back);
       document.getElementById('detail').replaceChildren(box);
     }
 
@@ -776,11 +812,13 @@
         .then(([data, fields]) => {
           const articles = data && Array.isArray(data.articles) ? data.articles : [];
           const article = articles.find(a => a && a.id === articleId);
-          const ai = article && article.ai;
-          if (!ai || typeof ai.title !== 'string' || !Array.isArray(ai.brief) || !ai.brief.length) { renderArticleNotFound(); return; }
+          if (!article) { renderArticleNotFound(); return; }
           const fieldLabels = {};
           fields.forEach(f => { fieldLabels[f.id] = f.label; });
-          renderArticle(article, fieldLabels);
+          // 요약이 있으면 요약 화면, 없으면(또는 모양이 망가졌으면) 소개글과 원문 버튼만 있는 간이 화면
+          const ai = article.ai;
+          const summarized = ai && typeof ai.title === 'string' && Array.isArray(ai.brief) && ai.brief.length;
+          if (summarized) renderArticle(article, fieldLabels); else renderArticleStub(article, fieldLabels);
         })
         .catch(() => showError('내용을 불러오지 못했어요. 로컬 서버(python -m http.server)로 열어 주세요.'));
     } else if (profile) {

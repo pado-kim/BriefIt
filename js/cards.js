@@ -212,19 +212,13 @@
   function isFieldReady(ready, fieldId) { return !ready || ready.has(fieldId); }
 
   // 기사 카드: 분야 → 제목 → 출처 · 상대 시간. 이슈와 달리 아이콘 타일이 없다.
-  // AI 요약이 있으면 이슈 상세와 같은 모양의 요약 화면으로, 없으면 원문을 새 탭으로 연다.
-  // 원문은 http(s) 주소만 링크로 만든다(javascript: 같은 주소를 막기 위해)
+  // 요약이 있든 없든 앱 안의 기사 화면(issue.html?article=)으로 간다. 카드마다 누르면 가는 곳이 달라지면
+  // (어떤 건 앱 안, 어떤 건 원문 새 탭) 사용자가 헷갈려서다. 요약이 없는 기사는 그 화면이 소개글과 원문 버튼만 보여 준다.
+  // 원문 링크의 http(s) 검사는 기사 화면(issue.html의 buildSource)이 맡는다
   function buildArticleCard(article, labels, now) {
     var summarized = hasAiSummary(article);
-    var safe = /^https?:\/\//.test(article.link || '');
-    var a = el(summarized || safe ? 'a' : 'div', 'card article');
-    if (summarized) {
-      a.href = articleUrl(article.id);
-    } else if (safe) {
-      a.href = article.link;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-    }
+    var a = el('a', 'card article');
+    a.href = articleUrl(article.id);
     a.dataset.field = article.field;
     a.dataset.articleId = article.id;   // 나중에 "무엇을 눌렀는지" 기록할 때 쓸 표시. 지금은 기록하지 않는다
     var text = el('div', 'text');
