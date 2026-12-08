@@ -30,6 +30,7 @@
 - 마이페이지 `my.html`은 탭이 아니라 세 탭 헤더 오른쪽 사람 아이콘으로 들어간다(내 관심사 + 관심사 수정 = `onboarding.html?mode=edit`)
 - `data/feed.json` — 깊게 정리한 실제 이슈(손으로 또는 `/brief` 명령으로 만든 것. 샘플 이슈는 2026-12-01에 지웠다)
 - `data/sources.json` — 자동 수집 RSS 소스 목록, `data/articles.json` — 자동 수집 결과(Actions가 하루 2번 갱신, 손으로 고치지 않음. PC에서 돌려 본 결과는 커밋하지 않는다 — Actions 커밋과 충돌함)
+- `tests/test_fetch_news.py` — 수집 스크립트 테스트(`python -m unittest tests/test_fetch_news.py`, AI 요약 기사가 개수 제한에 안 밀리는지)
 - `scripts/fetch_news.py` — RSS 수집 스크립트, `scripts/summarize.py` — 새 기사 AI 요약(articles.json의 `ai` 칸) + 검수 목록, `.github/workflows/fetch-news.yml` — 수집·요약·Pages 배포 자동 실행
 - `.github/workflows/brief.yml` — "AI 요약 (이슈 만들기)" 수동 버튼. Claude(claude-code-action, 구독 OAuth 토큰)가 /brief 규칙으로 이슈 count개를 feed.json에 추가하고 검수 목록에 대조할 문장을 남긴 뒤 커밋·배포
 - 기사 AI 요약 화면은 `issue.html?article=`. 검수 목록은 `docs/review/날짜.md`, 화면은 `review.html`(마이 맨 아래 개발용 링크)

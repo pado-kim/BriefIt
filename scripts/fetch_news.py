@@ -25,7 +25,7 @@ ARTICLES_PATH = ROOT / "data" / "articles.json"
 
 KST = timezone(timedelta(hours=9))
 KEEP_DAYS = 7          # 최근 7일 기사만 남긴다
-MAX_TOTAL = 100        # 전체 최대 개수
+MAX_TOTAL = 100        # 전체 최대 개수 (AI 요약이 있는 기사는 이 제한에 밀리지 않아 조금 넘을 수 있다)
 # 한 소스가 하루 80개씩 올리면 100개를 혼자 다 채운다. 분야·매체가 고르게 보이도록 소스별 상한을 둔다
 MAX_PER_SOURCE = 20
 SUMMARY_LIMIT = 150    # 설명은 이 글자 수까지만. 본문 복제를 막는 선
@@ -281,6 +281,14 @@ def main():
         for q in queues:
             if q and len(kept) < MAX_TOTAL:
                 kept.append(q.pop(0))
+    # AI 요약("ai" 칸)이 붙은 기사는 돈(요약 비용)과 검수 시간을 들여 만든 것이고, issue.html?article= 주소로
+    # 이미 화면에 연결돼 있다. 소스별 20개·전체 100개 제한에 밀려 지워지면 그 주소가 깨지고 요약도 날아가므로,
+    # 7일이 지나기 전까지는 제한과 상관없이 남긴다. 그만큼 전체 개수가 100개를 조금 넘을 수 있다
+    kept_ids = {a["id"] for a in kept}
+    rescued = [a for a in fresh if a.get("ai") and a["id"] not in kept_ids]
+    if rescued:
+        log(f"AI 요약이 있어 제한과 상관없이 남긴 기사 {len(rescued)}개")
+        kept.extend(rescued)
     kept.sort(key=when, reverse=True)   # 파일 안 순서는 예전처럼 최신순
 
     # 예전에는 기사 목록이 그대로면 updatedAt도 그대로 두었다(빈 커밋을 막으려고).

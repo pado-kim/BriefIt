@@ -1131,6 +1131,38 @@
       "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0002312227_web.jpg?rnd=20261207090541"
     },
     {
+      "id": "4aae257d7c83",
+      "title": "\"가격 더 내렸네요\"…강남 3구 두 달째 하락 거래 더 많았다",
+      "link": "https://www.hankyung.com/article/2026120730346",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-07T08:43:54+09:00",
+      "summary": "",
+      "imageUrl": null,
+      "ai": {
+        "title": "11월 서울 아파트 상승 거래, 절반 아래로",
+        "brief": [
+          {
+            "part": "what",
+            "text": "직방(부동산 정보 플랫폼)이 국토교통부 실거래가를 분석했더니, 11월 서울 아파트의 상승 거래(직전보다 비싸게 팔린 거래) 비중은 48.9%였어요. 절반 아래로 내려간 건 5월 이후 처음이에요."
+          },
+          {
+            "part": "why",
+            "text": "직방 김은선 빅데이터랩장은 기준금리가 오른 만큼 매수자들이 대출 가능액과 이자 부담을 함께 따져볼 것으로 봤어요. 다만 이번 흐름의 원인에 대한 정부 기관의 설명은 기사에 없어요."
+          },
+          {
+            "part": "impact",
+            "text": "강남 3구(강남·서초·송파)는 11월 하락 거래가 41.3%로 상승 거래(38.0%)보다 많았어요. 반대로 영등포·양천·강서 같은 서남권은 상승 거래가 여전히 더 많았어요."
+          }
+        ],
+        "short": false,
+        "model": "claude-scheduled-task",
+        "at": "2026-12-08T07:55:39+09:00"
+      }
+    },
+    {
       "id": "15e81fc94ba8",
       "title": "\"이산화탄소가 액체연료로\"···KIST, 에탄올 생성 효율 1.9배↑",
       "link": "http://www.hellodd.com/news/articleView.html?idxno=114130",

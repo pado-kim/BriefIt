@@ -3,8 +3,8 @@
 관심 분야(국제금융·한국부동산·로봇·AI·인문교양)의 뉴스를 카드로 발견하고, AI 요약으로 빠르게 이해하는 개인화 뉴스 앱입니다.
 AI와 함께 만들며 AI와 일하는 방법을 배우는 학습 프로젝트이기도 합니다.
 
-- 사이트 주소(GitHub Pages): https://blueprinters.github.io/BriefIt/
-  (저장소를 GitHub 계정 `blueprinters`에 `BriefIt`이라는 이름으로 올렸을 때의 주소예요. 다르면 Settings → Pages에 나온 주소로 바꿔 주세요.)
+- 사이트 주소(GitHub Pages): https://pado-kim.github.io/BriefIt/
+  (저장소를 GitHub 계정 `pado-kim`에 `BriefIt`이라는 이름으로 올렸을 때의 주소예요. 다르면 Settings → Pages에 나온 주소로 바꿔 주세요.)
 - 폰에서 열고 브라우저 메뉴의 **홈 화면에 추가**를 누르면 앱처럼 쓸 수 있어요.
 
 ## 할 수 있는 일
