@@ -73,7 +73,7 @@ class KeepAiArticlesTest(unittest.TestCase):
         self.assertEqual(kept_ai["ai"], ai_old["ai"])   # 요약 내용도 그대로
 
     def test_ai_article_survives_total_limit(self):
-        # 6개 소스 × 20개 = 120개 → 전체 100개 제한. AI 요약 기사 2개(가장 오래됨)는 그래도 남는다
+        # 6개 소스 × 20개 = 120개 → 전체 50개 제한. AI 요약 기사 2개(가장 오래됨)는 그래도 남는다
         sources, feeds, olds = [], {}, []
         for s in range(6):
             src = {"id": f"s{s}", "name": f"매체{s}", "field": f"f{s % 3}", "rssUrl": f"u{s}"}
@@ -86,7 +86,7 @@ class KeepAiArticlesTest(unittest.TestCase):
         ids = {a["id"] for a in kept}
         for a in olds:
             self.assertIn(a["id"], ids)
-        self.assertEqual(len(kept), 102)   # 100개 + AI 요약 2개 (조금 넘어도 된다)
+        self.assertEqual(len(kept), 52)    # 50개 + AI 요약 2개 (조금 넘어도 된다)
 
     def test_ai_article_still_expires_after_7_days(self):
         # 7일 규칙은 그대로: 8일 지난 AI 요약 기사는 지운다

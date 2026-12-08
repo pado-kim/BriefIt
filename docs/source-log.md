@@ -148,3 +148,70 @@
 
 ### 분야별로 고르게 남기기
 전체 100개를 "가장 최신 100개"로 자르면 하루 수십 개씩 올라오는 경제·AI가 자리를 다 차지해 과학·인문이 밀려난다. `fetch_news.py`가 이제 분야마다 최신 기사를 한 개씩 돌아가며 담고, 기사가 적은 분야가 바닥나면 남은 자리를 다른 분야가 채운다(소스별 20개 상한은 그대로).
+
+## 2026-12-09 깊게 정리한 이슈 12개 (6개 분야 × 2)
+
+원제목을 확인하지 못한 출처는 feed.json의 title에 '내용: …'으로 적었다.
+
+### finance-20261206-market-stabilization-fund
+- 이투데이: https://www.etoday.co.kr/news/view/2653110
+- 경북도민일보: https://www.hidomin.com/news/articleView.html?idxno=731797
+- 아시아경제: https://view.asiae.co.kr/article/2026120110291687453
+- 진일보: https://www.jnilbo.com/news/articleView.html?idxno=90000089226
+- 파이낸셜뉴스: https://www.fnnews.com/news/202612061624558262
+
+### finance-20261207-us-stocks-23hour
+- 데일리25: https://www.daily25news.com/news/articleView.html?idxno=9760
+- 경향신문: https://www.khan.co.kr/article/202612072018015
+- 서울신문: https://www.seoul.co.kr/news/economy/2026/12/08/20261208031002
+- 와이드경제: https://www.widedaily.com/news/articleView.html?idxno=305953
+
+### robot-ai-20261207-agent-context-standard
+- The Register: https://www.theregister.com/ai-and-ml/2026/12/07/ai-giants-try-to-solve-problem-of-too-many-agent-standards-by-creating-yet-another-standards-group/5315144
+- Neowin: https://www.neowin.net/news/openai-microsoft-and-nvidia-want-to-make-it-easier-for-users-to-switch-between-ai-agents/
+- NewsMobile: https://www.newsmobile.in/trending-now/nvidia-openai-and-microsoft-join-forces-to-make-ai-agents-work-across-platforms/
+
+### robot-ai-20261208-kt-nvidia-6g
+- 헤럴드경제: https://biz.heraldcorp.com/article/10962366
+- 지디넷코리아: https://zdnet.co.kr/view/?no=20261208103503
+- 파이낸셜뉴스: https://www.fnnews.com/news/202612081813138400
+
+### realestate-20261207-airport-plan
+- 한국경제: https://www.hankyung.com/article/2026120748851
+- 전자신문: https://www.etnews.com/20261207000432
+- 서울신문: https://www.seoul.co.kr/news/economy/2026/12/07/20261207500274
+
+### realestate-20261207-first-time-buyers
+- 뉴스핌: https://www.newspim.com/news/view/20261207000344
+- 한국경제: https://www.hankyung.com/article/2026120747931
+- 센머니: https://www.senmoney.co.kr/news/articleView.html?idxno=39160
+
+### science-env-20261207-roman-first-images
+- NASA: https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/
+- Space.com: https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images
+- 경향신문: https://www.khan.co.kr/article/202612081519001/
+
+### science-env-20261207-heat-flood-compound
+- 주간한국: https://weekly.hankooki.com/news/articleView.html?idxno=7197558
+- 경향신문: https://www.khan.co.kr/article/202612071146001/
+- 서울경제: https://m.sedaily.com/article/20123547
+
+### humanities-20261207-anne-carson-lecture
+- 인천투데이: https://www.incheontoday.com/news/articleView.html?idxno=325800
+- 뉴스1: https://www.news1.kr/life-culture/book/6379801
+- 경향신문: https://www.khan.co.kr/article/202612081610001/
+
+### humanities-20261207-novel-bestseller
+- 더리포트: https://www.thereport.co.kr/news/articleView.html?idxno=93916
+- 뉴스탭: https://www.newstap.co.kr/news/articleView.html?idxno=338713
+- 경향신문: https://www.khan.co.kr/article/202612071122001/
+
+### industry-20261208-czech-dukovany-briefing
+- 아이뉴스24: https://m.inews24.com/v/2028802
+- 데일리안: https://www.dailian.co.kr/news/view/1717703/
+- 뉴시스: https://www.newsis.com/view/NISX20261208_0003899931
+
+### industry-20261202-ev-production-tax-credit
+- 머니투데이: https://www.mt.co.kr/economy/2026/12/01/2026113018540478049
+- 뉴스1: https://www.news1.kr/politics/assembly/6374006
+- 서울경제TV: https://www.sentv.co.kr/article/view/sentv202612030008

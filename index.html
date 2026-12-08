@@ -68,18 +68,18 @@
     </header>
     <div class="chips" id="chips" role="group" aria-label="분야 필터"></div>
     <main aria-live="polite">
-      <!-- 자동 수집한 기사(data/articles.json)가 매일 새로 들어오는 중심이라 맨 위에 둔다.
+      <!-- 손으로(또는 /brief로) 여러 출처를 읽고 정리한 이슈. 이 앱의 핵심이라 맨 위에 둔다 -->
+      <section class="articles issues" id="issues" aria-labelledby="issues-title">
+        <h2 id="issues-title">깊게 정리한 이슈</h2>
+        <p class="updated">여러 기사를 읽고 맥락까지 정리했어요</p>
+        <div id="feed"></div>
+      </section>
+      <!-- 자동 수집한 기사(data/articles.json)가 매일 새로 들어오는 목록이다. 깊은 이슈 아래에 둔다.
            이슈와 달리 우리 요약이 없는(또는 AI 요약만 있는) 원문 링크 목록이라 구역을 따로 둔다 -->
       <section class="articles" id="articles" aria-labelledby="articles-title" hidden>
         <h2 id="articles-title">새로 들어온 기사</h2>
         <p class="updated" id="articles-updated"></p>
         <div id="articles-list"></div>
-      </section>
-      <!-- 손으로(또는 /brief로) 여러 출처를 읽고 정리한 이슈. 수가 적고 더 깊어서 기사 아래에 따로 묶는다 -->
-      <section class="articles issues" id="issues" aria-labelledby="issues-title">
-        <h2 id="issues-title">깊게 정리한 이슈</h2>
-        <p class="updated">여러 기사를 읽고 맥락까지 정리했어요</p>
-        <div id="feed"></div>
       </section>
     </main>
     <div id="feed-end"></div>
@@ -89,7 +89,7 @@
 
   <script>
     const { load, readProfile, labelMaps, byLatest, el, buildList, buildEmpty, buildArticleCard, formatDateTime, sourceFields, isFieldReady } = BriefItCards;
-    const ARTICLE_PAGE = 20;   // 기사는 최대 100개라 한 번에 다 그리지 않고 20개씩 더 보여 준다
+    const ARTICLE_PAGE = 20;   // 기사는 50개 안팎이라 한 번에 다 그리지 않고 20개씩 더 보여 준다
 
     /* ───── 1. 거르기: 프로필에 맞는 이슈만 최신순으로 ───── */
     function filterByProfile(items, profile, topicsByField) {
@@ -112,6 +112,21 @@
           return Array.isArray(item.topics) && item.topics.some(id => set.has(id));
         })
         .sort(byLatest);
+    }
+
+    // "전체"에서는 분야를 번갈아 보여 준다. 최신순만 쓰면 글이 많이 올라오는 분야가 연달아 나온다.
+    // 받은 목록이 최신순이므로 분야 안에서는 최신순이 유지된다
+    function mixByField(list) {
+      const queues = new Map();
+      for (const item of list) {
+        if (!queues.has(item.field)) queues.set(item.field, []);
+        queues.get(item.field).push(item);
+      }
+      const mixed = [];
+      while (mixed.length < list.length) {
+        for (const q of queues.values()) if (q.length) mixed.push(q.shift());
+      }
+      return mixed;
     }
 
     // 목록 끝 문구. 어색하면 아래 renderFeed()의 buildEnd() 호출 한 줄만 지우면 된다.
@@ -137,12 +152,12 @@
 
     function renderFeed() {
       const feed = document.getElementById('feed');
-      const visible = state.field === 'all' ? ctx.mine : ctx.mine.filter(item => item.field === state.field);
+      const visible = state.field === 'all' ? mixByField(ctx.mine) : ctx.mine.filter(item => item.field === state.field);
       if (visible.length === 0) {
         feed.replaceChildren(buildEmpty('', state.field === 'all' ? '내 관심 분야에는 아직 깊게 정리한 이슈가 없어요.' : '이 분야에는 아직 깊게 정리한 이슈가 없어요.'));
         return;
       }
-      // 모든 이슈를 같은 크기의 카드로 최신순(ctx.mine이 이미 정렬됨) 그대로 넣는다
+      // 모든 이슈를 같은 크기의 카드로 넣는다(전체는 분야 번갈아, 분야 칩은 최신순)
       feed.replaceChildren(buildList(visible, ctx.labels));
     }
 
@@ -163,7 +178,7 @@
       }
       document.getElementById('articles-updated').textContent = updated;
       const list = document.getElementById('articles-list');
-      const visible = state.field === 'all' ? ctx.articles.mine : ctx.articles.mine.filter(a => a.field === state.field);
+      const visible = state.field === 'all' ? mixByField(ctx.articles.mine) : ctx.articles.mine.filter(a => a.field === state.field);
       if (visible.length === 0) {
         const message = state.field !== 'all' && shownNotReady.length
           ? '이 분야 기사 자동 수집은 준비 중이에요.'
@@ -183,7 +198,7 @@
       }
     }
 
-    // "오늘은 여기까지예요"는 맨 아래(깊게 정리한 이슈 다음)에 늘 한 번. 기사 "더 보기"는 기사 구역 안에서 따로 연다
+    // "오늘은 여기까지예요"는 맨 아래(수집 기사 다음)에 늘 한 번. 기사 "더 보기"는 기사 구역 안에서 따로 연다
     function render() { renderChips(); renderArticles(); renderFeed(); document.getElementById('feed-end').replaceChildren(buildEnd()); }
 
     function showError(message) {

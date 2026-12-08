@@ -1,6 +1,6 @@
 {
   "_comment": "실제 이슈만 있습니다. id는 분야-날짜-영문 키워드이고, 기사 내용을 바탕으로 손으로(또는 /brief 명령으로) 정리했습니다. 출처 기록은 docs/source-log.md에 있습니다. 화면 확인용 샘플 이슈 30개는 실제 수집 기사가 생겨 지웠습니다(git 기록에 남아 있음).",
-  "updated": "2026-12-08T07:56:14+09:00",
+  "updated": "2026-12-09T04:40:45+09:00",
   "items": [
     {
       "id": "finance-20261101-exports",
@@ -876,6 +876,1447 @@
         "beginner": "컴퓨터 시스템을 노린 공격이 실제 공장까지 멈출 수 있다는 뜻이에요.",
         "intermediate": "보안 사고가 정보 유출에 그치지 않고 여러 나라의 생산 차질로 번질 수 있는 경영 위험이라는 점을 보여 줘요.",
         "expert": "공장과 연결된 네트워크를 차단해 확산을 막는 대응은 생산 중단이라는 비용을 함께 치르는 구조라, 복구 속도와 망 분리 수준이 관건으로 보여요."
+      }
+    },
+    {
+      "id": "finance-20261206-market-stabilization-fund",
+      "title": "증안펀드 돈 걷기 시작, 부담 나누기는 숙제",
+      "summary": "증시안정펀드에 참여한 금융회사들이 약속한 돈 일부를 내기 시작했어요. 다만 누가 얼마나 부담할지를 두고 의견이 갈려요.",
+      "sources": [
+        {
+          "name": "이투데이",
+          "title": "내용: 증안펀드 추가 출자 타진",
+          "url": "https://www.etoday.co.kr/news/view/2653110",
+          "publishedAt": "2026-11-26T00:00:00+09:00"
+        },
+        {
+          "name": "경북도민일보",
+          "title": "내용: 11월 30일 급등과 증안펀드 납입의 의미",
+          "url": "https://www.hidomin.com/news/articleView.html?idxno=731797",
+          "publishedAt": "2026-12-01T00:00:00+09:00"
+        },
+        {
+          "name": "아시아경제",
+          "title": "내용: 증안펀드의 규모와 효과 한계",
+          "url": "https://view.asiae.co.kr/article/2026120110291687453",
+          "publishedAt": "2026-12-01T00:00:00+09:00"
+        },
+        {
+          "name": "진일보",
+          "title": "내용: 약정액 10% 납입 요청 결정",
+          "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000089226",
+          "publishedAt": "2026-12-02T00:00:00+09:00"
+        },
+        {
+          "name": "파이낸셜뉴스",
+          "title": "내용: 5대 금융지주의 분담 요구",
+          "url": "https://www.fnnews.com/news/202612061624558262",
+          "publishedAt": "2026-12-06T16:24:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-06T16:24:00+09:00",
+      "field": "finance",
+      "topics": [
+        "finance-global-stocks"
+      ],
+      "kind": "market",
+      "highlights": [
+        "증안펀드"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "증시안정펀드(증안펀드) 운영 쪽이 약정액 10조7600억 원 가운데 10%를 먼저 내라고 요청하기로 했어요. 납입 기한은 12월 2일이었어요."
+        },
+        {
+          "part": "why",
+          "text": "증안펀드는 증시가 크게 흔들릴 때 주식을 사서 충격을 줄이려는 공동 자금이에요. 11월 하순 당국과 금융권은 언제든 가동할 수 있게 준비하기로 했고, 이어 실제 돈을 걷는 절차(캐피털 콜)에 들어갔어요."
+        },
+        {
+          "part": "impact",
+          "text": "돈을 냈다고 곧바로 주식을 사는 것은 아니에요. 그런데 약정만 해도 은행 계열의 자본비율(위험에 대비한 자기 돈 비율)이 낮아질 수 있어, 5대 금융지주는 증권사가 더 부담해야 한다고 요구한다고 파이낸셜뉴스는 전했어요."
+        },
+        {
+          "part": "next",
+          "text": "펀드를 얼마로 늘릴지와, 은행의 자본 부담을 덜어 줄지(금융감독원이 검토 중이라는 보도)를 지켜봐야 해요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "증시를 받치는 안전판을 실제로 준비하기 시작했지만, 그 비용을 누가 질지는 아직 정리되지 않았다는 뜻이에요.",
+        "intermediate": "정책 기대는 커졌지만 실제 매수와는 단계가 다르고, 참여 금융회사의 자본 부담이 새 쟁점이 됐다는 뜻이에요.",
+        "expert": "시가총액에 견줘 작은 기금의 효과 한계와, 출자 약정이 위험가중자산에 주는 부담이 함께 드러난 국면이에요."
+      },
+      "background": {
+        "beginner": "주가가 급하게 떨어지면 사람들이 겁이 나서 더 팔 수 있어요. 이럴 때를 대비해 금융회사들이 함께 돈을 모으기로 한 것이 증안펀드예요.",
+        "intermediate": "증안펀드는 약정(내겠다는 약속)을 먼저 받고, 필요할 때 실제 돈을 걷는 방식이에요. 이번에 걷는 몫은 약정액의 일부이고 삼성자산운용이 운용해요.",
+        "expert": "아시아경제는 기금 규모가 전체 시가총액의 1% 안팎이라 지수 방어에는 한계가 있다고 짚었어요. 은행은 약정만으로도 위험가중자산이 늘 수 있어 규제 완화 여부가 함께 거론돼요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-11-22",
+          "text": "당국·유관기관, 증안펀드를 가동할 수 있게 준비하기로 (이투데이)",
+          "importance": 2
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-11-29",
+          "text": "운영위원회, 약정액의 10% 납입 요청 결정",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-11-30",
+          "text": "코스피 6% 넘게 상승, 금융위 회의에서 출자·확대에 뜻 모음",
+          "importance": 2
+        },
+        {
+          "id": "tl-004",
+          "date": "2026-12-02",
+          "text": "1차 납입 기한",
+          "importance": 1
+        },
+        {
+          "id": "tl-005",
+          "date": "2026-12-06",
+          "text": "5대 금융지주의 부담 분담 요구 보도",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "stabilization-fund",
+          "name": "증시안정펀드",
+          "beginner": "주가가 크게 떨어질 때 주식을 사려고 여러 회사가 함께 모은 돈이에요.",
+          "intermediate": "금융권이 출자해 시장 급락 때 지수에 투자하는 공동 기금이에요.",
+          "expert": "민간 금융회사 약정 기반의 시장안정 수단으로, 실제 집행은 운용 판단에 따라 단계적으로 이뤄져요."
+        },
+        {
+          "id": "capital-call",
+          "name": "캐피털 콜",
+          "beginner": "약속한 돈을 '이제 내 주세요' 하고 요청하는 거예요.",
+          "intermediate": "출자 약정액 중 필요한 만큼을 나중에 불러 걷는 방식이에요.",
+          "expert": "약정 총액과 실제 납입액을 분리해, 유휴 자금 없이 집행 여력을 확보하는 구조예요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "invest",
+          "current",
+          "study"
+        ],
+        "points": {
+          "invest": [
+            "'펀드 조성'과 '실제 매수'는 다른 단계예요. 어느 단계 소식인지 구분해 읽어 보세요."
+          ],
+          "current": [
+            "금융당국·은행·증권사가 비용을 어떻게 나누는지가 다음 뉴스의 초점이에요."
+          ],
+          "study": [
+            "위기 때 시장을 받치는 장치가 참여자에게 어떤 비용을 남기는지 보여 주는 사례예요."
+          ]
+        }
+      },
+      "related": [
+        {
+          "issueId": "finance-20261130-kospi-surge",
+          "reason": "11월 30일 급등 때 증안펀드 기대가 이유로 꼽혔어요."
+        }
+      ]
+    },
+    {
+      "id": "finance-20261207-us-stocks-23hour",
+      "title": "미국 주식 23시간 거래 시작, 한국 낮에도 열려",
+      "summary": "나스닥 등이 야간 거래를 열어 하루 거래 시간이 16시간에서 23시간으로 늘었어요. 한국 시간으로는 낮에 거래할 수 있어요.",
+      "sources": [
+        {
+          "name": "데일리25",
+          "title": "내용: 24시간에 가까운 미국 주식 거래의 위험",
+          "url": "https://www.daily25news.com/news/articleView.html?idxno=9760",
+          "publishedAt": "2026-12-04T00:00:00+09:00"
+        },
+        {
+          "name": "경향신문",
+          "title": "내용: 야간 거래 첫날 국내 거래 증가",
+          "url": "https://www.khan.co.kr/article/202612072018015",
+          "publishedAt": "2026-12-07T20:18:00+09:00"
+        },
+        {
+          "name": "서울신문",
+          "title": "내용: 23시간 거래와 국내 증시 영향",
+          "url": "https://www.seoul.co.kr/news/economy/2026/12/08/20261208031002",
+          "publishedAt": "2026-12-08T00:00:00+09:00"
+        },
+        {
+          "name": "와이드경제",
+          "title": "내용: 대형 증권사의 낮 거래 증가",
+          "url": "https://www.widedaily.com/news/articleView.html?idxno=305953",
+          "publishedAt": "2026-12-08T00:00:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T00:00:00+09:00",
+      "field": "finance",
+      "topics": [
+        "finance-global-stocks"
+      ],
+      "kind": "market",
+      "highlights": [
+        "23시간"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "한국 시간 12월 7일부터 나스닥 등 미국 거래소가 야간 거래를 시작했어요. 하루 거래 가능 시간이 16시간에서 23시간으로 늘었어요."
+        },
+        {
+          "part": "why",
+          "text": "새로 열린 시간은 미국 동부의 밤(일~목)이라 한국에서는 오전 11시부터 오후 6시까지예요. 거래소들이 거래 시간을 늘린 배경을 설명한 내용은 이번에 확인한 기사 발췌에 없었어요."
+        },
+        {
+          "part": "impact",
+          "text": "전에도 국내 증권사의 낮 거래가 있었지만 거래가 적었어요(서울신문). 첫날 일부 증권사는 낮 거래가 늘었다고 했지만 증가 폭은 회사마다 달라요. 거래가 적은 시간에는 사고팔 가격 차이가 벌어질 수 있어요."
+        },
+        {
+          "part": "next",
+          "text": "거래가 꾸준히 늘지, 국내 증시 돈이 옮겨 갈지 지켜볼 일이에요. 서울신문은 당장 큰 유출은 어려울 것이라는 분석을 전했어요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "이제 한국 낮 시간에도 미국 주식을 정식 거래소에서 사고팔 수 있게 됐다는 뜻이에요.",
+        "intermediate": "접근성은 좋아졌지만 새 시간대는 거래가 얇아 가격이 불리할 수 있다는 점이 함께 따라와요.",
+        "expert": "시간대 확장이 유동성 분산과 스프레드 확대로 이어지는지, 국내 시장과의 자금 경쟁이 생기는지가 관건이에요."
+      },
+      "background": {
+        "beginner": "미국 주식 시장은 원래 한국의 밤에 열려요. 그래서 낮에 거래하려면 증권사가 마련한 별도 방식을 써야 했어요.",
+        "intermediate": "기존에는 프리마켓·정규장·애프터마켓을 합쳐 16시간이었어요. 여기에 야간 시간대가 더해졌어요.",
+        "expert": "나스닥과 NYSE Arca 등 거래소 차원의 야간 세션이라는 점이 기존 장외 방식의 낮 거래와 달라요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-12-04",
+          "text": "새 시간대의 유동성·가격 괴리 주의점 보도 (데일리25)",
+          "importance": 1
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-07",
+          "text": "한국 시간 기준 야간 거래 시작",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-08",
+          "text": "일부 증권사, 첫날 낮 거래 증가 발표 (와이드경제)",
+          "importance": 1
+        }
+      ],
+      "concepts": [
+        {
+          "id": "night-session",
+          "name": "야간 거래",
+          "beginner": "원래 문 닫던 밤 시간에도 주식을 사고파는 거예요.",
+          "intermediate": "정규장 밖의 밤 시간대에 거래소가 여는 거래 시간이에요.",
+          "expert": "참여자가 적어 호가가 얇고 체결 가격이 정규장과 벌어질 수 있는 세션이에요."
+        },
+        {
+          "id": "spread",
+          "name": "호가 차이",
+          "beginner": "사려는 값과 팔려는 값의 틈이에요.",
+          "intermediate": "매수·매도 호가의 차이로, 거래가 적을수록 커지기 쉬워요.",
+          "expert": "유동성 비용의 지표로, 얇은 세션에서는 시장가 주문의 체결 가격 위험이 커져요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "invest",
+          "life",
+          "current"
+        ],
+        "points": {
+          "invest": [
+            "새 시간대에는 주문 유효 시간과 지정가 여부를 증권사 안내에서 확인해 보세요."
+          ],
+          "life": [
+            "한국 낮에 거래할 수 있어 밤을 새울 필요는 줄지만, 일하는 중에 계속 보게 될 수 있어요."
+          ],
+          "current": [
+            "세계 거래소들이 '쉬지 않는 시장'으로 가는지 보여 주는 변화예요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "robot-ai-20261207-agent-context-standard",
+      "title": "오픈AI·MS·엔비디아, AI 비서 '맥락' 표준 제안",
+      "summary": "여러 회사가 AI 에이전트에 쌓은 지식과 지시, 파일을 다른 도구에서도 다시 쓸 수 있게 표준을 만들자고 제안했어요.",
+      "sources": [
+        {
+          "name": "The Register",
+          "title": "내용: 에이전트 표준 그룹 출범",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/07/ai-giants-try-to-solve-problem-of-too-many-agent-standards-by-creating-yet-another-standards-group/5315144",
+          "publishedAt": "2026-12-07T21:47:00Z"
+        },
+        {
+          "name": "Neowin",
+          "title": "내용: 에이전트 갈아타기를 쉽게 하려는 제안",
+          "url": "https://www.neowin.net/news/openai-microsoft-and-nvidia-want-to-make-it-easier-for-users-to-switch-between-ai-agents/",
+          "publishedAt": "2026-12-08T00:00:00+09:00"
+        },
+        {
+          "name": "NewsMobile",
+          "title": "내용: 플랫폼을 넘는 에이전트 협력",
+          "url": "https://www.newsmobile.in/trending-now/nvidia-openai-and-microsoft-join-forces-to-make-ai-agents-work-across-platforms/",
+          "publishedAt": "2026-12-08T00:00:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-07T21:47:00Z",
+      "field": "robot-ai",
+      "topics": [
+        "robot-ai-genai",
+        "robot-ai-services"
+      ],
+      "kind": "industry",
+      "highlights": [
+        "맥락",
+        "표준"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 7일 오픈AI, 마이크로소프트, 엔비디아, 노션 등이 'Interoperable Context(서로 통하는 맥락)'라는 공동 서한을 냈어요. AI 에이전트(알아서 일을 처리하는 AI)의 맥락을 도구끼리 옮겨 쓰게 하자는 내용이에요."
+        },
+        {
+          "part": "why",
+          "text": "지금은 한 도구에 쌓은 지식·지시·작업 방식·파일을 다른 도구에서 그대로 쓰기 어려워요. 그래서 MCP, AGENTS.md, Agent Skills 같은 기존 규격을 바탕으로 하고, 빈 곳은 새로 만들겠다고 했어요."
+        },
+        {
+          "part": "impact",
+          "text": "실현되면 사용자가 AI 도구를 바꿔도 처음부터 다시 설명하는 일이 줄 수 있어요. 아직은 제안 단계예요."
+        },
+        {
+          "part": "next",
+          "text": "어떤 회사가 더 참여하는지 지켜볼 일이에요. 앤스로픽과 구글은 이번 지지 회사로 이름이 나오지 않았어요(블룸버그 인용 보도)."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "AI 비서를 갈아타도 '나를 아는 정보'를 가져갈 수 있게 하자는 움직임이에요.",
+        "intermediate": "모델 성능 경쟁과 별개로, 사용자의 맥락을 누가 붙잡느냐가 경쟁점이 됐다는 뜻이에요.",
+        "expert": "에이전트 생태계의 상호운용 계층을 누가 설계하는지, 주요 사업자 참여 여부가 표준의 실효성을 가를 거예요."
+      },
+      "background": {
+        "beginner": "AI에게 내 업무 방식을 한참 알려 줬는데, 다른 AI로 바꾸면 처음부터 다시 알려 줘야 해요. 이 불편을 줄이자는 이야기예요.",
+        "intermediate": "그동안 도구 연결(MCP), 작업 지시 파일(AGENTS.md), 기술 묶음(Agent Skills) 같은 규격이 따로따로 생겼어요.",
+        "expert": "개별 규격을 대체하기보다 위에서 맥락의 이식성을 묶으려는 시도예요. 더레지스터는 표준 기구가 또 하나 느는 점을 꼬집었어요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-08",
+          "text": "Agent Plugins 1.0 공개 (asiadaily)",
+          "importance": 1
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-10-22",
+          "text": "앤스로픽, Agent Skills를 AAIF 재단에 기증 (asiadaily)",
+          "importance": 2
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-07",
+          "text": "'Interoperable Context' 공동 서한 발표",
+          "importance": 3
+        }
+      ],
+      "concepts": [
+        {
+          "id": "ai-agent",
+          "name": "AI 에이전트",
+          "beginner": "시키면 여러 단계를 알아서 해 주는 AI예요.",
+          "intermediate": "목표를 받아 도구를 쓰며 여러 작업을 이어 수행하는 AI예요.",
+          "expert": "모델에 도구 호출·상태·권한을 결합해 다단계 작업을 실행하는 시스템이에요."
+        },
+        {
+          "id": "context",
+          "name": "맥락",
+          "beginner": "AI가 일을 잘하려고 미리 알아야 하는 정보예요.",
+          "intermediate": "지식·지시·작업 기록·파일처럼 AI에게 주는 배경 정보예요.",
+          "expert": "세션과 도구를 넘어 유지돼야 하는 상태로, 이식 형식과 권한 관리가 과제예요."
+        },
+        {
+          "id": "mcp",
+          "name": "MCP",
+          "beginner": "AI가 다른 프로그램을 쓰도록 이어 주는 공통 규칙이에요.",
+          "intermediate": "AI와 외부 데이터·도구를 같은 방식으로 연결하는 개방 규약이에요.",
+          "expert": "도구 연결 계층의 규약으로, 맥락 이식성 전체를 다루지는 않아요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "work",
+          "study",
+          "current"
+        ],
+        "points": {
+          "work": [
+            "AI 도구에 쌓는 지시문과 자료는 옮길 수 있는 파일 형태로도 보관해 두면 좋아요."
+          ],
+          "study": [
+            "'표준'이 왜 경쟁 회사끼리도 손잡게 만드는지 살펴볼 수 있어요."
+          ],
+          "current": [
+            "AI 업계 경쟁이 모델에서 생태계로 번지는 흐름이에요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "robot-ai-20261208-kt-nvidia-6g",
+      "title": "KT·엔비디아, 로봇 돕는 6G 통신 기술 함께 개발",
+      "summary": "KT와 엔비디아가 통신망 가까이에 AI 계산 장치를 두는 6G 기술을 함께 개발하기로 했어요. 로봇과 공장이 주요 대상이에요.",
+      "sources": [
+        {
+          "name": "헤럴드경제",
+          "title": "내용: 모바일 코리아 2026의 6G 협력 발표",
+          "url": "https://biz.heraldcorp.com/article/10962366",
+          "publishedAt": "2026-12-08T13:00:00+09:00"
+        },
+        {
+          "name": "지디넷코리아",
+          "title": "내용: KT·엔비디아 6G 기술 협력",
+          "url": "https://zdnet.co.kr/view/?no=20261208103503",
+          "publishedAt": "2026-12-08T13:44:00+09:00"
+        },
+        {
+          "name": "파이낸셜뉴스",
+          "title": "내용: 정부·KT와 엔비디아의 AI-RAN 협력",
+          "url": "https://www.fnnews.com/news/202612081813138400",
+          "publishedAt": "2026-12-08T18:13:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T18:13:00+09:00",
+      "field": "robot-ai",
+      "topics": [
+        "robot-ai-industrial-robot",
+        "robot-ai-services"
+      ],
+      "kind": "industry",
+      "highlights": [
+        "6G"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 8일 KT와 엔비디아가 차세대 통신(6G) 기술을 함께 개발한다고 알렸어요. AI-RAN(기지국에서 AI 계산까지 하는 통신망)이 핵심이에요."
+        },
+        {
+          "part": "why",
+          "text": "로봇이나 공장 설비는 반응이 빨라야 하는데, 먼 데이터센터까지 다녀오면 늦어질 수 있어요. 그래서 현장 가까운 통신 시설에서 계산하고, 필요한 뜻만 골라 보내는 '시맨틱 통신'도 연구한다고 설명했어요."
+        },
+        {
+          "part": "impact",
+          "text": "성공하면 로봇이 무거운 컴퓨터를 덜 싣고도 AI를 쓸 수 있게 될 수 있어요. 아직 개발·시험 단계예요."
+        },
+        {
+          "part": "next",
+          "text": "KT는 내년부터 공장·로봇 현장 근처 통신 시설에서 GPU 계산을 시험할 계획이에요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "통신망이 정보를 나르는 길을 넘어, AI가 계산하는 장소가 되려 한다는 뜻이에요.",
+        "intermediate": "통신사가 로봇·제조 현장의 AI 연산을 새 사업으로 노린다는 신호로 보여요.",
+        "expert": "RAN과 엣지 AI의 자원 공유가 지연·비용 면에서 실제 이득을 내는지가 검증 과제예요."
+      },
+      "background": {
+        "beginner": "6G는 지금의 5G 다음 세대 이동통신이에요. 아직 상용화 전이에요.",
+        "intermediate": "같은 날 과학기술정보통신부도 엔비디아와 AI-RAN 협력 양해각서를 맺었어요(파이낸셜뉴스).",
+        "expert": "KT 관련 내용은 회사 발표를 여러 매체가 옮긴 것이라, 성능 수치로 검증된 단계는 아니에요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-12-08",
+          "text": "모바일 코리아 2026에서 KT·엔비디아 6G 협력 발표",
+          "importance": 3
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-08",
+          "text": "과기정통부, 엔비디아와 AI-RAN 양해각서 체결",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "ai-ran",
+          "name": "AI-RAN",
+          "beginner": "기지국이 전화도 이어 주고 AI 계산도 하는 거예요.",
+          "intermediate": "무선 기지국 장비에서 통신과 AI 연산을 함께 처리하는 구조예요.",
+          "expert": "가속기를 RAN 신호처리와 AI 추론이 공유해 활용률을 높이려는 설계예요."
+        },
+        {
+          "id": "semantic-comm",
+          "name": "시맨틱 통신",
+          "beginner": "통째로 보내지 않고 중요한 뜻만 골라 보내는 방식이에요.",
+          "intermediate": "데이터 전체 대신 작업에 필요한 의미 정보를 추려 전송해요.",
+          "expert": "과업 지향 압축으로 대역폭과 지연을 줄이되, 의미 손실 평가가 필요해요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "work",
+          "current",
+          "interest"
+        ],
+        "points": {
+          "work": [
+            "로봇·설비를 다루는 일이라면 '계산을 어디서 하느냐'가 도입 비용에 영향을 줄 수 있어요."
+          ],
+          "current": [
+            "통신과 AI 반도체 기업의 협력이 늘어나는 흐름이에요."
+          ],
+          "interest": [
+            "로봇 두뇌가 몸 밖에 있을 수 있다는 점이 흥미로워요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "realestate-20261207-airport-plan",
+      "title": "제7차 공항계획안, 신공항 8곳에 16조 원 투입",
+      "summary": "국토부가 앞으로 5년 공항 계획안을 공개했어요. 전체 16조4000억 원이고 대부분이 새 공항에 쓰여요. 아직 확정 전이에요.",
+      "sources": [
+        {
+          "name": "한국경제",
+          "title": "내용: 7차 공항계획안의 투자 규모",
+          "url": "https://www.hankyung.com/article/2026120748851",
+          "publishedAt": "2026-12-07T18:14:00+09:00"
+        },
+        {
+          "name": "전자신문",
+          "title": "내용: 공항개발 종합계획 공청회",
+          "url": "https://www.etnews.com/20261207000432",
+          "publishedAt": "2026-12-07T00:00:00+09:00"
+        },
+        {
+          "name": "서울신문",
+          "title": "내용: 신공항 추진과 공항 체계 개편",
+          "url": "https://www.seoul.co.kr/news/economy/2026/12/07/20261207500274",
+          "publishedAt": "2026-12-07T00:00:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-07T18:14:00+09:00",
+      "field": "realestate",
+      "topics": [
+        "realestate-policy-tax"
+      ],
+      "kind": "current",
+      "highlights": [
+        "신공항"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 7일 국토교통부가 제7차 공항개발 종합계획안(2026~2030년) 공청회를 열었어요. 총 16조4000억 원 가운데 12조8000억 원이 새 공항 8곳에 배정됐어요."
+        },
+        {
+          "part": "why",
+          "text": "계획안은 인천공항 확장(3터미널·5활주로), 제주 2공항, 울릉·백령 같은 소형 공항을 담았어요. 5년마다 세우는 법정 계획이라, 이번 기간의 공항 투자 방향을 정하는 자리예요."
+        },
+        {
+          "part": "impact",
+          "text": "공항을 '중추·거점·일반'으로 나누던 등급 대신 국제·국내로 나누고, 지방자치단체가 투자에 함께 참여할 길도 열었어요. 다만 인천의 새 터미널·활주로 시기와 비용은 정해지지 않았어요."
+        },
+        {
+          "part": "next",
+          "text": "국토부는 의견을 모아 올해 안에 확정할 계획이에요. 제주 2공항은 지역 소통과 갈등 관리가 과제로 담겼어요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "어느 지역에 공항이 생기고 늘어나는지, 앞으로 5년의 밑그림이 나왔다는 뜻이에요.",
+        "intermediate": "투자 무게가 신공항에 실려, 지역 교통망과 개발 기대에 영향을 줄 수 있어요.",
+        "expert": "수요 검증과 재원, 지자체 분담이 사업별 실현 가능성을 가를 거예요."
+      },
+      "background": {
+        "beginner": "공항은 돈과 시간이 많이 들어서, 나라가 5년 단위로 큰 계획을 세워요.",
+        "intermediate": "한국경제에 따르면 이번 총액은 6차 계획(8조7000억 원)의 약 1.9배예요. 기존 공항 개선에는 3조6000억 원이 잡혔어요.",
+        "expert": "계획 반영이 곧 착공을 뜻하지는 않아요. 개별 사업은 타당성 조사와 예산 절차를 따로 거쳐요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-12-07",
+          "text": "제7차 공항개발 종합계획안 공청회",
+          "importance": 3
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12",
+          "text": "의견 수렴 뒤 연내 확정 예정",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "airport-plan",
+          "name": "공항개발 종합계획",
+          "beginner": "나라가 공항을 어디에 어떻게 지을지 정하는 큰 그림이에요.",
+          "intermediate": "5년마다 세우는 공항 정책의 법정 최상위 계획이에요.",
+          "expert": "개별 공항 사업의 근거가 되지만 예산·타당성 절차를 대신하지는 않아요."
+        },
+        {
+          "id": "feasibility",
+          "name": "타당성 조사",
+          "beginner": "지어도 될 만큼 쓸모가 있는지 따져 보는 거예요.",
+          "intermediate": "수요·비용·효과를 분석해 사업을 할지 판단하는 절차예요.",
+          "expert": "비용편익과 정책성 평가로 재정 투입의 적정성을 검토하는 단계예요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "invest",
+          "life",
+          "current"
+        ],
+        "points": {
+          "invest": [
+            "계획안 단계라 바뀔 수 있어요. 개발 기대가 담긴 소식은 확정·착공 여부를 따로 확인해 보세요."
+          ],
+          "life": [
+            "사는 지역이나 자주 가는 곳의 공항이 포함됐는지 확인해 볼 만해요."
+          ],
+          "current": [
+            "지역 균형과 재정 부담을 둘러싼 논의가 이어질 수 있어요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "realestate-20261207-first-time-buyers",
+      "title": "올해 서울 집 매수 절반 가까이가 '생애 첫 집'",
+      "summary": "올해 1~11월 서울 집합건물 매수에서 생애최초 비중이 48.2%였어요. 2010년 이후 가장 높고 30대가 절반을 넘어요.",
+      "sources": [
+        {
+          "name": "뉴스핌",
+          "title": "내용: 서울 생애최초 매수 비중",
+          "url": "https://www.newspim.com/news/view/20261207000344",
+          "publishedAt": "2026-12-07T10:36:00+09:00"
+        },
+        {
+          "name": "한국경제",
+          "title": "내용: 생애최초 매수 급증과 배경",
+          "url": "https://www.hankyung.com/article/2026120747931",
+          "publishedAt": "2026-12-07T17:42:00+09:00"
+        },
+        {
+          "name": "센머니",
+          "title": "내용: 서울 생애최초 매수 통계",
+          "url": "https://www.senmoney.co.kr/news/articleView.html?idxno=39160",
+          "publishedAt": "2026-12-08T12:10:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T12:10:00+09:00",
+      "field": "realestate",
+      "topics": [
+        "realestate-seoul-apt",
+        "realestate-loan-rate"
+      ],
+      "kind": "market",
+      "highlights": [
+        "생애 첫 집"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "올해 1~11월 서울에서 집합건물(아파트·빌라처럼 호실별로 등기하는 건물)을 산 사람 중 48.2%가 생애최초 매수자였어요. 지난해 38.6%에서 크게 올랐어요."
+        },
+        {
+          "part": "why",
+          "text": "한국경제는 대출 규제에도 집값과 전월세가 함께 오른 점을 배경으로 분석했고, 뉴스핌은 생애최초 구입자에게 주는 정책 대출을 짚었어요. 정부의 공식 원인 설명은 확인되지 않았어요."
+        },
+        {
+          "part": "impact",
+          "text": "생애최초 가운데 30대가 절반 넘게 차지했어요. 지역별로는 노원·성북에서 비중이 높고 강남은 낮았어요."
+        },
+        {
+          "part": "next",
+          "text": "같은 매체(한국경제)의 다른 분석에서는 30대 첫 매수 건수가 8월 이후 줄었어요. 이 흐름이 이어지는지 볼 필요가 있어요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "올해 서울 매수 시장에서 처음 집을 사는 사람의 무게가 커졌다는 뜻이에요.",
+        "intermediate": "대출 조건이 상대적으로 나은 실수요 첫 매수가 거래의 큰 축이 됐다는 신호로 보여요.",
+        "expert": "연간 누적 비중은 높지만 월별 건수는 줄어, 수요 지속성은 별도로 봐야 해요."
+      },
+      "background": {
+        "beginner": "'생애최초'는 지금까지 집을 산 적이 없는 사람이 처음 사는 경우예요. 대출에서 혜택이 있는 경우가 있어요.",
+        "intermediate": "통계는 대법원 등기정보광장의 소유권 이전 등기를 기준으로 해요. 집합건물에는 아파트 외에 연립·오피스텔 등도 들어가요.",
+        "expert": "비중 상승은 분자(첫 매수)뿐 아니라 다른 매수(갈아타기·투자) 위축의 영향도 받을 수 있어, 비중만으로 수요 증가를 단정하기 어려워요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-08",
+          "text": "서울 30대 생애최초 매수 4,860건 (한국경제)",
+          "importance": 1
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-11",
+          "text": "같은 지표 2,870건으로 감소 (한국경제)",
+          "importance": 2
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-07",
+          "text": "1~11월 생애최초 비중 48.2% 보도",
+          "importance": 3
+        }
+      ],
+      "concepts": [
+        {
+          "id": "first-time",
+          "name": "생애최초 매수",
+          "beginner": "태어나서 처음으로 집을 사는 거예요.",
+          "intermediate": "주택을 소유한 적 없는 사람의 첫 매수로, 대출·세금 혜택 대상이 될 수 있어요.",
+          "expert": "정책 금융과 규제 예외의 기준이 되는 구분이라, 거래 구성에 영향을 줘요."
+        },
+        {
+          "id": "collective-building",
+          "name": "집합건물",
+          "beginner": "한 건물 안에 주인이 여럿인 집이에요.",
+          "intermediate": "아파트·연립·오피스텔처럼 호실마다 따로 등기하는 건물이에요.",
+          "expert": "아파트만의 통계가 아니므로 해석할 때 범위를 확인해야 해요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "life",
+          "invest",
+          "current"
+        ],
+        "points": {
+          "life": [
+            "첫 집을 고민한다면 비중 숫자보다 내가 받을 수 있는 대출과 월 상환액을 먼저 확인해 보세요."
+          ],
+          "invest": [
+            "거래 비중과 거래 건수는 다른 지표예요. 둘을 함께 보면 해석이 덜 치우쳐요."
+          ],
+          "current": [
+            "청년층 주거 불안이 매매로 이어지는지 보여 주는 지표예요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "science-env-20261207-roman-first-images",
+      "title": "새 우주망원경 '로만' 첫 사진 공개",
+      "summary": "NASA가 올해 발사한 로만 우주망원경의 첫 관측 사진을 공개했어요. 허블보다 100배 넓은 하늘을 한 번에 담아요.",
+      "sources": [
+        {
+          "name": "NASA",
+          "title": "내용: 로만 첫 사진 공개 예고",
+          "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/",
+          "publishedAt": "2026-12-01T00:00:00+09:00"
+        },
+        {
+          "name": "Space.com",
+          "title": "내용: 로만 우주망원경 첫 사진",
+          "url": "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images",
+          "publishedAt": "2026-12-07T00:00:00+09:00"
+        },
+        {
+          "name": "경향신문",
+          "title": "내용: 로만 첫 관측 영상",
+          "url": "https://www.khan.co.kr/article/202612081519001/",
+          "publishedAt": "2026-12-08T15:19:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T15:19:00+09:00",
+      "field": "science-env",
+      "topics": [
+        "science-env-space"
+      ],
+      "kind": "current",
+      "highlights": [
+        "로만"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 7일(미국 시간) NASA가 낸시 그레이스 로만 우주망원경의 첫 과학 사진을 공개했어요. 용골 성운, 오리온 성운, 우리은하 중심 등이 담겼어요."
+        },
+        {
+          "part": "why",
+          "text": "로만은 8월 30일 발사돼 지구에서 약 150만 km 떨어진 곳에 자리 잡았어요. 망원경 성능을 보여 주고 본격 관측을 앞두고 있어 첫 사진을 내놓은 거예요."
+        },
+        {
+          "part": "impact",
+          "text": "허블보다 100배 넓은 영역을 한 번에 찍어, 큰 하늘 지도를 훨씬 빨리 만들 수 있어요. 외계행성, 암흑물질·암흑에너지 연구가 목표예요."
+        },
+        {
+          "part": "next",
+          "text": "Space.com에 따르면 본격 과학 임무는 내년 1월 시작할 예정이에요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "우주를 '넓게' 보는 새 눈이 제대로 작동한다는 것을 확인했다는 뜻이에요.",
+        "intermediate": "좁고 깊게 보는 망원경을 보완해, 많은 천체를 통계적으로 연구할 수 있게 돼요.",
+        "expert": "광시야 탐사와 코로나그래프 기술 실증이 함께 진행돼, 이후 외계행성 직접 촬영 임무의 기초가 될 수 있어요."
+      },
+      "background": {
+        "beginner": "우주망원경은 대기 밖에서 별을 찍는 카메라예요. 로만은 한 번에 아주 넓게 찍는 것이 특징이에요.",
+        "intermediate": "거울 크기는 허블과 같은 2.4m이고, 3억 화소급 광시야 카메라를 달았어요(Space.com).",
+        "expert": "태양-지구 L2에서 운용하며, 코로나그래프는 별빛을 가려 주변을 관측하는 기술 실증 장비예요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-08-30",
+          "text": "로만 우주망원경 발사",
+          "importance": 2
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-07",
+          "text": "첫 과학 사진 공개 (샌프란시스코 AGU 학회)",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2027-01",
+          "text": "본격 과학 임무 시작 예정",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "wide-field",
+          "name": "광시야 관측",
+          "beginner": "한 번에 넓은 하늘을 찍는 거예요.",
+          "intermediate": "넓은 영역을 동시에 관측해 많은 천체를 빠르게 조사하는 방식이에요.",
+          "expert": "탐사 효율(시야×집광력)이 높아 통계적 우주론 연구에 유리해요."
+        },
+        {
+          "id": "dark-energy",
+          "name": "암흑에너지",
+          "beginner": "우주가 점점 빨리 커지게 하는 정체 모를 힘이에요.",
+          "intermediate": "우주의 가속 팽창을 설명하려고 도입한, 아직 정체를 모르는 에너지예요.",
+          "expert": "팽창 역사와 구조 성장 측정으로 성질을 제약하려는 대상이에요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "interest",
+          "study",
+          "current"
+        ],
+        "points": {
+          "interest": [
+            "공개된 성운 사진을 NASA나 아래 출처에서 직접 크게 보면 재미있어요."
+          ],
+          "study": [
+            "'넓게 보기'와 '깊게 보기'가 과학에서 어떻게 다른 질문을 푸는지 살펴보세요."
+          ],
+          "current": [
+            "올해 우주과학의 큰 이정표 가운데 하나예요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "science-env-20261207-heat-flood-compound",
+      "title": "폭염 뒤 폭우, 온난화가 한반도 위험 4.6배로",
+      "summary": "POSTECH 연구팀이 사람의 영향으로 폭염 직후 폭우가 오는 복합재난 위험이 한반도에서 약 4.6배가 됐다고 분석했어요.",
+      "sources": [
+        {
+          "name": "주간한국",
+          "title": "POSTECH 연구팀 \"223년에 한 번 올 재난, 온난화 3도면 10.6년 주기로\"",
+          "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7197558",
+          "publishedAt": "2026-12-07T10:15:00+09:00"
+        },
+        {
+          "name": "경향신문",
+          "title": "내용: 폭염 뒤 폭우 복합재난 분석",
+          "url": "https://www.khan.co.kr/article/202612071146001/",
+          "publishedAt": "2026-12-07T11:46:00+09:00"
+        },
+        {
+          "name": "서울경제",
+          "title": "“223년에 한번꼴 ‘폭염 뒤 폭우 재난’, 앞으로 10년 주기 우려”",
+          "url": "https://m.sedaily.com/article/20123547",
+          "publishedAt": "2026-12-07T11:53:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-07T11:53:00+09:00",
+      "field": "science-env",
+      "topics": [
+        "science-env-climate"
+      ],
+      "kind": "current",
+      "highlights": [
+        "4.6배"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "POSTECH 연구팀이 폭염 뒤 집중호우가 이어지는 복합재난을 분석해, 사람의 영향이 없을 때보다 한반도 위험이 약 4.6배라고 12월 7일 발표했어요."
+        },
+        {
+          "part": "why",
+          "text": "연구팀은 옥스퍼드대와 함께 많은 기후 모의실험을 돌려, 자연 요인만 있는 경우와 비교했어요. 위험이 커진 주된 원인은 온실가스라고 설명했어요."
+        },
+        {
+          "part": "impact",
+          "text": "지구 기온이 산업화 전보다 3도 오르면, 2020년 여름 같은 재난이 평균 223년에 한 번에서 약 10.6년에 한 번꼴이 될 수 있다는 전망이에요."
+        },
+        {
+          "part": "next",
+          "text": "모의실험에 기반한 추정이라, 다른 연구에서도 비슷한 결과가 나오는지 지켜볼 필요가 있어요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "더위와 비 피해를 따로 대비하는 것으로는 부족할 수 있다는 뜻이에요.",
+        "intermediate": "복합재난을 기준으로 방재 계획을 다시 짜야 한다는 근거가 늘었어요.",
+        "expert": "단일 극한현상보다 연속 발생의 확률 변화를 정량화해, 설계 기준 논의에 쓸 수 있는 결과예요."
+      },
+      "background": {
+        "beginner": "복합재난은 두 가지 이상 재난이 겹치거나 이어서 오는 거예요. 더위에 지친 뒤 큰비가 오면 피해가 커질 수 있어요.",
+        "intermediate": "연구는 2020년 여름 사례를 기준으로 삼았고, 일본 남부와 중국 양쯔강 남부에서도 위험 증가가 나타났어요.",
+        "expert": "25km 해상도의 대규모 앙상블 모의실험이며, 학술지 Weather and Climate Extremes 12월호에 실렸어요. 보도는 대학 발표에 바탕해요."
+      },
+      "timeline": [
+        {
+          "id": "tl-002",
+          "date": "2026-12-07",
+          "text": "POSTECH 연구 결과 발표",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12",
+          "text": "학술지 Weather and Climate Extremes 12월호 게재",
+          "importance": 1
+        }
+      ],
+      "concepts": [
+        {
+          "id": "compound-event",
+          "name": "복합재난",
+          "beginner": "재난이 겹치거나 연달아 오는 거예요.",
+          "intermediate": "여러 극한 현상이 동시에 또는 잇따라 일어나 피해가 커지는 사건이에요.",
+          "expert": "변수 간 의존성을 고려해야 해, 개별 확률을 곱하는 방식으로는 위험을 잘못 추정해요."
+        },
+        {
+          "id": "attribution",
+          "name": "기후 원인 분석",
+          "beginner": "이 재난에 사람 탓이 얼마나 있는지 따져 보는 거예요.",
+          "intermediate": "인간 영향이 있는 세계와 없는 세계를 모의해 발생 확률을 비교해요.",
+          "expert": "극한현상 귀속 연구로, 모델 편향과 앙상블 크기가 불확실성을 좌우해요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "life",
+          "study",
+          "current"
+        ],
+        "points": {
+          "life": [
+            "폭염 특보 뒤 큰비 예보가 이어질 때는 침수·산사태 대비를 함께 챙기면 좋아요."
+          ],
+          "study": [
+            "'몇 배 위험'이 무엇과 비교한 값인지 확인하는 습관을 기를 수 있어요."
+          ],
+          "current": [
+            "기후 적응 정책을 논의할 때 자주 인용될 만한 결과예요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "humanities-20261207-anne-carson-lecture",
+      "title": "노벨문학상 앤 카슨, 이름 없는 '누구'를 말하다",
+      "summary": "캐나다 시인 앤 카슨이 노벨 강연에서 전쟁과 권력의 큰 이야기 뒤에 가려진 개인들을 불러냈어요. 시상식은 12월 10일이에요.",
+      "sources": [
+        {
+          "name": "인천투데이",
+          "title": "내용: 앤 카슨 작품의 국내 출간",
+          "url": "https://www.incheontoday.com/news/articleView.html?idxno=325800",
+          "publishedAt": "2026-11-03T00:00:00+09:00"
+        },
+        {
+          "name": "뉴스1",
+          "title": "내용: 앤 카슨 노벨문학상 강연",
+          "url": "https://www.news1.kr/life-culture/book/6379801",
+          "publishedAt": "2026-12-08T15:25:00+09:00"
+        },
+        {
+          "name": "경향신문",
+          "title": "내용: 'Kinds of Who' 강연",
+          "url": "https://www.khan.co.kr/article/202612081610001/",
+          "publishedAt": "2026-12-08T16:10:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T16:10:00+09:00",
+      "field": "humanities",
+      "topics": [
+        "humanities-literature-books"
+      ],
+      "kind": "concept",
+      "highlights": [
+        "앤 카슨"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 7일(현지시간) 앤 카슨이 스톡홀름 스웨덴 한림원에서 노벨문학상 강연을 했어요. 제목은 'Kinds of Who'였고 10여 분의 시 같은 연설이었어요."
+        },
+        {
+          "part": "why",
+          "text": "카슨은 호메로스가 쓴 '누구'라는 말에서 출발했어요. 사람을 뭉뚱그려 부르면 개별성이 지워지고 해치기도 쉬워진다는 문제를 짚으며, 평범한 인물들을 살피자고 했어요."
+        },
+        {
+          "part": "impact",
+          "text": "고전을 지금의 폭력과 권력을 생각하는 거울로 읽게 해 주는 강연이에요."
+        },
+        {
+          "part": "next",
+          "text": "시상식은 12월 10일 스톡홀름 콘서트홀에서 열려요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "사람을 '어떤 부류'가 아니라 한 사람으로 보는 일이 왜 중요한지 묻는 강연이에요.",
+        "intermediate": "고전 연구자인 시인이 언어의 일반화와 폭력의 관계를 문학으로 보여 줬어요.",
+        "expert": "고전과의 대화를 통해 형식을 새로 만들어 온 작품 세계가 강연 방식에도 드러나요."
+      },
+      "background": {
+        "beginner": "앤 카슨은 76세의 캐나다 시인이자 고대 그리스 문학 연구자예요. 올해 10월 8일 노벨문학상 수상자로 발표됐어요.",
+        "intermediate": "한림원은 고전 전통과 놀이하듯 대화하며 새로운 형식을 만든 점을 수상 이유로 들었어요.",
+        "expert": "시·산문·번역·비평의 경계를 넘는 작가로, 국내에서는 난다 출판사가 작품을 소개해 왔어요(인천투데이)."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-10-08",
+          "text": "노벨문학상 수상자 발표",
+          "importance": 2
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-07",
+          "text": "스웨덴 한림원 수상 강연",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-10",
+          "text": "시상식 예정",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "nobel-lecture",
+          "name": "노벨 강연",
+          "beginner": "상을 받는 사람이 시상식 전에 하는 연설이에요.",
+          "intermediate": "수상자가 자기 작업과 생각을 밝히는 공식 강연이에요.",
+          "expert": "작가의 시학을 직접 확인할 수 있는 1차 텍스트로 읽혀요."
+        },
+        {
+          "id": "homer",
+          "name": "호메로스",
+          "beginner": "아주 오래전 그리스의 이야기 시인이에요.",
+          "intermediate": "'일리아스'와 '오디세이아'의 작가로 전해지는 고대 그리스 시인이에요.",
+          "expert": "구전 서사 전통과 저자 문제를 함께 안고 있는 서양 서사시의 출발점이에요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "study",
+          "interest",
+          "current"
+        ],
+        "points": {
+          "study": [
+            "'일리아스'에서 이름이 스쳐 지나가는 인물들을 눈여겨보며 읽어 보세요."
+          ],
+          "interest": [
+            "카슨의 국내 번역본으로 작품을 먼저 만나 볼 수 있어요."
+          ],
+          "current": [
+            "올해 노벨 주간에 화제가 되는 문학 이야기예요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "humanities-20261207-novel-bestseller",
+      "title": "올해 서점은 소설의 해, 1위 '프로젝트 헤일메리'",
+      "summary": "교보문고와 예스24의 올해 베스트셀러 1위가 모두 SF소설 '프로젝트 헤일메리'였어요. 영화 개봉과 팬덤의 영향이 컸어요.",
+      "sources": [
+        {
+          "name": "더리포트",
+          "title": "‘프로젝트 헤일메리’ 3관왕···2026 연간 베스트셀러",
+          "url": "https://www.thereport.co.kr/news/articleView.html?idxno=93916",
+          "publishedAt": "2026-12-01T15:40:00+09:00"
+        },
+        {
+          "name": "뉴스탭",
+          "title": "신간보다 강했던 오래된 책의 힘… 2026년 베스트셀러 10권 중 9권이 구간",
+          "url": "https://www.newstap.co.kr/news/articleView.html?idxno=338713",
+          "publishedAt": "2026-12-01T11:50:00+09:00"
+        },
+        {
+          "name": "경향신문",
+          "title": "내용: 교보문고 연간 베스트셀러 소설 강세",
+          "url": "https://www.khan.co.kr/article/202612071122001/",
+          "publishedAt": "2026-12-07T11:22:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-07T11:22:00+09:00",
+      "field": "humanities",
+      "topics": [
+        "humanities-literature-books"
+      ],
+      "kind": "current",
+      "highlights": [
+        "프로젝트 헤일메리"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "올해 교보문고와 예스24의 베스트셀러 1위는 모두 앤디 위어의 SF소설 '프로젝트 헤일메리'였어요. 교보문고는 상위 10권 중 8권이 소설이었어요."
+        },
+        {
+          "part": "why",
+          "text": "보도에 따르면 3월 영화 개봉이 판매를 크게 끌어올렸고, 팬덤도 힘을 보탰어요. 예스24에서는 상위 10종 중 9종이 올해 전에 나온 책이었어요."
+        },
+        {
+          "part": "impact",
+          "text": "신간보다 영상화나 입소문으로 다시 주목받은 책이 강했어요. 예스24의 소설·시·희곡 판매는 13.9% 늘었어요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "영화나 화제성이 오래된 책을 다시 읽게 만드는 힘이 컸다는 뜻이에요.",
+        "intermediate": "신간 효과보다 영상화·팬덤이 판매를 이끄는 흐름이 뚜렷했어요.",
+        "expert": "구간 의존과 매체 연동 판매가 커지면, 신간 발굴의 어려움이 함께 거론될 수 있어요."
+      },
+      "background": {
+        "beginner": "베스트셀러는 많이 팔린 책 순위예요. 서점마다 따로 집계해요.",
+        "intermediate": "교보문고에서 외국 소설이 연간 1위를 한 것은 2014년 이후 처음이에요. 2위는 '싯다르타', 3위는 '모순'이었어요.",
+        "expert": "서점별 집계 기간과 대상(종이책·전자책)이 달라 수치를 직접 비교하기는 어려워요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-03",
+          "text": "'프로젝트 헤일메리' 영화 개봉",
+          "importance": 2
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-01",
+          "text": "예스24 연간 베스트셀러 발표 보도",
+          "importance": 2
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-07",
+          "text": "교보문고 연간 베스트셀러 보도",
+          "importance": 3
+        }
+      ],
+      "concepts": [
+        {
+          "id": "backlist",
+          "name": "구간",
+          "beginner": "나온 지 좀 된 책이에요.",
+          "intermediate": "새로 나온 신간이 아닌 기존 출간 도서를 말해요.",
+          "expert": "출판사 매출의 안정 기반이지만 비중이 커지면 신간 시장 위축 신호일 수 있어요."
+        },
+        {
+          "id": "screen-sellers",
+          "name": "미디어셀러",
+          "beginner": "영화나 방송 덕분에 잘 팔리게 된 책이에요.",
+          "intermediate": "영상물·방송·SNS 노출로 판매가 급증한 책이에요.",
+          "expert": "외부 콘텐츠 주기에 판매가 종속되는 특성이 있어요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "interest",
+          "study",
+          "current"
+        ],
+        "points": {
+          "interest": [
+            "올해 화제작 중 안 읽은 소설을 하나 골라 보는 것도 좋아요."
+          ],
+          "study": [
+            "고전·구간이 다시 팔리는 이유를 생각해 보면 독서 흐름이 보여요."
+          ],
+          "current": [
+            "콘텐츠 산업에서 영상과 책이 서로 밀어주는 흐름이에요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "industry-20261208-czech-dukovany-briefing",
+      "title": "체코 원전, 주설비 공사 업체 뽑기 첫 설명회",
+      "summary": "한수원이 체코 두코바니 원전 5·6호기의 주설비 시공 입찰을 앞두고 국내 기업 대상 첫 설명회를 열어요.",
+      "sources": [
+        {
+          "name": "아이뉴스24",
+          "title": "내용: 냉각탑 입찰 현장설명회",
+          "url": "https://m.inews24.com/v/2028802",
+          "publishedAt": "2026-11-20T00:00:00+09:00"
+        },
+        {
+          "name": "데일리안",
+          "title": "한수원, 체코 두코바니 원전 냉각탑 입찰 현장설명회 성료",
+          "url": "https://www.dailian.co.kr/news/view/1717703/",
+          "publishedAt": "2026-11-20T11:17:00+09:00"
+        },
+        {
+          "name": "뉴시스",
+          "title": "내용: 주설비 시공 첫 사전설명회",
+          "url": "https://www.newsis.com/view/NISX20261208_0003899931",
+          "publishedAt": "2026-12-08T14:59:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-08T14:59:00+09:00",
+      "field": "industry",
+      "topics": [
+        "industry-energy"
+      ],
+      "kind": "industry",
+      "highlights": [
+        "체코 원전"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "한국수력원자력(한수원)이 12월 10일 체코 두코바니 원전 5·6호기 주설비(원자로 건물 등 핵심 시설) 시공의 첫 입찰 사전설명회를 열어요. 원래 1월에서 앞당겨졌어요(뉴시스)."
+        },
+        {
+          "part": "why",
+          "text": "원전을 실제로 지을 시공사를 정해야 착공할 수 있어서예요. 뉴시스에 따르면 두산에너빌리티, 현대건설, 대우건설, 한전기술 등이 초청 대상에 들었고, 대우건설은 앞선 협상이 결렬된 바 있어요."
+        },
+        {
+          "part": "impact",
+          "text": "국내 건설·기자재 기업에는 큰 일감의 문이 열리는 단계예요. 다만 구체적인 조건은 이후 본입찰에서 정해져요."
+        },
+        {
+          "part": "next",
+          "text": "냉각탑 계약은 내년 상반기 목표이고, 2029년 착공해 5호기는 2037년, 6호기는 2038년 운영이 목표예요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "체코 원전 사업이 계약을 넘어 '누가 지을지' 정하는 단계로 가고 있다는 뜻이에요.",
+        "intermediate": "주설비 시공권 배분이 국내 원전 업계의 수주 실적을 좌우하게 돼요.",
+        "expert": "시공 컨소시엄 구성과 현지화 요구, 일정 관리가 사업 수익성의 변수예요."
+      },
+      "background": {
+        "beginner": "한국은 체코에 새 원자력발전소 2기를 짓는 사업을 맡았고, 한수원이 이끌어요.",
+        "intermediate": "원전 사업은 설계·기자재·시공이 나뉘어 계약돼요. 냉각탑 입찰은 먼저 진행 중이에요.",
+        "expert": "냉각탑에는 두 컨소시엄(MVM EGI-Metrostav, JC Hamon-Hochtief)이 참여하는 것으로 보도됐어요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-10-26",
+          "text": "냉각탑 건설 입찰 개시",
+          "importance": 1
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-11-18",
+          "text": "냉각탑 입찰 현장설명회 (18~19일)",
+          "importance": 1
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12-10",
+          "text": "주설비 시공 첫 입찰 사전설명회 예정",
+          "importance": 3
+        }
+      ],
+      "concepts": [
+        {
+          "id": "main-construction",
+          "name": "주설비 공사",
+          "beginner": "발전소에서 가장 중요한 부분을 짓는 일이에요.",
+          "intermediate": "원자로 건물·터빈 건물 등 핵심 시설의 시공이에요.",
+          "expert": "공정 비중과 위험이 커 시공 컨소시엄 구성과 책임 분담이 핵심이에요."
+        },
+        {
+          "id": "pre-bid",
+          "name": "입찰 사전설명회",
+          "beginner": "공사를 맡을 회사를 뽑기 전에 미리 설명하는 자리예요.",
+          "intermediate": "본입찰 전에 사업 내용과 절차를 안내하는 행사예요.",
+          "expert": "비밀유지 약정 아래 범위·조건을 공유해 참여 의향을 확인하는 단계예요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "work",
+          "invest",
+          "current"
+        ],
+        "points": {
+          "work": [
+            "원전 공급망에 있는 회사라면 본입찰 조건과 일정을 확인해 둘 만해요."
+          ],
+          "invest": [
+            "설명회 참여가 수주를 뜻하지는 않아요. 본계약 여부를 따로 확인해 보세요."
+          ],
+          "current": [
+            "에너지 안보와 원전 수출 흐름을 함께 볼 수 있는 사안이에요."
+          ]
+        }
+      }
+    },
+    {
+      "id": "industry-20261202-ev-production-tax-credit",
+      "title": "국내서 만든 전기차에 세금 깎아주는 법 통과",
+      "summary": "전기차·이차전지·반도체 등 7개 분야를 국내에서 생산하면 세금을 덜어 주는 법 개정안이 국회를 통과했어요.",
+      "sources": [
+        {
+          "name": "머니투데이",
+          "title": "내용: 국내생산 세액공제와 전기차",
+          "url": "https://www.mt.co.kr/economy/2026/12/01/2026113018540478049",
+          "publishedAt": "2026-12-01T00:00:00+09:00"
+        },
+        {
+          "name": "뉴스1",
+          "title": "내용: 조특법 개정안 국회 통과",
+          "url": "https://www.news1.kr/politics/assembly/6374006",
+          "publishedAt": "2026-12-02T21:30:40+09:00"
+        },
+        {
+          "name": "서울경제TV",
+          "title": "내용: 국내생산 세액공제 대상 7개 분야",
+          "url": "https://www.sentv.co.kr/article/view/sentv202612030008",
+          "publishedAt": "2026-12-03T00:00:00+09:00"
+        }
+      ],
+      "publishedAt": "2026-12-03T00:00:00+09:00",
+      "field": "industry",
+      "topics": [
+        "industry-battery-ev"
+      ],
+      "kind": "industry",
+      "highlights": [
+        "전기차"
+      ],
+      "isSample": false,
+      "madeBy": "brief",
+      "brief": [
+        {
+          "part": "what",
+          "text": "12월 2일 국회가 국내생산 세액공제를 담은 조세특례제한법 개정안을 통과시켰어요. 전기차, 이차전지, 반도체 등 7개 분야가 대상이에요."
+        },
+        {
+          "part": "why",
+          "text": "전기차는 8월 정부안에는 없었는데, 국회에서 중국산 전기차에 대응하자며 추가했어요. 국내에서 만들 이유를 세금으로 보태려는 취지예요."
+        },
+        {
+          "part": "impact",
+          "text": "수출분은 빠지고, 국내 생산·판매를 늘리는 데 초점이 있어요. 얼마를 깎아 줄지 계산 기준은 아직 정해지지 않았어요."
+        },
+        {
+          "part": "next",
+          "text": "재정경제부가 12월 중 전담팀을 꾸려 세부 기준을 정할 예정이에요."
+        }
+      ],
+      "whyItMatters": {
+        "beginner": "어디서 만드느냐가 세금 혜택을 가르게 됐다는 뜻이에요.",
+        "intermediate": "투자 중심 지원에 더해 생산량에 연동한 지원이 도입돼, 기업의 생산지 선택에 영향을 줄 수 있어요.",
+        "expert": "공제 단위·요건 설계와 통상 규범 정합성이 실효성을 좌우할 거예요."
+      },
+      "background": {
+        "beginner": "세액공제는 내야 할 세금에서 일정 금액을 빼 주는 거예요.",
+        "intermediate": "대상은 태양광, 풍력, 이차전지, 반도체, 핵심소재, AI 로봇 부품, 전기차예요.",
+        "expert": "생산 연동형 지원은 해외 주요국의 산업 보조금 경쟁 속에서 도입되는 제도예요. 세부 수치는 시행령 단계에서 확인해야 해요."
+      },
+      "timeline": [
+        {
+          "id": "tl-001",
+          "date": "2026-08",
+          "text": "정부 세법 개정안 발표, 전기차는 빠짐",
+          "importance": 1
+        },
+        {
+          "id": "tl-002",
+          "date": "2026-12-02",
+          "text": "국회 본회의 통과",
+          "importance": 3
+        },
+        {
+          "id": "tl-003",
+          "date": "2026-12",
+          "text": "재정경제부 전담팀 구성 예정",
+          "importance": 2
+        }
+      ],
+      "concepts": [
+        {
+          "id": "production-credit",
+          "name": "국내생산 세액공제",
+          "beginner": "우리나라에서 만들면 세금을 깎아 주는 거예요.",
+          "intermediate": "국내에서 생산해 판 물량을 기준으로 법인세 등을 덜어 주는 제도예요.",
+          "expert": "설비투자 공제와 달리 산출량에 연동해, 가동률과 현지 생산을 직접 유인해요."
+        },
+        {
+          "id": "tax-act",
+          "name": "조세특례제한법",
+          "beginner": "특정한 경우에 세금을 줄여 주는 법이에요.",
+          "intermediate": "정책 목적의 세금 감면을 모아 정한 법이에요.",
+          "expert": "일몰과 요건이 있는 특례 규정의 모음으로, 시행령에서 세부가 정해져요."
+        }
+      ],
+      "forYou": {
+        "fitOrder": [
+          "life",
+          "work",
+          "current"
+        ],
+        "points": {
+          "life": [
+            "전기차 값이 바로 내려간다는 뜻은 아니에요. 구매 보조금과는 다른, 기업 대상 제도예요."
+          ],
+          "work": [
+            "관련 업종이라면 12월 이후 나올 세부 요건을 확인해 두세요."
+          ],
+          "current": [
+            "산업을 지키려는 각국의 지원 경쟁 흐름 속에서 볼 수 있어요."
+          ]
+        }
       }
     }
   ]

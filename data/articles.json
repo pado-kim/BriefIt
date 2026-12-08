@@ -279,18 +279,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313777_web.jpg?rnd=20261208140821"
     },
     {
-      "id": "206dcc5be144",
-      "title": "최태원·최창원·이태성 등 총수일가, 경영진 보수 심의 위원회 참여…상장사 5곳",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900159",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T14:12:09+09:00",
-      "summary": "경영진의 성과 평가와 보수 수준 등을 심의하는 이사회 내 위원회에 총수일가가 참여한 대기업집단 상장사는 SK·SK디스커버리·세아베스틸지주·LS증권·대우건설 등 5곳으로 확인됐다. 8일 공정거래위원회에 따르면 지난해 5월2일부터 올해 5월1일까지 총수일가가 보상위원회 또…",
-      "imageUrl": "https://image.newsis.com/2026/11/15/NISI20261115_0002292244_web.jpg?rnd=20261115093414"
-    },
-    {
       "id": "566c4932f215",
       "title": "베리실리콘, AIVP9000으로 AI 영상 처리 고도화 실현하며 지능형 화질 개선으로 화질의 한계 재정의",
       "link": "https://zdnet.co.kr/view/?no=20261208141002",
@@ -351,18 +339,6 @@
       "imageUrl": "https://image.zdnet.co.kr/2026/12/08/530203a52ff307b25171d9d4163ac989.jpg"
     },
     {
-      "id": "74e8ffedaff9",
-      "title": "커지는 증안펀드, 금융사 곳간 괜찮을까…건전성 영향은 없나",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900255",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T13:59:00+09:00",
-      "summary": "증권시장안정펀드(증안펀드) 가동과 규모 확대 논의가 본격화되면서 금융권의 출자 여력과 건전성 영향에 관심이 쏠린다. 금융사들은 시장 안정화에 동참하는 동시에 출자 확대에 따른 자본비율 하락과 건전성 부담도 고려해야 하는 상황이다. 다만 출자 약정액에 적용되는 위험가중치…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0021559927_web.jpg?rnd=20261208091404"
-    },
-    {
       "id": "6e6eb25fb8c4",
       "title": "최대 6000m 잠수하는 中 수중로봇…\"1000번째 잠수 성공\"",
       "link": "https://zdnet.co.kr/view/?no=20261208105236",
@@ -411,18 +387,6 @@
       "imageUrl": "https://image.newsis.com/2026/11/23/NISI20261123_0021543113_web.jpg?rnd=20261123153718"
     },
     {
-      "id": "4a3db8b8adb3",
-      "title": "대신증권, 연말 고객 감사 이벤트…2026명에 경품 준다",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900191",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T13:22:25+09:00",
-      "summary": "대신증권은 올해 국내주식과 펀드를 매수한 고객을 대상으로 오는 24일까지 '연말 감사 이벤트'를 실시한다고 8일 밝혔다. 이번 이벤트는 올해 국내주식이나 펀드(MMF 제외)를 한 차례 이상 매수한 고객이라면 누구나 참여할 수 있다. MMF(머니마켓펀드)는 기업어음(CP…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313684_web.jpg?rnd=20261208130642"
-    },
-    {
       "id": "866d60015a85",
       "title": "소프트프릭, AI 모델 프라이버시 진단 특허 5건 등록",
       "link": "https://zdnet.co.kr/view/?no=20261208130729",
@@ -433,42 +397,6 @@
       "publishedAt": "2026-12-08T13:07:29+09:00",
       "summary": "API 거버넌스 전문기업 소프트프릭(대표 김동철)은 인공지능(AI) 모델 응답을 분석해 학습 데이터와 민감정보의 노출 위험을 진단하는 기술로 특허 5건을 등록했다고 7일 밝혔다. 회사는 자체 AI 보안 연구 성과와 기존 API 관리·보안 기술을 결합해 AI 게이트웨이와…",
       "imageUrl": "https://image.zdnet.co.kr/2026/12/08/2859ef0f38acf7468095d7edea570758.png"
-    },
-    {
-      "id": "67324d24df95",
-      "title": "파이오링크-망고부스트, 'AI 팩토리 보안' 협력",
-      "link": "https://zdnet.co.kr/view/?no=20261208125705",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T12:57:05+09:00",
-      "summary": "파이오링크(대표 조영철)와 망고부스트(대표 김장우)가 AI 인프라 보안 강화 및 공동 사업 확대를 위한 업무협약(MOU)을 체결했다.최근 기업과 공공기관의 AI 도입이 확대하면서 고성능 인프라뿐 아니라 이를 안전하고 안정적으로 운영하기 위한 네트워크·보안 기술 중요성도…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/08/bf05a704d0642c4daa0e03c8bab572ac.jpg"
-    },
-    {
-      "id": "be38aaf0c9d8",
-      "title": "왕중식 한국IBM 컨설팅 \"AI는 돈 버는 곳부터…전환은 CEO가 이끌어야\"",
-      "link": "https://zdnet.co.kr/view/?no=20261208113551",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T12:28:48+09:00",
-      "summary": "\"AI로 인건비를 줄인다고 하지만 정작 토큰 비용은 계속 올라갑니다. 그러니 AI 투자가 성과로 어떻게 이어지는지 알 수 없는 거죠. 실제로 수익이 나는 곳에 먼저 AI를 도입해야 투자했을 때 얼마가 돌아오는지 보입니다.\"왕중식 한국IBM 컨설팅 대표는 최근 서울 여의…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/08/0f5a3ea15d92b215b0d3634d7b43adaf.jpg"
-    },
-    {
-      "id": "c539d9b404f2",
-      "title": "라온시큐어 '원해커·원태그', AI 제품·서비스 확인서 획득",
-      "link": "https://zdnet.co.kr/view/?no=20261208121027",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T12:19:53+09:00",
-      "summary": "라온시큐어의 AI 모의해킹 솔루션 원해커(OneHacker)와 데이터 보안등급 자동분류 솔루션 원태그(OneTag)가 AI의 학습과 추론 특성, 제품 핵심 기능에 대한 기여도 등을 종합적으로 심사하는 한국인공지능·소프트웨어산업협회(KOSA)의 확인 심사를 통과해 확인서…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/08/80683afa8fa6f0068bb5beda930b6f38.jpg"
     },
     {
       "id": "079a8df8ef7d",
@@ -495,78 +423,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313630_web.jpg?rnd=20261208114023"
     },
     {
-      "id": "7895f574a8dd",
-      "title": "보험사 금리위험·자본증권 만기 공개…경영공시 강화한다",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900039",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T12:00:00+09:00",
-      "summary": "보험사의 재무건전성과 위험관리 수준을 파악할 수 있는 경영공시 항목이 확대된다. 자산·부채 듀레이션갭과 주가 변동에 따른 지급여력비율 변화, 후순위채 등 자본증권의 만기와 자본인정액까지 공개 대상에 포함된다. 보험부채 평가에 활용되는 담보별 보험금 예실차와 사업비 예실…",
-      "imageUrl": "https://image.newsis.com/2026/03/11/NISI20260311_0021204512_web.jpg?rnd=20260311143849"
-    },
-    {
-      "id": "ba9d20c30f40",
-      "title": "LG에너지솔루션 \"사이버 공격에 멈춘 국내외 공장 대부분 가동 재개\"",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900127",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:50:02+09:00",
-      "summary": "LG에너지솔루션이 외부 사이버 공격으로 가동을 중단했던 국내외 생산시설의 생산을 대부분 재개했다. 지난 6일 생산 중단 이후 이틀 만으로, 회사는 생산시설별 안전성 점검을 거쳐 순차적으로 가동을 정상화하고 있다. 8일 금융감독원 전자공시시스템에 따르면 LG에너지솔루션은…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0021559111_web.jpg?rnd=20261207134957"
-    },
-    {
-      "id": "4f46d5448b3e",
-      "title": "낮에도 열린 나스닥…'23시간 거래' 첫날부터 서학개미 매매 늘었다",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900118",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:42:09+09:00",
-      "summary": "미국 나스닥 등 주요 정규 거래소가 하루 23시간 거래 체제에 돌입한 첫날, 국내 낮 시간대 '서학개미'(미국 주식에 투자하는 국내 개인투자자)의 매매가 늘어난 것으로 나타났다. 기존 대체거래소(ATS)가 아닌 미국 정규 거래소 호가창에서 직접 거래할 수 있게 되면서…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0021559283_web.jpg?rnd=20261207153058"
-    },
-    {
-      "id": "b1904add3413",
-      "title": "맥쿼리증권, 홍광표 리서치본부장 선임",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900097",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:35:46+09:00",
-      "summary": "맥쿼리증권은 신임 리서치본부장에 홍광표 애널리스트를 선임했다고 8일 밝혔다. 홍 신임 본부장은 아시아 지역에서 한국과 일본 자동차 산업을 동시에 담당하는 소수의 애널리스트 중 한 명으로, 2014년 7월 맥쿼리증권에 합류해 자동차, 조선, 엔지니어링, 건설, 2차전지…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313611_web.jpg?rnd=20261208113152"
-    },
-    {
-      "id": "4e297e02a0d4",
-      "title": "스마트공장 노리는 해킹…LG엔솔 사태에 車·반도체까지 K제조업 '보안 비상'",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900029",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:25:15+09:00",
-      "summary": "국내 배터리 업계에서 발생한 사이버 공격으로 글로벌 생산라인 가동이 중단되면서 제조업계 전반에 보안 경계감이 높아지고 있다. 스마트공장 확산으로 생산설비와 정보기술(IT) 시스템 간 연결이 확대된 가운데 완성차와 반도체, 배터리 등 업계는 자체 보안 체계를 점검하고 외…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0021559106_web.jpg?rnd=20261207134957"
-    },
-    {
-      "id": "ed167a86af4d",
-      "title": "신한금융, 임직원 출퇴근길 대중교통 이용도 탄소 감축 실적으로",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900011",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:20:42+09:00",
-      "summary": "신한금융그룹은 '신한 그린인덱스(Green Index)'에 신한카드의 교통 데이터를 연계해 임직원들의 대중교통 이용 실적을 탄소 감축 실적으로 반영한다고 8일 밝혔다. 신한 그린인덱스는 임직원의 업무 과정에서 발생하는 개인별 탄소배출량을 측정하고 등급을 매겨 자발적인…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313549_web.jpg?rnd=20261208110055"
-    },
-    {
       "id": "4af053bfcdfa",
       "title": "부동산마케팅협회, 343개사 참여 프롭테크포럼과 AI 전환 협약",
       "link": "https://www.hankyung.com/article/202612086265i",
@@ -577,30 +433,6 @@
       "publishedAt": "2026-12-08T11:12:30+09:00",
       "summary": "",
       "imageUrl": null
-    },
-    {
-      "id": "0a4499d3daf4",
-      "title": "엠오티, 무역의 날 '천만불 수출의 탑' 수상",
-      "link": "https://www.newsis.com/view/NISX20261208_0003900012",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T11:04:12+09:00",
-      "summary": "이차전지 조립 설비 전문 기업 엠오티는 지난 4일 열린 '제63회 무역의 날' 기념식에서 '천만불 수출의 탑'을 수상했다고 8일 밝혔다. 엠오티는 주요 고객사의 해외 플랜트 설비 투자 확대와 맞물려 증설·라인 고도화용 설비 공급을 이어가며 수출 외형을 키운 결과 수출의…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313552_web.jpg?rnd=20261208110136"
-    },
-    {
-      "id": "e105c9a80e27",
-      "title": "배럴, 컴포트랩 592억에 인수…수영복 넘어 언더웨어로 사업 확장",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899956",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T10:55:13+09:00",
-      "summary": "워터스포츠 브랜드 배럴이 기능성 언더웨어 브랜드 컴포트랩을 인수하며 사업 영역을 넓힌다. 계절성이 강한 수영복 중심 사업 구조에서 벗어나 연중 수요가 이어지는 언더웨어를 새로운 성장축으로 확보하고, 멀티 브랜드 체제를 통해 외형과 수익성을 동시에 끌어올린다는 전략이다.…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313398_web.jpg?rnd=20261208094726"
     },
     {
       "id": "95138f02e2ac",
@@ -615,42 +447,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313433_web.jpg?rnd=20261208100859"
     },
     {
-      "id": "5b1348fb37e5",
-      "title": "\"호빵도 퀵커머스로 즐긴다\" 삼립호빵, 온라인 매출 전년比 31%↑",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899837",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T10:10:28+09:00",
-      "summary": "삼립은 겨울철 대표 간식인 삼립호빵이 편의점과 대형마트를 넘어 퀵커머스 등 온라인 유통 채널에서도 판매 호조를 보이고 있다고 8일 밝혔다. 삼립에 따르면 지난달부터 이달 첫째 주까지 삼립호빵의 온라인 누적 매출은 전년 동기 대비 31% 증가했다. 채널별로는 배달의민족의…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313417_web.jpg?rnd=20261208095653"
-    },
-    {
-      "id": "6f7429ac7755",
-      "title": "해킹 여파 딛고 49시간 만에 생산 87% 복구한 LG엔솔…100% 시점은 언제?",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899825",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T10:00:40+09:00",
-      "summary": "사이버 공격 여파로 글로벌 생산시설 15곳의 가동을 전면 중단했던 LG에너지솔루션이 8일 현재 13곳의 생산을 재개했다. 남은 2곳인 인도네시아 카라왕 합작법인과 중국 남경(난징) 2공장도 복구 작업이 진행 중으로, 이르면 내일 오전 글로벌 생산시설 전체가 정상화될 전…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0021559105_web.jpg?rnd=20261207134957"
-    },
-    {
-      "id": "7175c2e3f573",
-      "title": "LG전자, CES 2027서 크기 줄이고 음향 키운 '사운드 스위트' 신제품 공개",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899612",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T10:00:00+09:00",
-      "summary": "LG전자가 공간 맞춤형 홈 오디오 시스템 'LG 사운드 스위트'에 크기를 줄인 신제품을 추가하고 입체 음향 지원 범위를 확대한다. LG전자는 다음달 미국 라스베이거스에서 열리는 세계 최대 가전·정보기술(IT) 전시회 'CES 2027'에서 사운드바(H5)와 서브우퍼(W…",
-      "imageUrl": "https://image.newsis.com/2026/12/08/NISI20261208_0002313256_web.jpg?rnd=20261208083503"
-    },
-    {
       "id": "32706701272c",
       "title": "IPARK현대산업개발, 강변강서에 '원타워' 제안",
       "link": "https://www.hankyung.com/article/202612085844i",
@@ -661,42 +457,6 @@
       "publishedAt": "2026-12-08T09:44:13+09:00",
       "summary": "",
       "imageUrl": null
-    },
-    {
-      "id": "36c95dd913bd",
-      "title": "흔들리는 제조업…뿌리기업 40% \"영업이익 감소\"",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899716",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T09:27:39+09:00",
-      "summary": "국내 중소 뿌리기업 5곳 중 2곳은 최근 3년간 영업이익이 감소했다는 조사 결과가 나왔다. 8일 중소기업중앙회(중기중앙회)가 지난 10월 1일부터 일주일간 뿌리산업 영위 중소기업 503개사를 대상으로 실시한 '뿌리산업 현장애로 및 정책수요 실태조사'에 따르면, 전체의…",
-      "imageUrl": "https://image.newsis.com/2026/03/31/NISI20260331_0021228887_web.jpg?rnd=20260331133500"
-    },
-    {
-      "id": "c01377c8ba9d",
-      "title": "한겨울에 아이스크림 불티…CU, 12월 얼음·아이스커피 매출 역대 최대",
-      "link": "https://www.newsis.com/view/NISX20261208_0003899518",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T09:16:37+09:00",
-      "summary": "12월에 접어들었지만 낮 기온이 초여름 수준까지 오르는 이례적인 날씨가 이어지면서 편의점에서는 아이스크림과 얼음, 아이스커피 등 여름철 상품이 때아닌 특수를 누리고 있다. 한겨울에도 차가운 음료와 디저트를 찾는 소비자가 늘면서 편의점의 계절 상품 판매 공식도 달라지는…",
-      "imageUrl": "https://image.newsis.com/2026/12/06/NISI20261206_0021557892_web.jpg?rnd=20261206154736"
-    },
-    {
-      "id": "01a175557d97",
-      "title": "Claude likes to silently change your contracts",
-      "link": "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
-      "source": "The Register",
-      "sourceId": "theregister-ai",
-      "field": "robot-ai",
-      "lang": "en",
-      "publishedAt": "2026-12-08T08:52:05+09:00",
-      "summary": "When asked to write legalese, Anthropic's models are more likely to treat a spec as a mere starting point",
-      "imageUrl": "https://image.theregister.com/?imageId=259713&width=800"
     },
     {
       "id": "46b2a4b20601",
@@ -723,30 +483,6 @@
       "imageUrl": null
     },
     {
-      "id": "80ab7e68dfd0",
-      "title": "16년만 복간…'페미니즘 이후의 문학' [신간]",
-      "link": "https://www.newsis.com/view/NISX20261207_0003899188",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T07:00:00+09:00",
-      "summary": "\"페미니즘 비평의 기본적인 교의는 무엇인가? 페미니즘은 문학에 관한 우리의 생각을 어떻게 변화시켰는가? 돌이켜보건대 이런 방법 중에서 여전히 옹호할 것은 무엇인가? 무엇을 수정하고, 개선하고, 버려야 할 것인가?\"(16쪽) 문학이론가이자 문화연구자 리타 펠스키 미국 버…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0002313058_web.jpg?rnd=20261207171321"
-    },
-    {
-      "id": "a713c60083a8",
-      "title": "AI giants try to solve problem of too many agent standards by creating yet another standards group",
-      "link": "https://www.theregister.com/ai-and-ml/2026/12/07/ai-giants-try-to-solve-problem-of-too-many-agent-standards-by-creating-yet-another-standards-group/5315144",
-      "source": "The Register",
-      "sourceId": "theregister-ai",
-      "field": "robot-ai",
-      "lang": "en",
-      "publishedAt": "2026-12-08T06:47:42+09:00",
-      "summary": "Another competing standard? More like the IEEE of agentic AI",
-      "imageUrl": "https://image.theregister.com/?imageId=1681567&width=800"
-    },
-    {
       "id": "4c4f63861ced",
       "title": "올해 서울 '첫 집' 산 30대 56% 늘었다…가장 많이 산 곳은 [시장톡]",
       "link": "https://www.hankyung.com/article/2026120738486",
@@ -757,18 +493,6 @@
       "publishedAt": "2026-12-08T06:30:09+09:00",
       "summary": "",
       "imageUrl": null
-    },
-    {
-      "id": "ce102bdc793d",
-      "title": "Fujitsu's new LLM architecture promises 10x speedup for context-heavy tasks",
-      "link": "https://www.theregister.com/ai-and-ml/2026/12/07/fujitsus-new-llm-architecture-promises-10x-speedup-for-context-heavy-tasks/5315120",
-      "source": "The Register",
-      "sourceId": "theregister-ai",
-      "field": "robot-ai",
-      "lang": "en",
-      "publishedAt": "2026-12-08T05:36:00+09:00",
-      "summary": "Plus a new LLM touting Gemma 4-like performance",
-      "imageUrl": "https://image.theregister.com/?imageId=257169&width=800"
     },
     {
       "id": "6a92b5985a02",
@@ -843,102 +567,6 @@
       "imageUrl": null
     },
     {
-      "id": "9a0b816bc732",
-      "title": "프랑스 연구로 기술 검증에 나선 韓 '하나로'···두 달간 공동 실험",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114147",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T01:30:00+09:00",
-      "summary": "프랑스가 차세대 연구용원자로에 적용할 중성자 측정 기술을 검증하기 위해 한국의 연구용원자로 '하나로(HANARO)'를 찾았다. 자국 연구로에서는 확보하기 어려웠던 실험 데이터를 얻기 위해서다.한국원자력연구원(원장 정우식)은 프랑스 원자력 및 대체에너지위원회(CEA)와…",
-      "imageUrl": null
-    },
-    {
-      "id": "0905d3be6dd5",
-      "title": "물속 중금속 98% 제거···건설연, 아세안 시장서 수처리 기술 실증",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114143",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T01:20:00+09:00",
-      "summary": "한국건설기술연구원(원장 박선규)이 물속에 녹아 있는 중금속과 염분 등 용존 고형물을 98% 이상 제거할 수 있는 기술을 개발했다. 아세안 지역의 생활용수 수질 개선과 안정적인 물 공급에 기여할 것으로 기대된다.건설연은 '모듈형 스마트 수처리 시스템'을 개발하고, 이 시…",
-      "imageUrl": null
-    },
-    {
-      "id": "635756999517",
-      "title": "무선 신호로 데이터 보내고 움직임 감지···ETRI, 6G 기술 공개",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114140",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T01:10:00+09:00",
-      "summary": "데이터를 나르는 무선 신호로 주변 사람과 사물의 움직임까지 감지한다. 지상 기지국이 닿기 어려운 바다와 하늘에서는 위성이 통신망을 잇는다. 국내 연구진이 선보일 6세대 이동통신(6G)의 활용 사례다.한국전자통신연구원(ETRI·원장 박세웅)은 8일부터 11일까지 인천 송…",
-      "imageUrl": null
-    },
-    {
-      "id": "73d43739d399",
-      "title": "\"폭염 뒤 폭우 더 많아진다\"···POSTECH, 복합재난 확률 분석",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114135",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-08T01:00:00+09:00",
-      "summary": "2020년 여름, 한반도는 6월 폭염을 겪은 뒤 7~8월 집중호우를 맞았다. 두 극한현상이 한여름에 잇따를 확률은 지구 평균기온이 높아질수록 더 많아질 수 있다는 분석이 나왔다.포항공과대학교(POSTECH·총장 김성근)는 민승기 환경공학부 교수와 심채연 석·박사통합과정…",
-      "imageUrl": null
-    },
-    {
-      "id": "fc63146f5325",
-      "title": "Google doubles API prices for Gemini coding models",
-      "link": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
-      "source": "The Register",
-      "sourceId": "theregister-ai",
-      "field": "robot-ai",
-      "lang": "en",
-      "publishedAt": "2026-12-08T00:31:00+09:00",
-      "summary": "Carbon and Argon launch discounts expire, with Flash users facing the same jump in January",
-      "imageUrl": "https://image.theregister.com/?imageId=248218&width=800"
-    },
-    {
-      "id": "38a2f5a3e5ed",
-      "title": "\"AI 답변에 쓰인 뉴스, 사용량 따라 대가 매겨야\"",
-      "link": "https://zdnet.co.kr/view/?no=20261207170527",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T23:09:09+09:00",
-      "summary": "생성형 AI가 이용자 질문에 답하기 위해 뉴스를 실시간으로 검색하고 요약하는 만큼, 답변에 쓰인 뉴스의 사용량을 기준으로 언론사에 대가를 지급해야 한다는 주장이 나왔다. 구글과 오픈AI 등 글로벌 AI 기업을 상대로 국내 언론사가 공동으로 협상할 수 있는 체계도 제안됐…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/07/385833cf5daad3dd365d99ef3b969f43.jpg"
-    },
-    {
-      "id": "1015ababf36f",
-      "title": "파네시아, 전자기술연 출신 김병수 박사 CPO로 영입···AI 반도체 사업화 속도",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114137",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T23:00:00+09:00",
-      "summary": "AI 인터커넥트 전문기업 파네시아가 내년 퓨전 스위치 후속 칩 공개를 앞두고 제품 개발과 사업화 역량을 강화한다.파네시아(대표 정명수)는 한국전자기술연구원(KETI) 시스템반도체연구센터장 출신 김병수 박사를 최고제품책임자(CPO)로 영입했다고 7일 밝혔다. 김 CPO는…",
-      "imageUrl": null
-    },
-    {
-      "id": "58c5e8a98f70",
-      "title": "산업화 전보다 3도 더 뜨거워지면…‘기후재난’ 위험 21배 커진다",
-      "link": "https://www.khan.co.kr/article/202612072101005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
-      "source": "경향신문",
-      "sourceId": "khan-science",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T21:01:00+09:00",
-      "summary": "포스텍 연구진 분석 결과…인간 활동 반영 땐 한반도서 발생 확률 4.6배 ↑지구 평균기온이 산업화 이전보다 3도 오르면 한반도에서 폭염과 집중호우가 잇따르는 ‘복합기후재난’이 발생할 위험이 현재보다 21배 커질 수 있다는 연구 결과가 나왔다. 평균 223년에 한 번 일…",
-      "imageUrl": null
-    },
-    {
       "id": "24e5d9a1c304",
       "title": "인천공항 3터미널 짓고…제주에 '제2 공항' 건설",
       "link": "https://www.hankyung.com/article/2026120748851",
@@ -975,162 +603,6 @@
       "imageUrl": null
     },
     {
-      "id": "9eb8f64f8a13",
-      "title": "GTX만 3개 노선 들어선다고?…한꺼번에 호재 몰린 '이 동네'",
-      "link": "https://www.hankyung.com/article/2026120747881",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:45:02+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "b254ce8db61c",
-      "title": "서울 경매 낙찰가율, 1년9개월 만에 최저",
-      "link": "https://www.hankyung.com/article/2026120747971",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:43:19+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "7dce52b31833",
-      "title": "극심한 전세난에…서울 매매 절반이 '생애최초'",
-      "link": "https://www.hankyung.com/article/2026120747931",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:42:37+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "65f28fe73e87",
-      "title": "정부, 토지거래허가제 연장하나",
-      "link": "https://www.hankyung.com/article/2026120747891",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:42:03+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "d8bae748bdb9",
-      "title": "여의도 삼익·사가정역…GS건설 1.6조 '릴레이 수주'",
-      "link": "https://www.hankyung.com/article/2026120747951",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:41:28+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "b2cc0e9168ad",
-      "title": "송파 마천5구역, '디에이치' 단다",
-      "link": "https://www.hankyung.com/article/2026120747941",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:40:40+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "ca886568a238",
-      "title": "서장훈 '잭팟' 터지나…28억에 산 빌딩, 얼마에 내놨길래 [집코노미-핫!부동산]",
-      "link": "https://www.hankyung.com/article/2026120748207",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:39:13+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "13216f8e80e5",
-      "title": "'구리갈매역세권 우미린' 7개동 734가구 분양",
-      "link": "https://www.hankyung.com/article/2026120747961",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:32:18+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "293824747b92",
-      "title": "종교계·시민단체 \"내란 비호·인권 후퇴 안 위원장 사퇴\"",
-      "link": "https://www.newsis.com/view/NISX20261207_0003899022",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T17:13:38+09:00",
-      "summary": "종교계와 시민사회단체들이 세계인권선언 78주년 인권의날 기념식에 정관계 주요 인사들의 불참을 촉구하고 나섰다. '국가인권위원회 바로잡기 공동행동'(공동행동)은 오는 10일 열리는 세계인권선언 78주년 인권의날 기념식과 관련해 정부 5부 요인과 국무위원, 국회·지방정부…",
-      "imageUrl": "https://image.newsis.com/2025/01/13/NISI20250113_0020660298_web.jpg?rnd=20250113160339"
-    },
-    {
-      "id": "3c2dd51020f1",
-      "title": "“지구 3도 더 달궈지면···한반도 폭염·폭우 복합재난 위험 21배”",
-      "link": "https://www.khan.co.kr/article/202612071146001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
-      "source": "경향신문",
-      "sourceId": "khan-science",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T11:46:00+09:00",
-      "summary": "인간 활동과 지구온난화에 따른 폭염·집중호우 복합재난 발생 위험을 분석한 이미지. 포항공대 제공지구 평균기온이 산업화 이전보다 3도 오르면 한반도에서 폭염과 집중호우가 잇따르는 ‘복합 기후재난’ 발생 위험이 현재보다 약 21배 커질 수 있다는 연구 결과가 나왔다. 현재…",
-      "imageUrl": null
-    },
-    {
-      "id": "0d6eb319d1a0",
-      "title": "올해 서점가는 ‘소설 천하’…베스트셀러 10위권 내 8종이 소설",
-      "link": "https://www.khan.co.kr/article/202612071122001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
-      "source": "경향신문",
-      "sourceId": "khan-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T11:22:00+09:00",
-      "summary": "교보문고 2026 종합 베스트셀러·판매 동향‘프로젝트 헤일메리’, 12년 만에 외국 소설로 1위‘서점의날’인 11월11일 서울 종로구 교보문고 광화문점을 찾은 시민들이 책을 살펴보고 있다. 권도현 기자출판 시장에서 소설의 강세가 이어지고 있다. 올해 교보문고 종합 베스…",
-      "imageUrl": null
-    },
-    {
-      "id": "a8a53b51268a",
-      "title": "'비록소비아'는 무엇이오?…유물로 보는 '근현대 철학'",
-      "link": "https://www.newsis.com/view/NISX20261207_0003898247",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T10:28:58+09:00",
-      "summary": "누군가의 손때가 묻은 물건에는 사연이 담긴다. 만들던 순간 역시 마찬가지다. 유물의 경우 당대 무슨 고민을 하고 어떤 선택을 했는지 알려준다고 봐도 과언은 아니다. 이런 '시대의 고민'을 살펴보는 전시가 마련됐다. 대한민국역사박물관은 내년 4월 25일까지 서울 종로구…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0002312391_web.jpg?rnd=20261207101845"
-    },
-    {
-      "id": "6cac99e8a24e",
-      "title": "손으로 활자 고르고 책 만들고…국립현대미술관 '읽기의 기술'",
-      "link": "https://www.newsis.com/view/NISX20261207_0003898023",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T09:06:38+09:00",
-      "summary": "스마트폰 화면을 손가락으로 밀어 글을 읽는 시대, 납활자를 하나씩 골라 문장을 만들고 종이에 찍어보는 기회가 마련됐다. 국립현대미술관(MMCA)은 서울관에서 열리고 있는 전시 '읽기의 기술'과 연계해 이달부터 내년 2월까지 관람객 참여형 워크숍을 운영한다고 7일 밝혔다…",
-      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0002312227_web.jpg?rnd=20261207090541"
-    },
-    {
       "id": "4aae257d7c83",
       "title": "\"가격 더 내렸네요\"…강남 3구 두 달째 하락 거래 더 많았다",
       "link": "https://www.hankyung.com/article/2026120730346",
@@ -1161,78 +633,6 @@
         "model": "claude-scheduled-task",
         "at": "2026-12-08T07:55:39+09:00"
       }
-    },
-    {
-      "id": "15e81fc94ba8",
-      "title": "\"이산화탄소가 액체연료로\"···KIST, 에탄올 생성 효율 1.9배↑",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114130",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T02:00:00+09:00",
-      "summary": "국내 연구진이 온실가스인 이산화탄소를 액체연료의 원료인 에탄올로 전환하는 효율을 기존보다 약 1.9배 높이는 촉매를 개발했다.한국과학기술연구원(KIST·원장 오상록)은 오형석·이웅희·김경수 청정에너지연구센터 박사 연구팀이 산화구리에 희토류 금속 원소인 가돌리늄(Gd)을…",
-      "imageUrl": null
-    },
-    {
-      "id": "239f52f42e1f",
-      "title": "中 톈원 2호 첫 소행성 시료 확보···日·美이어 세번째",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114127",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-07T01:50:00+09:00",
-      "summary": "중국의 소행성 탐사선 톈원(天問) 2호가 10억km의 우주 비행 끝에 소행성 첫 시료 채취에 성공했다. 지름 약 20m에 불과하고 28분마다 자전하는 소행성에 자율항법 기술로 정밀 접근, 시료를 확보했다. 중국은 일본과 미국에 이어 세계 세 번째로 소행성 시료 채취에…",
-      "imageUrl": null
-    },
-    {
-      "id": "2e45a2034322",
-      "title": "\"편의점에서 만나는 우리 유물\" 이마트24, 이색 먹거리·체험 행사",
-      "link": "https://www.newsis.com/view/NISX20261206_0003897300",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-06T10:14:00+09:00",
-      "summary": "이마트24는 전통 유물의 형태를 재현한 분장놀이 수상자들과 협업해 먹거리 상품부터 수집용 포토카드와 고객 참여 행사까지 다양한 문화유산 콘텐츠를 선보인다고 6일 밝혔다. 이마트24에 따르면 이달 2일부터 '백자청화이형연적'과 '금동반가사유상'을 모티브로 한 차별화상품…",
-      "imageUrl": "https://image.newsis.com/2026/12/06/NISI20261206_0002311762_web.jpg?rnd=20261206090232"
-    },
-    {
-      "id": "7cc9b8d99842",
-      "title": "'프로젝트 헤일메리' 이끈 SF 열풍…올해 SF소설 판매 63.7%↑",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896584",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-06T07:00:00+09:00",
-      "summary": "올해 가장 많이 팔린 책으로 앤디 위어의 SF 소설 '프로젝트 헤일메리'가 1위에 오르면서 SF 소설의 '선전'이 주목받고 있다. 6일 출판계에 따르면 예스24 올해 베스트셀러 1위에 '프로젝트 헤일메리'가 오르면서 23년 만에 SF 소설이 정상을 차지했다. 작품은 지…",
-      "imageUrl": "https://image.newsis.com/2025/04/23/NISI20250423_0020782744_web.jpg?rnd=20250423123311"
-    },
-    {
-      "id": "1c2c9b899317",
-      "title": "‘집단 성폭행’ 수사받는 작가 미셸 우엘벡…신간 출간도 보류",
-      "link": "https://www.khan.co.kr/article/202612052147001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
-      "source": "경향신문",
-      "sourceId": "khan-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-05T21:47:00+09:00",
-      "summary": "미셸 우엘벡. 게티이미지프랑스 국민 배우 제라르 드파르디외와 함꼐 집단 성폭행 혐의로 수사를 받게 된 소설가 미셸 우엘벡의 신간 출간이 보류됐다. 우엘벡은 프랑스 최고 권위의 문학상인 공쿠르상을 받은 작가다.영국 일간 가디언은 4일(현지시간) 프랑스 출판사 플라마리옹이…",
-      "imageUrl": null
-    },
-    {
-      "id": "0a5fd1d59f27",
-      "title": "명필도 복제하는 AI 시대…2026 차세대서예작가전 '죽지마라, 제발'",
-      "link": "https://www.newsis.com/view/NISX20261204_0003896214",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-04T14:34:24+09:00",
-      "summary": "AI가 천년의 명필도 복제할 수 있는 시대다. 글씨를 얼마나 잘 쓰느냐보다 무엇을, 왜 쓰느냐가 중요해졌다. 다른 사람의 시와 문장을 옮겨 쓰던 서예가 자신의 언어로 시대를 기록하는 예술로 변화를 모색한다. 문화체육관광부가 지원하고 한국서예협회가 주최하는 2026 차세…",
-      "imageUrl": "https://image.newsis.com/2026/12/04/NISI20261204_0002310972_web.jpg?rnd=20261204142657"
     }
   ]
 }

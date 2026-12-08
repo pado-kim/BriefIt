@@ -25,8 +25,8 @@ ARTICLES_PATH = ROOT / "data" / "articles.json"
 
 KST = timezone(timedelta(hours=9))
 KEEP_DAYS = 7          # 최근 7일 기사만 남긴다
-MAX_TOTAL = 100        # 전체 최대 개수 (AI 요약이 있는 기사는 이 제한에 밀리지 않아 조금 넘을 수 있다)
-# 한 소스가 하루 80개씩 올리면 100개를 혼자 다 채운다. 분야·매체가 고르게 보이도록 소스별 상한을 둔다
+MAX_TOTAL = 50         # 전체 최대 개수. 보여 주기에 알맞게 줄였다 (AI 요약이 있는 기사는 이 제한에 밀리지 않아 조금 넘을 수 있다)
+# 한 소스가 하루 80개씩 올리면 전체 목록을 혼자 다 채운다. 분야·매체가 고르게 보이도록 소스별 상한을 둔다
 MAX_PER_SOURCE = 20
 SUMMARY_LIMIT = 150    # 설명은 이 글자 수까지만. 본문 복제를 막는 선
 TIMEOUT = 20           # 초. 응답 없는 서버 하나 때문에 전체가 멈추지 않게
@@ -259,7 +259,7 @@ def main():
         print("::error::모든 소스가 실패해 articles.json을 바꾸지 않습니다.", flush=True)
         sys.exit(1)
 
-    # 7일 지난 기사 빼기 → 소스별 최신 20개 → 분야별로 고르게 전체 100개
+    # 7일 지난 기사 빼기 → 소스별 최신 20개 → 분야별로 고르게 전체 MAX_TOTAL개
     def when(a):
         return datetime.fromisoformat(a["publishedAt"])
 
@@ -272,7 +272,7 @@ def main():
             per_source[a["sourceId"]] = n + 1
             by_field.setdefault(a["field"], []).append(a)
 
-    # 전체 100개를 "가장 최신 100개"로 자르면 하루에 수십 개씩 올라오는 분야(경제·AI)가 다 차지하고,
+    # 전체를 "가장 최신 순"으로 자르면 하루에 수십 개씩 올라오는 분야(경제·AI)가 다 차지하고,
     # 기사가 드문 분야(과학·인문)는 밀려나 화면에서 사라진다.
     # 그래서 분야마다 최신 기사를 한 개씩 돌아가며 담는다. 기사가 적은 분야가 바닥나면 남은 자리는 다른 분야가 채운다
     queues = [list(items) for items in by_field.values()]
@@ -282,8 +282,8 @@ def main():
             if q and len(kept) < MAX_TOTAL:
                 kept.append(q.pop(0))
     # AI 요약("ai" 칸)이 붙은 기사는 돈(요약 비용)과 검수 시간을 들여 만든 것이고, issue.html?article= 주소로
-    # 이미 화면에 연결돼 있다. 소스별 20개·전체 100개 제한에 밀려 지워지면 그 주소가 깨지고 요약도 날아가므로,
-    # 7일이 지나기 전까지는 제한과 상관없이 남긴다. 그만큼 전체 개수가 100개를 조금 넘을 수 있다
+    # 이미 화면에 연결돼 있다. 소스별 20개·전체 개수 제한에 밀려 지워지면 그 주소가 깨지고 요약도 날아가므로,
+    # 7일이 지나기 전까지는 제한과 상관없이 남긴다. 그만큼 전체 개수가 제한을 조금 넘을 수 있다
     kept_ids = {a["id"] for a in kept}
     rescued = [a for a in fresh if a.get("ai") and a["id"] not in kept_ids]
     if rescued:
