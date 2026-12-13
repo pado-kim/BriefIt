@@ -1,18 +1,246 @@
 {
   "_comment": "scripts/fetch_news.py가 만드는 파일. 손으로 고치지 않는다. 제목·링크·RSS 설명 앞부분만 있고 본문은 없다.",
-  "updatedAt": "2026-12-12T20:51:29+09:00",
+  "updatedAt": "2026-12-13T10:13:41+09:00",
   "articles": [
     {
-      "id": "ff2d5dfb8427",
-      "title": "AI에게 어디까지 자율성을 허용할 것인가",
-      "link": "https://zdnet.co.kr/view/?no=20261212181028",
+      "id": "7a5667bf0614",
+      "title": "역대급 엔저에 달러도 내려…'환테크'에 몰리는 자금[환율 대반전③]",
+      "link": "https://www.newsis.com/view/NISX20261211_0003905518",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T10:00:00+09:00",
+      "summary": "원·달러 환율이 1300원대 초반까지 하락하고 원·엔 환율도 19년 만에 최저 수준으로 떨어지면서 향후 환차익을 기대한 저가 매수 수요가 빠른 속도로 몰리고 있다. 일각에서는 원화 강세가 장기화할 경우 저가 매수가 추가 환차손으로 이어질 수 있다는 관측도 나온다. 향후…",
+      "imageUrl": "https://image.newsis.com/2026/12/02/NISI20261202_0021552406_web.jpg?rnd=20261202095147"
+    },
+    {
+      "id": "c925879f0560",
+      "title": "삼성전자, 16일 글로벌 전략협의회 돌입…\"AI 신제품·공조 신사업으로 성장 가속\"",
+      "link": "https://www.newsis.com/view/NISX20261213_0003906619",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T09:48:04+09:00",
+      "summary": "삼성전자가 16일부터 글로벌 전략협의회를 열고 내년 사업 전략을 집중 논의한다. 삼성전자가 이번 글로벌 전략협의회에서 인공지능(AI) 프리미엄 신제품 등을 앞세워 디바이스경험(DX)부문의 실적 개선 속도를 높이는 전략을 수립할 것이란 관측이 나온다. 13일 재계에 따르…",
+      "imageUrl": "https://image.newsis.com/2026/10/29/NISI20261029_0021509863_web.jpg?rnd=20261029125048"
+    },
+    {
+      "id": "6b8361d48e3e",
+      "title": "롯데마트, 할인·재고까지 알려주는 ‘AI 소믈리에’ 개편",
+      "link": "https://zdnet.co.kr/view/?no=20261213084431",
       "source": "지디넷코리아",
       "sourceId": "zdnet-korea",
       "field": "robot-ai",
       "lang": "ko",
-      "publishedAt": "2026-12-12T18:10:28+09:00",
-      "summary": "1994년 2월, 미국 연방수사국(FBI)은 중앙정보국(CIA)에서 30년 넘게 근무한 앨드리치 에임스(Aldrich Ames)를 간첩 혐의로 체포했다. 미국 정보기관의 핵심 기밀에 접근할 수 있었던 그는 1985년부터 소련 측에 정보를 넘겨왔다. 그로 인해 미국의 수…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/20ae12941052d4a35c8d45d9e97652c7.png"
+      "publishedAt": "2026-12-13T09:25:55+09:00",
+      "summary": "롯데마트의 주류 전문점 보틀벙커가 ‘AI 소믈리에’의 추천 기능에 매장 재고와 할인 정보를 결합했다. 취향에 맞는 술을 찾는 데서 나아가 실제 구매할 수 있는 상품과 적용 혜택까지 대화로 확인하도록 서비스를 바꿨다.13일 롯데마트에 따르면 보틀벙커는 지난 1일 대화형…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/13/93ec3eac143ef7778cecc21d991e1df2.jpg"
+    },
+    {
+      "id": "76cec0f8088d",
+      "title": "‘마하 1.031’ 기네스북 인증…콩코드 이후 민간기 첫 음속 돌파",
+      "link": "https://www.khan.co.kr/article/202612130900011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
+      "source": "경향신문",
+      "sourceId": "khan-science",
+      "field": "science-env",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T09:00:01+09:00",
+      "summary": "캐나다 항공기업 제작 ‘글로벌 8000’시험 비행 기록…상업 운항서는 불가캐나다 항공기업 봄바르디에가 개발한 비즈니스 제트기 ‘글로벌 8000’이 하늘을 날고 있다. 봄바르디에 제공마하 1을 돌파한 민간 여객기가 기네스북 인증을 받았다. 2003년 콩코드가 퇴역한 이후…",
+      "imageUrl": null
+    },
+    {
+      "id": "2cfec41f452e",
+      "title": "'딸깍 출판' 이어 AI 번역 논란…출판계, AI 활용 경계령",
+      "link": "https://www.newsis.com/view/NISX20261211_0003906148",
+      "source": "뉴시스",
+      "sourceId": "newsis-culture",
+      "field": "humanities",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T08:31:46+09:00",
+      "summary": "인공지능(AI) 기술 발전이 가속화하면서 출판계에 AI발 위협이 현실화되고 있다. 생성형 AI로 단기간에 책을 제작하는 이른바 '딸깍 출판'이 논란이 된 데 이어 해외 원서를 AI로 번역하고도 이를 알리지 않은 사례까지 등장했다. 출판계는 저작권 보호와 정보 보안을 위…",
+      "imageUrl": "https://image.newsis.com/2026/04/03/NISI20260403_0002101881_web.jpg?rnd=20260403135952"
+    },
+    {
+      "id": "9265cb95d275",
+      "title": "\"보안 전문가도 속을 뻔했다\"... AI가 바꾼 피싱의 세계",
+      "link": "https://zdnet.co.kr/view/?no=20261211192950",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T08:00:03+09:00",
+      "summary": "[시애틀(미국)=권봉석 기자] \"보안 분야에서 일하는 나도 작년 말 피싱 공격에 속을 뻔 했다. 내가 실제로 이용하는 업체에서 생일 선물로 10% 할인 쿠폰을 준다는 이메일을 받고 웹사이트에 접속해 보니 진짜와 구별이 안 갈 정도로 정교했다.\"제임스 라이트 HP 퍼스널…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/11/be460044fa3961559fa7f5c22d35968c.jpg"
+    },
+    {
+      "id": "28c166a179e9",
+      "title": "땅속 연구 자료, 쌓아놓지 말고 ‘연결’하자",
+      "link": "https://www.khan.co.kr/article/202612130800011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
+      "source": "경향신문",
+      "sourceId": "khan-science",
+      "field": "science-env",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T08:00:01+09:00",
+      "summary": "박계순 한국지질자원연구원 지질자원융합지식본부장집중호우가 지나간 산비탈에는 무너진 흙과 돌이 쌓이고, 예상치 못한 지진은 평온하던 일상을 흔든다. 발생 원인과 피해 양상은 다르지만, 이러한 재해는 “우리는 발밑의 지질을 얼마나 알고 있는가”라는 공통된 질문을 남긴다. 국…",
+      "imageUrl": null
+    },
+    {
+      "id": "b1973fa38a6a",
+      "title": "\"환차손 공포, 물타기냐 손절이냐\"…기로에 선 서학개미[환율 대반전②]",
+      "link": "https://www.newsis.com/view/NISX20261211_0003904988",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T08:00:00+09:00",
+      "summary": "원·달러 환율이 가파르게 하락하면서 해외 주식에 투자하는 이른바 '서학개미'들의 투자 셈법이 복잡해지고 있다. 환율 변동성에 따라 기존 투자자와 신규 진입 대기자 간의 희비가 엇갈리는 모습이다. 13일 한국예탁결제원에 따르면 국내 투자자의 외화증권 보관금액은 9일 기준…",
+      "imageUrl": "https://image.newsis.com/2026/11/07/NISI20261107_0002285809_web.jpg?rnd=20261107224840"
+    },
+    {
+      "id": "caecd982c521",
+      "title": "원전 공론화에 전기본 지연…연내 에너지 청사진 불투명 [전력 갈림길③]",
+      "link": "https://www.newsis.com/view/NISX20261211_0003905828",
+      "source": "뉴시스",
+      "sourceId": "newsis-industry",
+      "field": "industry",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T08:00:00+09:00",
+      "summary": "우리나라 중장기 에너지 정책의 청사진인 제12차 전력수급기본계획(전기본) 수립이 원전 공론화를 거치면서 연내 확정이 불투명해졌다. 원전의 미래 역할과 비중을 정하는 국민 숙의에만 3개월이 걸리면서다. 13일 기후에너지환경부에 따르면 '전기본을 위한 원전 공론화위원회'는…",
+      "imageUrl": "https://image.newsis.com/2026/11/25/NISI20261125_0021544451_web.jpg?rnd=20261125092226"
+    },
+    {
+      "id": "4484d090b832",
+      "title": "100억에 압구정 아파트 입성한 김동현…석 달 만에 무슨 일? [집코노미-핫!부동산]",
+      "link": "https://www.hankyung.com/article/2026121361127",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T07:55:23+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "a86360f51ce6",
+      "title": "파이토치로 기운 AI 개발 생태계…구글, 텐서플로 신기능 개발 중단",
+      "link": "https://zdnet.co.kr/view/?no=20261212204516",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T07:20:01+09:00",
+      "summary": "구글이 오픈소스 머신러닝 프레임워크 '텐서플로'의 신기능 개발을 중단하고 유지보수 지원으로 전환한다. 파이토치로 AI 개발 생태계가 기울며 지원을 최소화하는 모양새다.구글은 텐서플로 2.22를 공개하며 이후 신규 기능 개발보다 보안 취약점과 중대 버그 수정, 의존성 업…",
+      "imageUrl": "https://image.zdnet.co.kr/2020/03/10/haeunsion_TpjYzMfuuz.jpg"
+    },
+    {
+      "id": "98229d6f9d74",
+      "title": "정부 말만 믿고 임대주택 했는데…양도세 폭탄이라고요? [김용우의 각개전투]",
+      "link": "https://www.hankyung.com/article/202612113761i",
+      "source": "한국경제",
+      "sourceId": "hankyung-realestate",
+      "field": "realestate",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T07:00:03+09:00",
+      "summary": "",
+      "imageUrl": null
+    },
+    {
+      "id": "0ceaed5c223d",
+      "title": "美물가·마이크론 실적 확인…코스피 낙폭 과대 매력 부각[주간증시전망]",
+      "link": "https://www.newsis.com/view/NISX20261211_0003905766",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T07:00:00+09:00",
+      "summary": "이번주 우리 증시는 미국 물가지표와 오라클, 마이크론 등 주요 인공지능(AI) 기업 실적 등을 소화하며 투자심리 개선 여부를 점검할 것으로 전망된다. 물가 지표가 예상보다 견조할 경우 추가 긴축 명분이 강화되며 증시 반등 탄력을 제한할 수 있다는 관측이 나오지만, 견조…",
+      "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0021565275_web.jpg?rnd=20261211160015"
+    },
+    {
+      "id": "6ad5fd4c7773",
+      "title": "구글 AI 판별기, 사진·영상 편집 이력까지 읽는다",
+      "link": "https://zdnet.co.kr/view/?no=20261213064808",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T06:48:08+09:00",
+      "summary": "구글의 AI 콘텐츠 판별기 ‘신스ID 디텍터’가 업그레이드됐다. 사진이나 영상에 AI 워터마크가 있는지와 함께, 어떤 도구로 만들고 편집했는지도 확인할 수 있다. 워터마크 검사에 파일에 기록된 제작 편집 이력을 읽는 기능이 더해진 것이다.구글은 지난 10일(현지시간)…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/13/884f05203410030b360bdfc9f1d9e30e.png"
+    },
+    {
+      "id": "1dee02f9f92b",
+      "title": "조니 아이브와 만든 오픈AI 디바이스 공개 미뤄져",
+      "link": "https://zdnet.co.kr/view/?no=20261213064011",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T06:40:11+09:00",
+      "summary": "오픈AI가 애플 출신 디자이너 조니 아이브와 개발 중인 첫 소비자용 디바이스 공개를 2027년으로 미뤘다. 판매는 원래 내년으로 예상됐지만, 올해 안에 제품을 먼저 보여주겠다던 계획까지 내년으로 넘어갔다.미국 경제지 포천은 11일(현지시간) 오픈AI가 AI 디바이스의…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/13/5cd4ac9b7ee770e6dd544d2605676225.jpg"
+    },
+    {
+      "id": "ed15548d0c98",
+      "title": "화웨이, 올해 AI칩 '어센드' 출하량 100만개 돌파…연매출 첫 1조 위안 달성 전망",
+      "link": "https://zdnet.co.kr/view/?no=20261212224222",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T06:30:01+09:00",
+      "summary": "중국 통신장비·반도체 기업 화웨이의 자체 인공지능(AI) 컴퓨팅 제품군 '어센드(Ascend)' 출하량이 올해 시장 기대치를 웃돌며 100만 개를 돌파했다. 화웨이는 AI 반도체를 핵심 동력으로 삼아 올해 사상 처음으로 연매출 1조 위안(약 198조원) 고지를 넘어설…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/09/18/adfd74e76c15f00fe275d79cdcccdff2.jpg"
+    },
+    {
+      "id": "f1e17a2c0b7c",
+      "title": "펄어비스, '검은사막' 겨울 업데이트 공개…에이전트 각성·용 조련 도입",
+      "link": "https://zdnet.co.kr/view/?no=20261212182512",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T06:00:03+09:00",
+      "summary": "펄어비스가 '검은사막' 겨울 업데이트 계획을 공개했다. 오는 23일 에이전트 각성을 적용하고, 내년 1월에는 최상위 사냥터 4곳을 추가한다. 2월 말에는 이용자가 용을 타고 하늘을 날 수 있는 용 조련 콘텐츠를 선보일 예정이다.펄어비스는 12일 경기 수원시 수원메쎄에서…",
+      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/28a8c1abe64ed2bf66beaa32040c3664.jpg"
+    },
+    {
+      "id": "19cc5fe9da16",
+      "title": "슈퍼마이크로, DCBBS 선제 관리 서비스에 SuperCloud Software Suite와 AI 기반 운영을 통합해 GPU 및 AI 인프라 가동률 99.9% 보장",
+      "link": "https://zdnet.co.kr/view/?no=20261213041014",
+      "source": "지디넷코리아",
+      "sourceId": "zdnet-korea",
+      "field": "robot-ai",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T04:10:14+09:00",
+      "summary": "전담 전문가, 최적화된 프로세스, 지능형 예비 부품 관리, AI 기반 예측 분석을 결합해 사후 대응 중심의 지원을 선제적 인프라 관리로 전환하고 가동률 99.9% 보장 DCBBS Mission Critical Managed Services와 SuperCloud Soft…",
+      "imageUrl": "https://mmx.prnasia.com/media/MS2052282/54a3bead-f6e7-456f-bba8-07eaac161d39.jpg?id=OA3127055&amp;p=medium600"
+    },
+    {
+      "id": "87b3443a7ff1",
+      "title": "힘 못 쓰는 엔화, 지금 사둬야 할 이유는?…경제 전문가의 분석",
+      "link": "https://www.newsis.com/view/NISX20261211_0003905573",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T00:00:00+09:00",
+      "summary": "엔화가 약세 흐름 속에서도 극단적 공포 장세에서의 '수비수' 역할을 할 수 있는 만큼, 엔화를 포트폴리오의 보험 성격으로 활용할 필요가 있다는 전문가의 조언이 나왔다. 9일 홍춘욱 프리즘투자자문 대표는 자신의 유튜브 채널 '홍춘욱의 경제강의노트'에 출연해 엔화의 안전자…",
+      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0021559252_web.jpg?rnd=20261207151623"
+    },
+    {
+      "id": "c4f0df8e6bdf",
+      "title": "\"마통 뚫어 물타기했다가 수억 날려\"…증시 조정에 '빚투족' 이중고",
+      "link": "https://www.newsis.com/view/NISX20261207_0003899080",
+      "source": "뉴시스",
+      "sourceId": "newsis-bank",
+      "field": "finance",
+      "lang": "ko",
+      "publishedAt": "2026-12-13T00:00:00+09:00",
+      "summary": "고금리 장기화 우려와 가계부채 이자 부담, 증시 조정 국면이 겹치며 서민들의 체감 경기가 급격히 냉각되고 있다는 전문가의 진단이 나왔다. 금리 인하를 기대하기 어려운 만큼 부채와 소비의 선제적 구조 조정이 시급하다는 지적도 제기된다. 최근 유튜브 채널 '부티플 - 부의…",
+      "imageUrl": "https://image.newsis.com/2026/12/07/NISI20261207_0002312962_web.jpg?rnd=20261207163127"
     },
     {
       "id": "7046b418a7a5",
@@ -51,18 +279,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/12/NISI20261212_0002317801_web.jpg?rnd=20261212104546"
     },
     {
-      "id": "ee8b2e3ddbb7",
-      "title": "[동정] 권현준 우주청 차장, KAI 등과 \"사랑의 김장 나눔\"",
-      "link": "https://zdnet.co.kr/view/?no=20261212143415",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T14:34:15+09:00",
-      "summary": "권현준 우주항공청 차장은 12일 한국항공우주산업(KAI)과 함께 사천 KAI 본사 식당에서 ‘사랑의 김장 나눔 행사’를 개최했다.이날 행사에는 권 차장과 함께 박동식 사천시장, 김종출 KAI 대표 외에 관계자 200여 명이 참여했다.이들은 김장김치 10kg짜리 1000…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/85d6dc0e648301349fcfac443fda188d.jpg"
-    },
-    {
       "id": "5d0db4ede60e",
       "title": "국전 스타작가였던 이봉열 작가 별세···독신 고수하며 화업·교육에 매진",
       "link": "https://www.khan.co.kr/article/202612121218001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=culture_news",
@@ -87,42 +303,6 @@
       "imageUrl": "https://image.newsis.com/2026/06/19/NISI20260619_0002164952_web.jpg?rnd=20260619094627"
     },
     {
-      "id": "a78f38f1e563",
-      "title": "일손 부족이 키운 기업용 로봇 시장…내년 71조원 규모로 큰다",
-      "link": "https://zdnet.co.kr/view/?no=20261211150254",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T11:10:27+09:00",
-      "summary": "내년 전 세계 기업용 로봇 시장 규모가 71조원을 넘어설 것이라는 전망이 나왔다.글로벌 시장조사업체 가트너는 2027년 기업용 로봇 매출이 540억 달러(약 71조 1000억원)에 달할 것으로 12일 내다봤다. 올해 예상치인 420억 달러(약 55조 3000억원)보다…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/10/9ce6ee83fce18862944978c1c250c06c.jpg"
-    },
-    {
-      "id": "ff9f4cd68956",
-      "title": "[AI 리더스] 데이터브릭스 \"토큰 맥싱보다 업무당 비용 따져야\"",
-      "link": "https://zdnet.co.kr/view/?no=20261211145354",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T11:04:50+09:00",
-      "summary": "\"최근 기업들이 토큰을 얼마나 썼는지, 충분히 쓰고 있는지에 지나치게 집중하는 경향이 있습니다. 같은 결과를 내는 데도 모델마다 쓰는 토큰의 양과 걸리는 시간은 다릅니다. 토큰 사용량만으로 AI 성과를 평가하기는 어렵습니다.\"닉 에어스 데이터브릭스 아시아태평양 및 일본…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/11/5700dd37595edf3a4c3481e7006c9c51.jpg"
-    },
-    {
-      "id": "99975329b471",
-      "title": "\"AI 경쟁력, 데이터센터 용량보다 운영이 좌우\"",
-      "link": "https://zdnet.co.kr/view/?no=20261212110241",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T11:02:41+09:00",
-      "summary": "AI 데이터센터 경쟁력으로 연산 처리 용량보다 전력과 냉각, 구축 속도, 운영 안정성을 하나로 묶는 통합 인프라 역량이란 의견이 이목을 끈다.폴 타이어 슈나이더일렉트릭 AI 에코시스템 부사장 최근 SK텔레콤 뉴스룸 인터뷰를 통해 “AI 인프라는 국가 경쟁력을 좌우하는…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/97c9d2721fed57757d167c7718dc7262.jpg"
-    },
-    {
       "id": "40749f1c8b30",
       "title": "국립중앙박물관, 어린이용 상설전 도록 발간",
       "link": "https://www.newsis.com/view/NISX20261211_0003905654",
@@ -135,18 +315,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0002317373_web.jpg?rnd=20261211150755"
     },
     {
-      "id": "e5ed3ff73cdb",
-      "title": "GSMA, 금융사기 막아낼 AI 기업에 상금 걸었다",
-      "link": "https://zdnet.co.kr/view/?no=20261212103434",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T10:34:34+09:00",
-      "summary": "세계이동통신사업자연합회(GSMA)가 금융사기를 탐지하고 현지 언어로 맞춤형 금융 상담을 제공하는 AI 기업에 최대 4억3000만원을 지원한다. 모바일 금융이 확산한 아프리카와 아시아에서 금융 취약계층의 사기 피해를 줄이고 안정적인 소득 확보를 돕기 위해서다.GSMA는…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/08/18/9e8e57d5838bd7b2878708121d769566.jpg"
-    },
-    {
       "id": "3b3993fb182a",
       "title": "웃돈만 13억 찍었다…'기생충' 반지하 계단 동네의 반전 [이슬기의 새집다오]",
       "link": "https://www.hankyung.com/article/2026121016236",
@@ -157,42 +325,6 @@
       "publishedAt": "2026-12-12T10:30:02+09:00",
       "summary": "",
       "imageUrl": null
-    },
-    {
-      "id": "1fdb4c80ff2a",
-      "title": "오픈AI, 'GPT-6.3 아스트라' 공개…코딩·전문 업무 평가서 1위",
-      "link": "https://zdnet.co.kr/view/?no=20261212095645",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T09:56:53+09:00",
-      "summary": "오픈AI가 한 번 지시하면 하루 이상 스스로 문제 해결에 매달리는 신형 인공지능(AI) 모델을 선보였다. 소프트웨어(SW) 개발과 하드웨어(HW) 설계 역량을 높이고 영상 속 소리와 움직임을 함께 분석하는 기능도 추가했다.오픈AI는 AI 모델 'GPT-6.3 아스트라'…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/09c532e71821bd81c5ade960277d57aa.png"
-    },
-    {
-      "id": "4a9ca6ea3c0e",
-      "title": "[영상] 디제잉도 춤도 로봇이 한다…中 휴머노이드 로봇 '칼군무' 화제",
-      "link": "https://zdnet.co.kr/view/?no=20261212072012",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T09:34:42+09:00",
-      "summary": "중국에서 휴머노이드 로봇들이 디제잉과 음악에 맞춰 집단 군무 공연을 펼쳐 주목되고 있다고 과학매체 인터레스팅엔지니어링이 최근 보도했다.지난 9일 중국 베이징에서 열린 갈봇 글로벌 에코시스템 컨퍼런스에서 로봇 DJ는 음악을 틀고 휴머노이드 로봇 6대는 무대에서 완벽한 싱…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/12/95a87fe517bf48ff32921ca71172b79d.jpg"
-    },
-    {
-      "id": "4d3bc4a5db3e",
-      "title": "[카드뉴스] AI가 낸 설계를 고르기만 했다면 내 발명일까",
-      "link": "https://zdnet.co.kr/view/?no=20261211100438",
-      "source": "지디넷코리아",
-      "sourceId": "zdnet-korea",
-      "field": "robot-ai",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T09:33:49+09:00",
-      "summary": "안녕하세요, AMEET 기자입니다. AI가 내놓은 설계를 골라 쓰기만 했다면 그건 내 발명일까요? 이번 카드뉴스는 특허청이 발명자로 인정하는 사람과 그렇지 않은 사람을 어떻게 가르는지 짚어봤어요. 먼저 스테판 탈러가 AI '다부스'를 발명자 칸에 적었던 사례가 있는데요…",
-      "imageUrl": "https://image.zdnet.co.kr/2026/12/11/92c6d96cf849192717e02e757348ee25.png"
     },
     {
       "id": "722ea83665cf",
@@ -255,18 +387,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0021564884_web.jpg?rnd=20261211115020"
     },
     {
-      "id": "7022f5f5eef8",
-      "title": "\"향후 美 달러 정책, 통화 행동주의적 성향 강화될 수도\"",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905938",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T07:00:00+09:00",
-      "summary": "미국의 달러 정책이 트럼프 행정부의 남은 임기 동안 통화 행동주의적 성향을 보일 수 있다는 한국금융연구원(금융연)의 분석이 나왔다. 12일 금융연 보고서에 따르면 지난달 3일 미국 중간선거에서 민주당이 상원과 하원을 모두 장악한 이후 도널드 트럼프 대통령은 의회 동의…",
-      "imageUrl": "https://image.newsis.com/2026/12/10/NISI20261210_0001809968_web.jpg?rnd=20261210084558"
-    },
-    {
       "id": "73e4fc12f50d",
       "title": "\"AI 반도체 큰 장 선다\"…삼성·SK, 차세대 메모리 기술 경쟁 한눈에 [미리보는 CES 2027②]",
       "link": "https://www.newsis.com/view/NISX20261211_0003905974",
@@ -303,18 +423,6 @@
       "imageUrl": null
     },
     {
-      "id": "04f27175ad24",
-      "title": "\"美 연준 금리 올렸지만 내년엔 인하 전환\"…김영익 교수의 반전 전망",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905242",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T02:00:00+09:00",
-      "summary": "미국 연방준비제도(Fed·연준)가 기준금리를 0.25%포인트 올리고 추가 인상 가능성까지 열어뒀지만, 내년에는 오히려 금리 인하 국면으로 전환할 수 있다는 전망이 나왔다. 김영익 서강대학교 경제대학원 교수는 10일 자신의 유튜브 채널 '김영익의 경제스쿨'에서 12월 미…",
-      "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0002317156_web.jpg?rnd=20261211135214"
-    },
-    {
       "id": "9db8bfedffbf",
       "title": "투자금 71조 모였지만···초기 우주기업 여전히 '돈맥경화'",
       "link": "http://www.hellodd.com/news/articleView.html?idxno=114211",
@@ -337,30 +445,6 @@
       "publishedAt": "2026-12-12T00:05:00+09:00",
       "summary": "시가총액 40조 원 규모로 성장한 대전 바이오산업. 지속적인 성장을 위해 더 많은 기업과 우수 인재를 대전으로 유치하려면 무엇이 필요할까.연구개발특구진흥재단(이사장 정희권)과 대덕넷은 오는 17일 15시 대덕테크비즈센터(TBC)에서 '띵동! 첨단바이오 협의체'를 개최한…",
       "imageUrl": null
-    },
-    {
-      "id": "2fe07944fd8b",
-      "title": "6000만원대까지 추락한 비트코인…전문가가 강조한 투자 생존 전략",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905465",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T00:00:00+09:00",
-      "summary": "비트코인 약세장이 400일 넘게 이어지며 고점 대비 60~70%대 하락세를 보이는 가운데, 시장의 불안이 커질수록 자산별 변동성과 본인의 감내 범위에 맞춘 자금 관리 원칙이 중요하다는 전문가의 조언이 나왔다. 11일 유튜브 채널 '월급쟁이부자들TV'에 출연한 투자 전문…",
-      "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0021564887_web.jpg?rnd=20261211115020"
-    },
-    {
-      "id": "459157d24fe6",
-      "title": "\"주식으로 6개월 치 월급 날렸다면…정신과 진료 꼭 받으세요\"",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905113",
-      "source": "뉴시스",
-      "sourceId": "newsis-bank",
-      "field": "finance",
-      "lang": "ko",
-      "publishedAt": "2026-12-12T00:00:00+09:00",
-      "summary": "주식 투자로 큰 손실을 본 뒤 잠을 이루지 못하거나 일상생활이 무너질 정도로 힘들다면 정신건강의학과 진료를 받아볼 필요가 있다는 정신과 전문의의 조언이 나왔다. 특히 자신의 월급을 기준으로 6개월 이상의 금액을 잃었다면 투자 손실로 인한 정신적 고통을 혼자 견디지 말아…",
-      "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0002317153_web.jpg?rnd=20261211135153"
     },
     {
       "id": "cc2d1712799f",
@@ -471,30 +555,6 @@
       "imageUrl": null
     },
     {
-      "id": "9ce39edd934d",
-      "title": "연희동에 모아타운 550가구 짓는다",
-      "link": "https://www.hankyung.com/article/2026121149641",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T17:15:03+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "e8a8e6aa54c1",
-      "title": "프랑스, 143조원 들여 원전 6기 건설 추진…에너지 안보에 승부수",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905810",
-      "source": "뉴시스",
-      "sourceId": "newsis-industry",
-      "field": "industry",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T17:02:00+09:00",
-      "summary": "프랑스가 신규 원자력발전소 6기를 건설하기 위해 대규모 투자를 단행하기로 했다. 에너지 안보와 탄소중립을 앞세워 원전 확대에 속도를 내는 모습이다. 10일(현지 시간) 영국 일간 가디언에 따르면 프랑스 국영 전력회사(EDF) 신규 원전 6기 건설을 위한 최종 투자 결정…",
-      "imageUrl": "https://image.newsis.com/2021/02/26/NISI20210226_0017195822_web.jpg?rnd=20211013080228"
-    },
-    {
       "id": "07687f006791",
       "title": "출판인회의, 글항아리 AI 번역 논란에 \"무거운 사안\"",
       "link": "https://www.newsis.com/view/NISX20261211_0003905848",
@@ -519,30 +579,6 @@
       "imageUrl": null
     },
     {
-      "id": "50dfaa0d8881",
-      "title": "장기 공실이었는데…'244억' 손예진 역삼동 빌딩 반전 근황 [집코노미-핫!부동산]",
-      "link": "https://www.hankyung.com/article/202612114372H",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T15:29:55+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
-      "id": "69e5e0518897",
-      "title": "건설기업노조 DL이앤씨 지부 \"건설 현장 안전감시단을 퇴사 압박 도구로 악용\"",
-      "link": "https://www.hankyung.com/article/202612114367i",
-      "source": "한국경제",
-      "sourceId": "hankyung-realestate",
-      "field": "realestate",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T15:06:36+09:00",
-      "summary": "",
-      "imageUrl": null
-    },
-    {
       "id": "63c4d6cf5c4c",
       "title": "\"왜 싫으면서도 괜찮다고 말할까\"…'경계 긋는 연습' [신간]",
       "link": "https://www.newsis.com/view/NISX20261211_0003905228",
@@ -555,18 +591,6 @@
       "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0002317040_web.jpg?rnd=20261211112249"
     },
     {
-      "id": "a811198f74eb",
-      "title": "'90년 한 자리' 지킨 광주극장, 국가등록문화유산 됐다",
-      "link": "https://www.newsis.com/view/NISX20261211_0003905172",
-      "source": "뉴시스",
-      "sourceId": "newsis-culture",
-      "field": "humanities",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T11:05:26+09:00",
-      "summary": "1935년 문을 연 국내 최고령 단관극장인 '광주극장'이 역사적·건축적 가치를 인정받아 국가등록문화유산으로 정식 등록됐다. 11일 전남광주통합특별시에 따르면 광주 동구 충장로에 위치한 광주극장은 조선인 자본과 지역 인사들의 주도로 설립됐다. 일제강점기 조선인의 문화공간…",
-      "imageUrl": "https://image.newsis.com/2026/12/11/NISI20261211_0002316969_web.jpg?rnd=20261211104333"
-    },
-    {
       "id": "bf239a45f79d",
       "title": "금요일 출근길 곳곳 빗방울…빙판길·안개 주의",
       "link": "https://www.khan.co.kr/article/202612110702011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=science_news",
@@ -576,30 +600,6 @@
       "lang": "ko",
       "publishedAt": "2026-12-11T07:02:01+09:00",
       "summary": "전국 대부분의 지역에 비가 내린 지난 10일 서울 서대문역 사거리 부근을 지나는 시민들이 우산을 쓰고 횡단보도를 건너고 있다. 지난 5일 시작된 서울의 비는 엿새 동안 내려, 관측 이래 12월 중 가장 길게 이어진 비로 기록됐다. 김창길 기자금요일인 11일은 출근 시간…",
-      "imageUrl": null
-    },
-    {
-      "id": "9656c580c63b",
-      "title": "[결산]\"中 기술굴기·韓 과학유산·과학청년·기술원··· 누리호·포스트PBS·50주년 출연연·역대 최대 예산 등 현장\"",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114168",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T03:00:00+09:00",
-      "summary": "2026년이 끝을 향해 달려가고 있다. 연구과제중심제도(PBS)가 사라진 첫해, 한국 과학기술계는 연구개발의 판을 다시 짜는 시간을 보냈다. 연구자가 과제 수주보다 연구에 몰입할 수 있는 환경을 만들기 위한 논의가 끊임없이 이어졌다.기술의 발전 속도는 숨 가빴다. 중국…",
-      "imageUrl": null
-    },
-    {
-      "id": "42a8b75ecce7",
-      "title": "中 중이온가속기 'HIAF' 8년만에 정식 가동 ···15년차 韓 '라온' 고에너지 R&D 9부 능선, 제조는 난제",
-      "link": "http://www.hellodd.com/news/articleView.html?idxno=114190",
-      "source": "대덕넷",
-      "sourceId": "hellodd",
-      "field": "science-env",
-      "lang": "ko",
-      "publishedAt": "2026-12-11T02:50:00+09:00",
-      "summary": "중국이 중이온가속기(HIAF) 구축을 마치고 정식 운영에 들어갔다. 지난 7월 시험운전에 돌입한 지 5개월 만이다. 시험운전 기간 새로운 핵종을 발견하고 단수명 원자핵 35종의 질량을 측정하는 등 연구성과도 확보했다. 가속기 핵심 기술을 의료 분야에 적용하고 기업의 산…",
       "imageUrl": null
     },
     {
